@@ -9,9 +9,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Mek-Ef Gtar — Gitaar & Bas Visualizer</title>
-    <link rel="manifest" href="/manifest.json?v=2">
-    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png?v=2">
-    <link rel="apple-touch-icon" href="/icon.png?v=2">
+    <link rel="manifest" href="./manifest.json?v=2">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon.png?v=2">
+    <link rel="apple-touch-icon" href="./icon.png?v=2">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,7 +147,7 @@
     <header class="shrink-0 glass-panel border-b safe-top safe-x py-2 flex items-center justify-between gap-1.5 z-20">
         <div class="flex items-center gap-2 min-w-0">
             <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-fuchsia-600 flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/20 overflow-hidden">
-                <img src="/icon.png?v=2" alt="Mek-Ef Gtar" class="w-full h-full object-cover" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');">
+                <img src="./icon.png?v=2" alt="Mek-Ef Gtar" class="w-full h-full object-cover" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');">
                 <svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
                 </svg>
@@ -729,7 +729,7 @@
                 const isLocalhost = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
                 if (proto === 'https:' || isLocalhost) {
                     window.addEventListener('load', () => {
-                        navigator.serviceWorker.register('/sw.js').catch(() => {});
+                        navigator.serviceWorker.register('./sw.js').catch(() => {});
                     });
                 }
             } catch (_) {}
