@@ -201,8 +201,11 @@
     <div id="bannerStack" class="shrink-0 z-10">
         <!-- Brede Mic-modusbalk onder de header (zichtbaar zodra Mic aanstaat op gitaar/bas) -->
         <div id="micControlBar" class="hidden bg-zinc-950/95 border-b border-emerald-500/30 safe-x py-1.5 items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 min-w-0">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                <div id="micLevelWrap" class="w-9 h-1.5 rounded-full bg-zinc-800 overflow-hidden shrink-0" title="Microfoon-signaalsterkte">
+                    <div id="micLevelBar" class="h-full w-0 bg-emerald-400 transition-all duration-75 rounded-full"></div>
+                </div>
                 <span id="micModeHint" class="text-[11px] text-zinc-300 truncate">Speel 1 noot</span>
             </div>
             <div class="flex bg-zinc-900 border border-white/15 rounded-xl p-0.5 shrink-0">
@@ -551,9 +554,10 @@
                             <button id="btnSongCountIn" type="button" class="px-2 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 text-[10px] font-mono-code font-bold active:scale-95 transition shrink-0" title="3-2-1 aftellen aan/uit">3-2-1</button>
                         </div>
 
-                        <div class="flex items-center justify-between gap-1.5">
-                            <button id="btnSongLoop" type="button" class="flex-1 py-1.5 px-2 rounded-xl bg-zinc-900 border border-white/10 text-[11px] font-semibold text-zinc-300 active:scale-95 transition truncate">🔁 Loop: Alles</button>
-                            <button id="btnSongSound" type="button" class="flex-1 py-1.5 px-2 rounded-xl bg-zinc-900 border border-white/10 text-[11px] font-semibold text-zinc-200 active:scale-95 transition truncate">🔊 Akkoord</button>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button id="btnSongRhythm" type="button" class="py-1.5 px-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-[11px] font-semibold text-sky-200 active:scale-95 transition truncate" title="Kies slag- of tokkelritme">🎸 Pop</button>
+                            <button id="btnSongLoop" type="button" class="py-1.5 px-1.5 rounded-xl bg-zinc-900 border border-white/10 text-[11px] font-semibold text-zinc-300 active:scale-95 transition truncate">🔁 Alles</button>
+                            <button id="btnSongSound" type="button" class="py-1.5 px-1.5 rounded-xl bg-zinc-900 border border-white/10 text-[11px] font-semibold text-zinc-200 active:scale-95 transition truncate">🔊 Gitaar</button>
                         </div>
                     </div>
                 </div>
@@ -821,6 +825,17 @@
                             <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
                                 <button id="btnVert" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-zinc-700 text-white">Verticaal</button>
                                 <button id="btnHoriz" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Horizontaal</button>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">Gitaarklank</div>
+                                <div class="text-[10px] text-zinc-500">Warme staalsnaar met lichte kamergalm</div>
+                            </div>
+                            <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10 shrink-0">
+                                <button id="btnToneAcoustic" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500 text-black">Akoestisch</button>
+                                <button id="btnToneElectric" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Clean</button>
                             </div>
                         </div>
                     </div>
@@ -1157,6 +1172,7 @@
 
         const state = {
             instrument: 'guitar',
+            guitarTone: 'acoustic', // 'acoustic' | 'electric'
             tuningId: 'standard',
             capo: 0,
             tunerTargetIdx: null,
@@ -1235,6 +1251,7 @@
             songCountIn: true,
             songCountdownVal: 0,
             songBeatInBar: 0,
+            songStepInBar: 0,
             songLoopMode: 'all',  // 'off' | 'all' | 'section'
             songLoopSectionIdx: null,
             songSoundMode: 'chord', // 'chord' | 'click' | 'mute'
@@ -1258,7 +1275,7 @@
                 if (raw) {
                     const saved = JSON.parse(raw);
                     const allowed = [
-                        'instrument', 'tuningId', 'leftHanded',
+                        'instrument', 'guitarTone', 'tuningId', 'leftHanded',
                         'display', 'orientation', 'bpm', 'jamStyle',
                         'showCagedBar', 'showCoachBanner', 'songAiUseSearch'
                     ];
@@ -1303,6 +1320,7 @@
             try {
                 const payload = {
                     instrument: state.instrument,
+                    guitarTone: state.guitarTone,
                     tuningId: state.tuningId,
                     capo: state.capo,
                     leftHanded: state.leftHanded,
@@ -1361,6 +1379,7 @@
         const pitchNote = document.getElementById('pitchNote');
         const pitchStatus = document.getElementById('pitchStatus');
         const micControlBar = document.getElementById('micControlBar');
+        const micLevelBar = document.getElementById('micLevelBar');
         const micModeHint = document.getElementById('micModeHint');
         const btnMicNote = document.getElementById('btnMicNote');
         const btnMicChord = document.getElementById('btnMicChord');
@@ -1505,6 +1524,7 @@
         const songBpmLabel = document.getElementById('songBpmLabel');
         const btnSongBpmUp = document.getElementById('btnSongBpmUp');
         const btnSongCountIn = document.getElementById('btnSongCountIn');
+        const btnSongRhythm = document.getElementById('btnSongRhythm');
         const btnSongLoop = document.getElementById('btnSongLoop');
         const btnSongSound = document.getElementById('btnSongSound');
 
@@ -1538,6 +1558,8 @@
         const btnRighty = document.getElementById('btnRighty');
         const btnVert = document.getElementById('btnVert');
         const btnHoriz = document.getElementById('btnHoriz');
+        const btnToneAcoustic = document.getElementById('btnToneAcoustic');
+        const btnToneElectric = document.getElementById('btnToneElectric');
         const btnMetro = document.getElementById('btnMetro');
         const bpmSlider = document.getElementById('bpmSlider');
         const bpmValue = document.getElementById('bpmValue');
@@ -1634,18 +1656,146 @@
         // ==========================================
         let synthCtx = null;
         let masterComp = null;
+        let guitarBus = null;
+        let bassBus = null;
+        let percBus = null;
+        let gtrBodyLow = null;
+        let gtrBodyMid = null;
+        let gtrBoxCut = null;
+        let gtrSparkle = null;
+        let gtrToneLP = null;
+        let gtrReverbWet = null;
+        let activeStrumVoices = [];
+
+        function createWarmRoomImpulse(ctx, seconds = 0.72) {
+            const sr = ctx.sampleRate;
+            const len = Math.floor(sr * seconds);
+            const buf = ctx.createBuffer(2, len, sr);
+            for (let ch = 0; ch < 2; ch++) {
+                const d = buf.getChannelData(ch);
+                let lp = 0;
+                for (let i = 0; i < len; i++) {
+                    const t = i / len;
+                    const env = Math.pow(1 - t, 2.8);
+                    const white = Math.random() * 2 - 1;
+                    // Zachte lowpass over de galm voor een warme houten kamer zonder metaalrandje
+                    lp = lp * 0.72 + white * 0.28;
+                    d[i] = lp * env;
+                }
+            }
+            return buf;
+        }
+
+        function applyGuitarToneBus() {
+            if (!synthCtx || !gtrBodyLow) return;
+            const isElectric = state.guitarTone === 'electric';
+            const t = synthCtx.currentTime;
+            if (isElectric) {
+                gtrBodyLow.frequency.setTargetAtTime(125, t, 0.02);
+                gtrBodyLow.gain.setTargetAtTime(2.6, t, 0.02);
+                gtrBodyMid.frequency.setTargetAtTime(340, t, 0.02);
+                gtrBodyMid.gain.setTargetAtTime(1.8, t, 0.02);
+                gtrBoxCut.frequency.setTargetAtTime(620, t, 0.02);
+                gtrBoxCut.gain.setTargetAtTime(-1.8, t, 0.02);
+                gtrSparkle.frequency.setTargetAtTime(2200, t, 0.02);
+                gtrSparkle.gain.setTargetAtTime(1.2, t, 0.02);
+                gtrToneLP.frequency.setTargetAtTime(3600, t, 0.02);
+                gtrReverbWet.gain.setTargetAtTime(0.27, t, 0.02);
+            } else {
+                // Warme westerngitaar (staalsnaar): volle klankkast + subtiele sprankeling + kamergalm
+                gtrBodyLow.frequency.setTargetAtTime(108, t, 0.02);
+                gtrBodyLow.gain.setTargetAtTime(4.6, t, 0.02);
+                gtrBodyMid.frequency.setTargetAtTime(235, t, 0.02);
+                gtrBodyMid.gain.setTargetAtTime(2.8, t, 0.02);
+                gtrBoxCut.frequency.setTargetAtTime(450, t, 0.02);
+                gtrBoxCut.gain.setTargetAtTime(-3.2, t, 0.02);
+                gtrSparkle.frequency.setTargetAtTime(2900, t, 0.02);
+                gtrSparkle.gain.setTargetAtTime(2.4, t, 0.02);
+                gtrToneLP.frequency.setTargetAtTime(5600, t, 0.02);
+                gtrReverbWet.gain.setTargetAtTime(0.22, t, 0.02);
+            }
+        }
 
         function ensureSynthCtx() {
             if (!synthCtx) {
                 const AC = window.AudioContext || window.webkitAudioContext;
                 synthCtx = new AC();
+
                 masterComp = synthCtx.createDynamicsCompressor();
-                masterComp.threshold.value = -16;
+                masterComp.threshold.value = -15;
                 masterComp.knee.value = 18;
-                masterComp.ratio.value = 4;
+                masterComp.ratio.value = 3.8;
                 masterComp.attack.value = 0.004;
-                masterComp.release.value = 0.12;
+                masterComp.release.value = 0.14;
                 masterComp.connect(synthCtx.destination);
+
+                // Gedeelde gitaarketen: Body EQ + zachte lokale kamergalm
+                guitarBus = synthCtx.createGain();
+                guitarBus.gain.value = 0.95;
+
+                gtrBodyLow = synthCtx.createBiquadFilter();
+                gtrBodyLow.type = 'peaking';
+                gtrBodyLow.Q.value = 1.2;
+
+                gtrBodyMid = synthCtx.createBiquadFilter();
+                gtrBodyMid.type = 'peaking';
+                gtrBodyMid.Q.value = 1.5;
+
+                gtrBoxCut = synthCtx.createBiquadFilter();
+                gtrBoxCut.type = 'peaking';
+                gtrBoxCut.Q.value = 1.4;
+
+                gtrSparkle = synthCtx.createBiquadFilter();
+                gtrSparkle.type = 'highshelf';
+
+                gtrToneLP = synthCtx.createBiquadFilter();
+                gtrToneLP.type = 'lowpass';
+
+                const gtrDry = synthCtx.createGain();
+                gtrDry.gain.value = 0.86;
+
+                const reverb = synthCtx.createConvolver();
+                reverb.buffer = createWarmRoomImpulse(synthCtx, 0.72);
+                gtrReverbWet = synthCtx.createGain();
+                gtrReverbWet.gain.value = 0.22;
+
+                guitarBus.connect(gtrBodyLow);
+                gtrBodyLow.connect(gtrBodyMid);
+                gtrBodyMid.connect(gtrBoxCut);
+                gtrBoxCut.connect(gtrSparkle);
+                gtrSparkle.connect(gtrToneLP);
+
+                gtrToneLP.connect(gtrDry);
+                gtrDry.connect(masterComp);
+                gtrToneLP.connect(reverb);
+                reverb.connect(gtrReverbWet);
+                gtrReverbWet.connect(masterComp);
+
+                // Gedeelde basketen
+                bassBus = synthCtx.createGain();
+                bassBus.gain.value = 1.0;
+                const bassLow = synthCtx.createBiquadFilter();
+                bassLow.type = 'peaking';
+                bassLow.frequency.value = 92;
+                bassLow.Q.value = 1.4;
+                bassLow.gain.value = 5.5;
+                const bassLP = synthCtx.createBiquadFilter();
+                bassLP.type = 'lowpass';
+                bassLP.frequency.value = 980;
+                bassBus.connect(bassLow);
+                bassLow.connect(bassLP);
+                bassLP.connect(masterComp);
+
+                // Percussie-bus voor gedempte chucks
+                percBus = synthCtx.createGain();
+                percBus.gain.value = 0.9;
+                percBus.connect(masterComp);
+                const percWet = synthCtx.createGain();
+                percWet.gain.value = 0.14;
+                percBus.connect(reverb);
+                reverb.connect(percWet);
+
+                applyGuitarToneBus();
             }
             if (synthCtx.state === 'suspended') {
                 synthCtx.resume().catch(() => {});
@@ -1653,64 +1803,199 @@
             return synthCtx;
         }
 
-        function playAcousticString(freq, startTime = 0, duration = 1.9, volume = 0.34, isBass = false) {
+        function chokeActiveStrum(atTime = null, fadeSec = 0.038) {
+            if (!synthCtx || activeStrumVoices.length === 0) return;
+            const now = atTime !== null ? Math.max(synthCtx.currentTime, atTime) : synthCtx.currentTime;
+            const voices = activeStrumVoices;
+            activeStrumVoices = [];
+            voices.forEach(v => {
+                try {
+                    v.gain.cancelScheduledValues(now);
+                    v.gain.setValueAtTime(Math.max(0.0001, v.gain.value || 0.08), now);
+                    v.gain.exponentialRampToValueAtTime(0.0001, now + fadeSec);
+                    v.src.stop(now + fadeSec + 0.015);
+                } catch (_) {}
+            });
+        }
+
+        function playAcousticString(freq, startTime = 0, duration = 1.9, volume = 0.34, isBass = false, opts = {}) {
             const ctx = ensureSynthCtx();
             const now = Math.max(ctx.currentTime, startTime);
             const sr = ctx.sampleRate;
-            const totalSamples = Math.floor(sr * duration);
+            const dur = Math.max(0.18, duration);
+            const totalSamples = Math.floor(sr * dur);
             const buffer = ctx.createBuffer(1, totalSamples, sr);
             const data = buffer.getChannelData(0);
 
+            const isElectric = !isBass && state.guitarTone === 'electric';
             const period = Math.max(2, Math.round(sr / freq));
             const ring = new Float32Array(period);
 
+            // Rijke plectrum-aanzet + aanslagpositie (comb-filter simuleert ~1/5e vanaf brug -> staalsnaar-warmte)
             let prev = 0;
-            const smooth = isBass ? 0.72 : 0.38;
+            const smooth = isBass ? 0.72 : (isElectric ? 0.44 : (opts.bright ? 0.22 : 0.28));
+            const pickPos = Math.max(1, Math.round(period * (opts.upstroke ? 0.17 : 0.22)));
+            const rawExcite = new Float32Array(period);
+
             for (let i = 0; i < period; i++) {
                 const white = Math.random() * 2 - 1;
                 prev = prev * smooth + white * (1 - smooth);
-                ring[i] = prev;
+                rawExcite[i] = prev;
             }
             let mean = 0;
-            for (let i = 0; i < period; i++) mean += ring[i];
+            for (let i = 0; i < period; i++) {
+                const comb = rawExcite[i] - 0.38 * rawExcite[(i + pickPos) % period];
+                ring[i] = comb;
+                mean += comb;
+            }
             mean /= period;
             for (let i = 0; i < period; i++) ring[i] -= mean;
 
-            const decay = isBass ? 0.9972 : (freq > 350 ? 0.9945 : 0.9964);
+            // Zachte aanslag-transiënt (korte plectrumtik op de eerste ~5 ms)
+            const decay = isBass
+                ? 0.9974
+                : (isElectric
+                    ? (freq > 330 ? 0.9964 : 0.9976)
+                    : (freq > 360 ? 0.9952 : 0.9968));
+            const blendA = isBass ? 0.5 : (isElectric ? 0.54 : 0.52);
+            const blendB = 1 - blendA;
+            const pickSamples = isBass ? 0 : Math.min(totalSamples, Math.floor(sr * 0.0055));
+
             let idx = 0;
             for (let i = 0; i < totalSamples; i++) {
                 const nextIdx = (idx + 1) % period;
                 const val = ring[idx];
-                data[i] = val;
-                ring[idx] = 0.5 * (val + ring[nextIdx]) * decay;
+                let out = val;
+                if (i < pickSamples) {
+                    const pEnv = 1 - (i / pickSamples);
+                    out += (Math.random() * 2 - 1) * 0.16 * pEnv * pEnv;
+                }
+                data[i] = out;
+                ring[idx] = (blendA * val + blendB * ring[nextIdx]) * decay;
                 idx = nextIdx;
             }
 
             const src = ctx.createBufferSource();
             src.buffer = buffer;
 
-            const bodyFilter = ctx.createBiquadFilter();
-            bodyFilter.type = 'peaking';
-            bodyFilter.frequency.value = isBass ? 95 : 210;
-            bodyFilter.Q.value = 1.6;
-            bodyFilter.gain.value = isBass ? 5.5 : 4.2;
-
-            const toneFilter = ctx.createBiquadFilter();
-            toneFilter.type = 'lowpass';
-            toneFilter.frequency.value = isBass ? 950 : 4200;
-
             const gain = ctx.createGain();
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(volume, now + 0.006);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+            gain.gain.linearRampToValueAtTime(volume, now + (isBass ? 0.007 : 0.004));
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
 
-            src.connect(bodyFilter);
-            bodyFilter.connect(toneFilter);
-            toneFilter.connect(gain);
-            gain.connect(masterComp);
+            src.connect(gain);
+            gain.connect(isBass ? bassBus : guitarBus);
 
             src.start(now);
-            src.stop(now + duration + 0.02);
+            src.stop(now + dur + 0.025);
+
+            if (opts.trackStrum) {
+                activeStrumVoices.push({ src, gain });
+                if (activeStrumVoices.length > 24) {
+                    activeStrumVoices = activeStrumVoices.slice(-18);
+                }
+            }
+        }
+
+        function playGuitarChuck(startTime = 0, volume = 0.24) {
+            const ctx = ensureSynthCtx();
+            const now = Math.max(ctx.currentTime, startTime);
+            const sr = ctx.sampleRate;
+            const dur = 0.068;
+            const len = Math.floor(sr * dur);
+            const buf = ctx.createBuffer(1, len, sr);
+            const d = buf.getChannelData(0);
+
+            for (let i = 0; i < len; i++) {
+                const t = i / len;
+                const env = Math.pow(1 - t, 3.2);
+                const thump = Math.sin(2 * Math.PI * 185 * (i / sr)) * 0.35;
+                d[i] = ((Math.random() * 2 - 1) * 0.72 + thump) * env;
+            }
+
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1350;
+            bp.Q.value = 0.85;
+
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(volume, now + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+            src.connect(bp);
+            bp.connect(g);
+            g.connect(percBus);
+
+            src.start(now);
+            src.stop(now + dur + 0.015);
+        }
+
+        function playChordStrumMidis(midis, dir = 'D', accent = 1.0, duration = 1.65, isBass = false, shouldChoke = false) {
+            if (!Array.isArray(midis) || midis.length === 0) return;
+            const ctx = ensureSynthCtx();
+            const now = ctx.currentTime + 0.015;
+
+            if (shouldChoke) {
+                chokeActiveStrum(now, 0.035);
+            }
+
+            if (dir === 'X') {
+                playGuitarChuck(now, 0.24 * accent);
+                return;
+            }
+
+            if (dir === 'B') {
+                const bassMidi = midis[0];
+                playAcousticString(midiToFreq(bassMidi), now, duration, 0.32 * accent, isBass, { trackStrum: true });
+                return;
+            }
+
+            const isUp = dir === 'U';
+            let notes = midis.slice();
+            if (isUp) {
+                // Opslag raakt vooral de bovenste 3 à 4 snaren van hoog naar laag
+                notes = notes.slice(-Math.min(4, notes.length)).reverse();
+            }
+
+            const baseSpread = isUp ? 0.013 : (dir === 'd' ? 0.016 : 0.022);
+            const baseVol = (isUp ? 0.19 : (dir === 'd' ? 0.21 : 0.26)) * accent;
+
+            notes.forEach((m, idx) => {
+                // Subtiele humanize in timing en dynamiek
+                const jitterT = (Math.random() - 0.5) * 0.004;
+                const jitterV = 0.92 + Math.random() * 0.16;
+                const strAtten = isUp ? (1 - idx * 0.06) : (1 - idx * 0.03);
+                const t = Math.max(now, now + idx * baseSpread + jitterT);
+                playAcousticString(midiToFreq(m), t, duration, baseVol * jitterV * strAtten, isBass, {
+                    upstroke: isUp,
+                    bright: isUp || accent > 1.05,
+                    trackStrum: true
+                });
+            });
+        }
+
+        function playChordArpeggioStep(midis, stepIdx, duration = 1.35, isBass = false) {
+            if (!Array.isArray(midis) || midis.length === 0) return;
+            const ctx = ensureSynthCtx();
+            const now = ctx.currentTime + 0.015;
+            const n = midis.length;
+            const hi1 = n - 1;
+            const hi2 = Math.max(0, n - 2);
+            const mid1 = Math.max(0, n - 3);
+            const bass2 = Math.min(1, n - 1);
+            // Klassiek warm 8e-noten tokkelpatroon: bas -> midden -> b-snaar -> e-snaar -> b -> midden -> e -> b
+            const pattern = [0, mid1, hi2, hi1, hi2, mid1, bass2, hi2];
+            const pickIdx = pattern[stepIdx % pattern.length];
+            const m = midis[pickIdx];
+            const vol = pickIdx === 0 ? 0.30 : (0.22 + Math.random() * 0.04);
+            playAcousticString(midiToFreq(m), now, duration, vol, isBass, {
+                bright: pickIdx === hi1,
+                trackStrum: false
+            });
         }
 
         function playChordByRoot(rootPc, quality = 'minor') {
@@ -1754,25 +2039,21 @@
                 chosenMidis.push(base, base + ivs[1], base + ivs[2], base + 12);
             }
 
-            chosenMidis.forEach((m, idx) => {
-                playAcousticString(midiToFreq(m), now + idx * 0.032, 2.2, 0.28, false);
-            });
+            playChordStrumMidis(chosenMidis, 'D', 1.0, 2.2, false, false);
         }
 
         // Speelt een concrete 6-snarige akkoordgreep af met exacte Capo-offset
-        function playChordVoicing(voicing, capo = 0) {
+        function playChordVoicing(voicing, capo = 0, dir = 'D', accent = 1.0, duration = 2.2, shouldChoke = false) {
             if (!voicing || !Array.isArray(voicing.frets)) return;
-            const ctx = ensureSynthCtx();
-            const now = ctx.currentTime + 0.02;
             const inst = getInst();
-            let strumIdx = 0;
+            const midis = [];
             for (let s = 0; s < Math.min(inst.count, voicing.frets.length); s++) {
                 const relFret = voicing.frets[s];
                 if (relFret < 0) continue;
-                const midi = inst.midi[s] + capo + relFret;
-                playAcousticString(midiToFreq(midi), now + strumIdx * 0.032, 2.2, 0.28, inst.isBass);
-                strumIdx++;
+                midis.push(inst.midi[s] + capo + relFret);
             }
+            if (midis.length === 0) return;
+            playChordStrumMidis(midis, dir, accent, duration, inst.isBass, shouldChoke);
         }
 
         // ==========================================
@@ -3039,6 +3320,23 @@
         let liveChordStableName = null;
         let liveChordStableCount = 0;
         let liveChordConfirmed = null;
+        const micChordSmoothState = { chroma: new Float32Array(12), bass: new Float32Array(12) };
+        const mp3ChordSmoothState = { chroma: new Float32Array(12), bass: new Float32Array(12) };
+
+        function resetChordSmoothState(smoothObj) {
+            if (!smoothObj) return;
+            smoothObj.chroma.fill(0);
+            smoothObj.bass.fill(0);
+        }
+
+        function updateMicLevelBar(levelPct, isStrong = false) {
+            if (!micLevelBar) return;
+            const pct = Math.max(0, Math.min(100, Math.round(levelPct)));
+            micLevelBar.style.width = `${pct}%`;
+            micLevelBar.className = 'h-full transition-all duration-75 rounded-full ' + (
+                isStrong ? 'bg-emerald-400' : (pct > 18 ? 'bg-sky-400' : 'bg-zinc-500')
+            );
+        }
 
         async function toggleMicrophone(forceOn = false) {
             hideError();
@@ -3104,6 +3402,8 @@
             liveChordStableName = null;
             liveChordStableCount = 0;
             liveChordConfirmed = null;
+            resetChordSmoothState(micChordSmoothState);
+            updateMicLevelBar(0, false);
             updateTunerDisplay(null);
             updateMicUI();
             if (state.activeTab === 'vocal') renderVocalVoiceChart(state.vocalResult);
@@ -3424,64 +3724,129 @@
         }
 
         function detectChordFromAnalyser(analyser, sampleRate, freqBuf, opts = {}) {
-            const minEnergy = opts.minEnergy !== undefined ? opts.minEnergy : 12;
-            const minScore = opts.minScore !== undefined ? opts.minScore : 0.34;
+            const minEnergy = opts.minEnergy !== undefined ? opts.minEnergy : 6.0;
+            const minScore = opts.minScore !== undefined ? opts.minScore : 0.24;
+            const noiseFloorDb = opts.noiseFloorDb !== undefined ? opts.noiseFloorDb : -76;
+            const smoothObj = opts.smoothState || null;
+            const alpha = opts.alpha !== undefined ? opts.alpha : 0.36;
+
             analyser.getFloatFrequencyData(freqBuf);
-            const chroma = new Float32Array(12);
+            const rawChroma = new Float32Array(12);
+            const rawBass = new Float32Array(12);
             const binHz = sampleRate / (freqBuf.length * 2);
-            let totalEnergy = 0;
+            let rawEnergy = 0;
 
             for (let b = 2; b < freqBuf.length; b++) {
                 const hz = b * binHz;
-                if (hz < 65 || hz > 1400) continue;
+                if (hz < 70 || hz > 1300) continue;
                 const db = freqBuf[b];
-                if (db < -68) continue;
-                const mag = Math.pow(10, (db + 70) / 20);
+                if (db < noiseFloorDb) continue;
+                // Gecomprimeerde schaal (/28 i.p.v. /20) zodat de grondtoon de terts en kwint niet wegdrukt
+                const mag = Math.pow(10, (db - noiseFloorDb) / 28);
                 const midi = Math.round(69 + 12 * Math.log2(hz / 440));
                 const pc = ((midi % 12) + 12) % 12;
-                chroma[pc] += mag;
-                totalEnergy += mag;
+                const bandWeight = hz < 340 ? 1.22 : (hz < 760 ? 1.0 : 0.72);
+                const weighted = mag * bandWeight;
+                rawChroma[pc] += weighted;
+                rawEnergy += weighted;
+                if (hz <= 265) {
+                    rawBass[pc] += mag;
+                }
+            }
+
+            if (opts.onLevel) {
+                const lvlPct = Math.min(100, (rawEnergy / Math.max(1, minEnergy * 3.8)) * 100);
+                opts.onLevel(lvlPct, rawEnergy >= minEnergy);
+            }
+
+            let chroma = rawChroma;
+            let bass = rawBass;
+            let totalEnergy = rawEnergy;
+
+            if (smoothObj) {
+                if (rawEnergy < minEnergy * 0.55) {
+                    // Laat oude klank snel wegzakken bij stilte tussen akkoorden
+                    for (let pc = 0; pc < 12; pc++) {
+                        smoothObj.chroma[pc] *= 0.52;
+                        smoothObj.bass[pc] *= 0.52;
+                    }
+                    return null;
+                }
+                totalEnergy = 0;
+                for (let pc = 0; pc < 12; pc++) {
+                    smoothObj.chroma[pc] = smoothObj.chroma[pc] * (1 - alpha) + rawChroma[pc] * alpha;
+                    smoothObj.bass[pc] = smoothObj.bass[pc] * (1 - alpha) + rawBass[pc] * alpha;
+                    totalEnergy += smoothObj.chroma[pc];
+                }
+                chroma = smoothObj.chroma;
+                bass = smoothObj.bass;
             }
 
             if (totalEnergy < minEnergy) return null;
 
             let strongCount = 0;
             let maxWeight = 0;
+            let bassTotal = 0;
             for (let pc = 0; pc < 12; pc++) {
                 const w = chroma[pc] / totalEnergy;
-                if (w >= 0.16) strongCount++;
+                if (w >= 0.11) strongCount++;
                 if (w > maxWeight) maxWeight = w;
+                bassTotal += bass[pc];
             }
-            if (strongCount < 2 || maxWeight > 0.72) return null;
+            if (strongCount < 2 || maxWeight > 0.80) return null;
 
             let bestScore = -Infinity;
             let bestChord = null;
 
             for (let root = 0; root < 12; root++) {
+                const rootBassShare = bassTotal > 0 ? (bass[root] / bassTotal) : 0;
+                const maj3W = chroma[(root + 4) % 12] / totalEnergy;
+                const min3W = chroma[(root + 3) % 12] / totalEnergy;
+
                 for (const tpl of CHORD_TEMPLATES) {
+                    const isBasicTriad = tpl.suffix === '' || tpl.suffix === 'm';
+                    const isPower = tpl.suffix === '5';
+                    const needsSeventh = tpl.suffix === '7' || tpl.suffix === 'm7' || tpl.suffix === 'maj7';
+
+                    if (needsSeventh) {
+                        const seventhIv = tpl.suffix === 'maj7' ? 11 : 10;
+                        const thirdIv = tpl.suffix === 'm7' ? 3 : 4;
+                        const seventhW = chroma[(root + seventhIv) % 12] / totalEnergy;
+                        const thirdW = chroma[(root + thirdIv) % 12] / totalEnergy;
+                        if (seventhW < 0.13 || thirdW < 0.08) continue;
+                    }
+
+                    // Powerchord alleen kiezen als er niet duidelijk een grote of kleine terts klinkt
+                    if (isPower && (maj3W >= 0.10 || min3W >= 0.10)) {
+                        continue;
+                    }
+
                     let score = 0;
                     let missingPenalty = 0;
                     for (const iv of tpl.intervals) {
                         const w = chroma[(root + iv) % 12] / totalEnergy;
-                        if (w < 0.06) missingPenalty += 0.18;
-                    }
-
-                    const needsSeventh = tpl.suffix === '7' || tpl.suffix === 'm7' || tpl.suffix === 'maj7';
-                    if (needsSeventh) {
-                        const seventhIv = tpl.suffix === 'maj7' ? 11 : 10;
-                        const seventhWeight = chroma[(root + seventhIv) % 12] / totalEnergy;
-                        if (seventhWeight < 0.11) continue;
+                        if (w < 0.055) missingPenalty += 0.15;
                     }
 
                     for (let pc = 0; pc < 12; pc++) {
                         const iv = (pc - root + 12) % 12;
                         const weight = chroma[pc] / totalEnergy;
                         if (tpl.intervals.includes(iv)) {
-                            score += weight * (iv === 0 ? 1.35 : 1.0);
+                            const ivBoost = iv === 0 ? 1.30 : ((iv === 3 || iv === 4) ? 1.12 : 1.0);
+                            score += weight * ivBoost;
                         } else {
-                            score -= weight * 0.75;
+                            // Mildere aftrek zodat natuurlijke gitaarboventonen de score niet vernielen
+                            score -= weight * 0.45;
                         }
                     }
+
+                    // Voorkeur voor bas-grondtoon en standaard majeur/mineur drieklanken
+                    if (rootBassShare >= 0.22) score += 0.11;
+                    else if (rootBassShare >= 0.12) score += 0.05;
+
+                    if (isBasicTriad) score += 0.055;
+                    else if (isPower) score -= 0.04;
+
                     score -= missingPenalty;
 
                     if (score > bestScore) {
@@ -3513,6 +3878,13 @@
 
             if (useNoteMode) {
                 micAnalyser.getFloatTimeDomainData(micTimeBuf);
+                if (!isTunerTab && !isVocalTab) {
+                    let rms = 0;
+                    for (let i = 0; i < micTimeBuf.length; i++) rms += micTimeBuf[i] * micTimeBuf[i];
+                    rms = Math.sqrt(rms / micTimeBuf.length);
+                    updateMicLevelBar(Math.min(100, (rms / 0.06) * 100), rms >= 0.0085);
+                }
+
                 let minF, maxF;
                 if (isVocalTab) {
                     minF = 52;
@@ -3596,7 +3968,14 @@
                     }
                 }
             } else {
-                const chord = detectChordFromAnalyser(micAnalyser, micCtx.sampleRate, micFreqBuf, { minEnergy: 22, minScore: 0.40 });
+                const chord = detectChordFromAnalyser(micAnalyser, micCtx.sampleRate, micFreqBuf, {
+                    minEnergy: 5.5,
+                    minScore: 0.24,
+                    noiseFloorDb: -76,
+                    smoothState: micChordSmoothState,
+                    alpha: 0.36,
+                    onLevel: updateMicLevelBar
+                });
                 if (chord) {
                     if (liveChordStableName === chord.name) {
                         liveChordStableCount++;
@@ -3604,7 +3983,9 @@
                         liveChordStableName = chord.name;
                         liveChordStableCount = 1;
                     }
-                    if (liveChordStableCount >= 3) {
+
+                    // 1-staps bevestiging (rolling chroma dempt al ~250ms, dus 2 frames is snel én stabiel)
+                    if (liveChordStableCount >= 2) {
                         liveChordConfirmed = chord;
                     }
 
@@ -3620,14 +4001,7 @@
                         pitchStatus.textContent = 'Tik = Toonsoort';
                         pitchStatus.className = 'text-[10px] font-semibold text-emerald-400 hidden sm:inline';
 
-                        if (micChordCandName === activeChord.name) {
-                            micChordCandCount++;
-                        } else {
-                            micChordCandName = activeChord.name;
-                            micChordCandCount = 1;
-                        }
-
-                        if (micChordCandCount >= 3 && lastMicCardChordName !== activeChord.name) {
+                        if (lastMicCardChordName !== activeChord.name) {
                             lastMicCardChordName = activeChord.name;
                             openChordCard(activeChord.root, activeChord.suffix, 'Mic', false);
                         }
@@ -3636,7 +4010,7 @@
                             renderFretboard();
                         }
                     }
-                } else if (state.detectedChord !== null && now - state.lastDetectedTime > 450) {
+                } else if (state.detectedChord !== null && now - state.lastDetectedTime > 900) {
                     state.detectedChord = null;
                     liveChordStableName = null;
                     liveChordStableCount = 0;
@@ -5855,7 +6229,13 @@
             if (now - lastMp3Analysis < 80) return;
             lastMp3Analysis = now;
 
-            const chord = detectChordFromAnalyser(mp3Analyser, mp3Ctx.sampleRate, mp3FreqBuf);
+            const chord = detectChordFromAnalyser(mp3Analyser, mp3Ctx.sampleRate, mp3FreqBuf, {
+                minEnergy: 8.0,
+                minScore: 0.25,
+                noiseFloorDb: -74,
+                smoothState: mp3ChordSmoothState,
+                alpha: 0.42
+            });
             if (chord) {
                 mp3ChordBadge.textContent = chord.name;
                 if (!state.micActive) {
@@ -5953,11 +6333,26 @@
         // ==========================================
         // 10b. Liedje & Oefenschema (Diagrammen, Slimme Capo & Maatspeler)
         // ==========================================
+        const SONG_RHYTHMS = [
+            { id: 'pop',    label: 'Pop',      beats: 4, steps: ['D', '.', 'D', 'U', '.', 'U', 'D', 'U'] },
+            { id: 'rock',   label: 'Rock',     beats: 4, steps: ['D', 'd', 'D', 'd', 'D', 'd', 'D', 'd'] },
+            { id: 'ballad', label: 'Tokkel',   beats: 4, steps: ['A', 'A', 'A', 'A', 'A', 'A', 'A', 'A'] },
+            { id: 'chuck',  label: 'Chuck',    beats: 4, steps: ['D', '.', 'X', 'U', '.', 'U', 'X', 'U'] },
+            { id: 'waltz',  label: 'Wals 3/4', beats: 3, steps: ['B', '.', 'D', '.', 'd', '.'] },
+            { id: 'once',   label: '1× Maat',  beats: 4, steps: ['D', '.', '.', '.', '.', '.', '.', '.'] }
+        ];
+
+        function getSongRhythmDef(song) {
+            const id = (song && song.rhythm) ? song.rhythm : 'pop';
+            return SONG_RHYTHMS.find(r => r.id === id) || SONG_RHYTHMS[0];
+        }
+
         const DEFAULT_SONGS = [
             {
                 id: 'starter_pop_capo3',
                 title: 'Pop Klassieker (Capo 3 test)',
                 bpm: 96,
+                rhythm: 'pop',
                 sections: [
                     { name: 'Couplet', bars: ['Bb', 'Bb', 'Dm', 'Dm', 'Eb', 'Eb', 'Gm', 'Eb'] },
                     { name: 'Refrein', bars: ['Eb', 'F', 'Bb', 'Gm', 'Eb', 'F', 'Bb', 'Bb'] }
@@ -5967,6 +6362,7 @@
                 id: 'starter_90s_open',
                 title: '90s Acoustic Strummer',
                 bpm: 88,
+                rhythm: 'rock',
                 sections: [
                     { name: 'Couplet', bars: ['Em', 'G', 'D', 'A7', 'Em', 'G', 'D', 'A7'] },
                     { name: 'Refrein', bars: ['C', 'G', 'D', 'Em', 'C', 'D', 'Em', 'Em'] }
@@ -5976,6 +6372,7 @@
                 id: 'starter_ballad_f',
                 title: 'Ballad in F (Capo 5 test)',
                 bpm: 84,
+                rhythm: 'ballad',
                 sections: [
                     { name: 'Couplet', bars: ['F', 'C', 'Dm', 'Bb', 'F', 'C', 'Bb', 'C'] },
                     { name: 'Brug',    bars: ['Dm', 'Bb', 'F', 'C', 'Dm', 'Bb', 'C7', 'C7'] }
@@ -5990,6 +6387,7 @@
                 id: s.id,
                 title: s.title,
                 bpm: s.bpm,
+                rhythm: s.rhythm || 'pop',
                 sections: s.sections.map(sec => ({ name: sec.name, bars: [...sec.bars] }))
             }));
         }
@@ -6116,8 +6514,8 @@
             state.songVoicingPrefs[key] = ((nextIdx % total) + total) % total;
         }
 
-        function playParsedSongChord(parsed, songId) {
-            if (!parsed) return;
+        function getSongChordMidis(parsed, songId) {
+            if (!parsed) return [];
             const inst = getInst();
             const isStandardGuitar = !inst.isBass && state.tuningId === 'standard';
             const capo = state.capo || 0;
@@ -6127,11 +6525,29 @@
                 const voicings = getChordVoicings(shapeRoot, parsed.suffix);
                 if (voicings.length > 0) {
                     const vIdx = getSongVoicingIdx(songId || 'song', shapeRoot, parsed.suffix, voicings.length);
-                    playChordVoicing(voicings[vIdx], capo);
-                    return;
+                    const v = voicings[vIdx];
+                    const midis = [];
+                    for (let s = 0; s < Math.min(inst.count, v.frets.length); s++) {
+                        if (v.frets[s] >= 0) midis.push(inst.midi[s] + capo + v.frets[s]);
+                    }
+                    if (midis.length > 0) return midis;
                 }
             }
-            playChordByRoot(parsed.root, parsed.quality);
+
+            const floorMidi = (inst.midi[0] || 40) + capo + (inst.isBass ? 0 : 8);
+            const base = floorMidi + ((parsed.root - (floorMidi % 12) + 12) % 12);
+            const ivs = parsed.intervals || (parsed.quality === 'minor' ? [0, 3, 7] : [0, 4, 7]);
+            const out = ivs.map(iv => base + iv);
+            if (!inst.isBass && out.length < 4) out.push(base + 12);
+            return out;
+        }
+
+        function playParsedSongChord(parsed, songId, dir = 'D', accent = 1.0, duration = 1.9, shouldChoke = false) {
+            if (!parsed) return;
+            const inst = getInst();
+            const midis = getSongChordMidis(parsed, songId);
+            if (midis.length === 0) return;
+            playChordStrumMidis(midis, dir, accent, duration, inst.isBass, shouldChoke);
         }
 
         function computeBestCapoForSong(song) {
@@ -6253,7 +6669,7 @@
             }));
         }
 
-        function updateSongBeatDots(beat, isCountdown = false, countdownVal = 0) {
+        function updateSongBeatDots(beat, isCountdown = false, countdownVal = 0, totalBeats = 4) {
             if (songCountdownBadge) {
                 if (isCountdown && countdownVal > 0) {
                     songCountdownBadge.textContent = `Aftellen: ${countdownVal}`;
@@ -6265,6 +6681,10 @@
             if (!songBeatDots) return;
             const dots = songBeatDots.querySelectorAll('span');
             dots.forEach((dot, idx) => {
+                if (idx >= totalBeats) {
+                    dot.className = 'hidden';
+                    return;
+                }
                 if (!state.songPlaying || isCountdown) {
                     dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-700 transition-colors';
                 } else if (idx === beat) {
@@ -6280,10 +6700,13 @@
         function stopSongPlayback() {
             if (songPlayTimer) clearInterval(songPlayTimer);
             songPlayTimer = null;
+            chokeActiveStrum(null, 0.045);
             state.songPlaying = false;
             state.songCountdownVal = 0;
             state.songBeatInBar = 0;
-            updateSongBeatDots(0, false, 0);
+            state.songStepInBar = 0;
+            const rDef = getSongRhythmDef(getActiveSong());
+            updateSongBeatDots(0, false, 0, rDef.beats);
             syncSongTransportUI();
         }
 
@@ -6335,6 +6758,7 @@
 
             state.songPlaying = true;
             state.songBeatInBar = 0;
+            state.songStepInBar = 0;
 
             let startIdx = state.songActiveBarFlatIdx;
             if (startIdx < 0 || startIdx >= flatBars.length) startIdx = 0;
@@ -6345,23 +6769,32 @@
                 }
             }
             state.songActiveBarFlatIdx = startIdx;
+            // Aftellen in kwartnoten (6 halve-tellen = 3-2-1)
+            let countInEighths = state.songCountIn ? 6 : 0;
             state.songCountdownVal = state.songCountIn ? 3 : 0;
 
             syncSongTransportUI();
 
-            const playBeat = () => {
+            const playEighth = () => {
                 if (!state.songPlaying) return;
 
-                if (state.songCountdownVal > 0) {
-                    if (state.songSoundMode !== 'mute') {
-                        playMetroClick(state.songCountdownVal === 1);
+                const curSong = getActiveSong();
+                const rDef = getSongRhythmDef(curSong);
+                const totalSteps = rDef.steps.length; // 8 (4/4) of 6 (3/4)
+
+                if (countInEighths > 0) {
+                    if (countInEighths % 2 === 0) {
+                        const val = countInEighths / 2;
+                        state.songCountdownVal = val;
+                        if (state.songSoundMode !== 'mute') {
+                            playMetroClick(val === 1);
+                        }
+                        updateSongBeatDots(0, true, val, rDef.beats);
                     }
-                    updateSongBeatDots(0, true, state.songCountdownVal);
-                    state.songCountdownVal--;
+                    countInEighths--;
                     return;
                 }
 
-                const curSong = getActiveSong();
                 const bars = flattenSongBars(curSong);
                 if (bars.length === 0) {
                     stopSongPlayback();
@@ -6369,25 +6802,50 @@
                 }
 
                 const curBar = bars[state.songActiveBarFlatIdx] || bars[0];
-                const beat = state.songBeatInBar;
+                const step = state.songStepInBar % totalSteps;
+                const beat = Math.floor(step / 2);
+                const isOnBeat = (step % 2 === 0);
+                const eighthSec = (60 / state.bpm) / 2;
 
-                if (beat === 0) {
+                if (step === 0) {
                     highlightActiveSongBarAndDiagram(true);
-                    if (state.songSoundMode === 'chord' && curBar.parsed) {
-                        playParsedSongChord(curBar.parsed, curSong.id);
-                    } else if (state.songSoundMode === 'click') {
-                        playMetroClick(true);
+                }
+                if (isOnBeat) {
+                    updateSongBeatDots(beat, false, 0, rDef.beats);
+                }
+
+                if (state.songSoundMode === 'click') {
+                    if (isOnBeat) playMetroClick(beat === 0);
+                } else if (state.songSoundMode === 'chord' && curBar.parsed) {
+                    const action = rDef.steps[step];
+                    if (action && action !== '.') {
+                        const inst = getInst();
+                        const midis = getSongChordMidis(curBar.parsed, curSong.id);
+                        if (action === 'A') {
+                            // Tokkelpatroon: laat noten natuurlijk doorklinken binnen de maat
+                            if (step === 0) chokeActiveStrum(null, 0.045);
+                            playChordArpeggioStep(midis, step, Math.max(0.75, eighthSec * 4.2), inst.isBass);
+                        } else {
+                            // Accent op tel 1 en subtiele nadruk op tel 2/4 bij Rock
+                            let accent = 0.94;
+                            if (step === 0) accent = 1.12;
+                            else if (rDef.id === 'rock' && (step === 2 || step === 6)) accent = 1.06;
+                            else if (action === 'U') accent = 0.86;
+                            const dur = rDef.id === 'once'
+                                ? Math.max(1.2, eighthSec * 7.5)
+                                : Math.max(0.45, eighthSec * (action === 'B' ? 3.2 : 2.6));
+                            playChordStrumMidis(midis, action, accent, dur, inst.isBass, true);
+                        }
                     }
-                } else {
-                    if (state.songSoundMode === 'click' || state.songSoundMode === 'chord') {
+                    // Bij 1x per maat subtiele klik op tel 2, 3, 4 om tempo vast te houden
+                    if (rDef.id === 'once' && isOnBeat && beat > 0) {
                         playMetroClick(false);
                     }
                 }
 
-                updateSongBeatDots(beat, false, 0);
-
-                state.songBeatInBar++;
-                if (state.songBeatInBar >= 4) {
+                state.songStepInBar++;
+                if (state.songStepInBar >= totalSteps) {
+                    state.songStepInBar = 0;
                     state.songBeatInBar = 0;
                     let nextIdx = state.songActiveBarFlatIdx + 1;
 
@@ -6407,15 +6865,20 @@
                     }
 
                     state.songActiveBarFlatIdx = nextIdx;
+                } else {
+                    state.songBeatInBar = Math.floor(state.songStepInBar / 2);
                 }
             };
 
-            playBeat();
-            songPlayTimer = setInterval(playBeat, (60 / state.bpm) * 1000);
+            playEighth();
+            songPlayTimer = setInterval(playEighth, ((60 / state.bpm) / 2) * 1000);
         }
 
         function syncSongTransportUI() {
             if (!btnSongPlay) return;
+            const song = getActiveSong();
+            const rDef = getSongRhythmDef(song);
+
             btnSongPlay.textContent = state.songPlaying ? '■ Stop' : '▶ Start';
             btnSongPlay.className = state.songPlaying
                 ? 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold active:scale-95 transition shrink-0'
@@ -6429,16 +6892,24 @@
                     : 'px-2 py-1.5 rounded-xl bg-zinc-900 border border-white/10 text-zinc-500 text-[10px] font-mono-code font-bold active:scale-95 transition shrink-0';
             }
 
+            if (btnSongRhythm) {
+                btnSongRhythm.textContent = `🎸 ${rDef.label}`;
+                btnSongRhythm.className = 'py-1.5 px-1.5 rounded-xl border text-[11px] font-semibold active:scale-95 transition truncate ' + (
+                    rDef.id === 'once'
+                        ? 'bg-zinc-900 border-white/10 text-zinc-300'
+                        : 'bg-sky-500/15 border-sky-400/40 text-sky-200'
+                );
+            }
+
             if (btnSongLoop) {
-                const song = getActiveSong();
                 const secName = (state.songLoopMode === 'section' && song && song.sections[state.songLoopSectionIdx])
                     ? song.sections[state.songLoopSectionIdx].name
                     : 'Sectie';
                 const loopText = state.songLoopMode === 'all'
-                    ? '🔁 Loop: Alles'
-                    : (state.songLoopMode === 'section' ? `🔁 Loop: ${secName}` : '🔁 Loop: Uit');
+                    ? '🔁 Alles'
+                    : (state.songLoopMode === 'section' ? `🔁 ${secName}` : '🔁 Uit');
                 btnSongLoop.textContent = loopText;
-                btnSongLoop.className = 'flex-1 py-1.5 px-2 rounded-xl border text-[11px] font-semibold active:scale-95 transition truncate ' + (
+                btnSongLoop.className = 'py-1.5 px-1.5 rounded-xl border text-[11px] font-semibold active:scale-95 transition truncate ' + (
                     state.songLoopMode === 'off'
                         ? 'bg-zinc-900 border-white/10 text-zinc-400'
                         : 'bg-sky-500/15 border-sky-400/40 text-sky-200'
@@ -6447,10 +6918,10 @@
 
             if (btnSongSound) {
                 const soundText = state.songSoundMode === 'chord'
-                    ? '🔊 Akkoord'
-                    : (state.songSoundMode === 'click' ? '🥁 Alleen tik' : '🔇 Stil');
+                    ? '🔊 Gitaar'
+                    : (state.songSoundMode === 'click' ? '🥁 Tik' : '🔇 Stil');
                 btnSongSound.textContent = soundText;
-                btnSongSound.className = 'flex-1 py-1.5 px-2 rounded-xl border text-[11px] font-semibold active:scale-95 transition truncate ' + (
+                btnSongSound.className = 'py-1.5 px-1.5 rounded-xl border text-[11px] font-semibold active:scale-95 transition truncate ' + (
                     state.songSoundMode === 'mute'
                         ? 'bg-zinc-900 border-white/10 text-zinc-400'
                         : 'bg-zinc-900 border-white/15 text-zinc-200'
@@ -6623,9 +7094,14 @@
                 return { error: 'AI gaf geen speelbare akkoorden terug. Probeer een bekender nummer of voer handmatig in.' };
             }
 
+            const rawRhythm = String(parsed.rhythm || '').trim().toLowerCase();
+            const validRhythmIds = SONG_RHYTHMS.map(r => r.id);
+            const rhythm = validRhythmIds.includes(rawRhythm) ? rawRhythm : 'pop';
+
             return {
                 title: String(parsed.title || fallbackTitle).trim().slice(0, 64),
                 bpm: Math.max(45, Math.min(180, Math.round(Number(parsed.bpm) || 96))),
+                rhythm,
                 note: String(parsed.note || '').trim().slice(0, 140),
                 sections: cleanSections,
                 simplifiedCount
@@ -6640,10 +7116,11 @@
                     : '') +
                 'Geef UITSLUITEND één geldig JSON-object terug, zonder markdown-codeblokken of tekst eromheen. ' +
                 'Formaat als je het nummer kent/vindt: ' +
-                '{"found":true,"title":"Artiest - Titel","bpm":96,"note":"Korte Nederlandse speeltip van max 14 woorden (bijv. slagritme of originele stemming)","sections":[{"name":"Couplet","bars":["C","G","Am","F"]}]}. ' +
+                '{"found":true,"title":"Artiest - Titel","bpm":96,"rhythm":"pop","note":"Korte Nederlandse speeltip van max 14 woorden (bijv. slagritme of originele stemming)","sections":[{"name":"Couplet","bars":["C","G","Am","F"]}]}. ' +
                 'Regels: ' +
                 '1. Geef altijd de KLINKENDE akkoorden (standaardstemming, Capo 0). Reken zelf NOOIT om naar een capo-versie. ' +
-                '2. Zet 1 akkoord per maat (4 tellen), bij voorkeur 4 of 8 maten per sectie, en houd het compact en speelbaar (2 tot 4 hoofdsecties zoals Intro, Couplet, Refrein, Brug; max 36 maten totaal). ' +
+                '2. Kies voor "rhythm" exact één van: "pop" (standaard 4/4 slag), "rock" (stevige 8e-noten rock), "ballad" (rustige tokkel/arpeggio zoals Yesterday), "chuck" (ritmisch met gedempte slag op 2 en 4), "waltz" (3/4 maatsoort), of "once" (1 aanslag per maat). ' +
+                '3. Zet 1 akkoord per maat, bij voorkeur 4 of 8 maten per sectie, en houd het compact en speelbaar (2 tot 4 hoofdsecties zoals Intro, Couplet, Refrein, Brug; max 36 maten totaal). ' +
                 '3. Gebruik standaard akkoordnotatie zoals C, Am, Bb, Eb, F#m, G7, Dm7, Cmaj7, Dsus4, Cadd9. ' +
                 '4. Voeg NOOIT songteksten toe. ' +
                 '5. Ken of vind je het gevraagde nummer niet, geef dan terug: {"found":false,"reason":"Korte Nederlandse uitleg"}.';
@@ -6783,6 +7260,7 @@
                     id: existingSame ? existingSame.id : ('song_ai_' + Date.now()),
                     title: norm.title,
                     bpm: norm.bpm,
+                    rhythm: norm.rhythm || 'pop',
                     note: norm.note,
                     aiGenerated: true,
                     aiMode,
@@ -7181,6 +7659,9 @@
             });
 
             highlightActiveSongBarAndDiagram(false);
+            if (!state.songPlaying) {
+                updateSongBeatDots(0, false, 0, getSongRhythmDef(song).beats);
+            }
             syncSongTransportUI();
             requestAnimationFrame(updateSongDiagCounter);
         }
@@ -7397,6 +7878,11 @@
             btnRighty.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition ' + (!state.leftHanded ? 'bg-amber-500 text-black' : 'text-zinc-400');
             btnVert.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition ' + (state.orientation === 'vertical' ? 'bg-zinc-700 text-white' : 'text-zinc-400');
             btnHoriz.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition ' + (state.orientation === 'horizontal' ? 'bg-zinc-700 text-white' : 'text-zinc-400');
+            if (btnToneAcoustic && btnToneElectric) {
+                const isElec = state.guitarTone === 'electric';
+                btnToneAcoustic.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition ' + (!isElec ? 'bg-amber-500 text-black' : 'text-zinc-400');
+                btnToneElectric.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition ' + (isElec ? 'bg-sky-500 text-black' : 'text-zinc-400');
+            }
             bpmSlider.value = state.bpm;
             bpmValue.textContent = state.bpm;
 
@@ -7457,6 +7943,7 @@
             micChordCandName = null;
             micChordCandCount = 0;
             lastMicCardChordName = null;
+            resetChordSmoothState(micChordSmoothState);
             pitchNote.textContent = '--';
             pitchStatus.textContent = 'Speel akkoord...';
             updateMicUI();
@@ -7582,6 +8069,7 @@
             micChordCandName = null;
             micChordCandCount = 0;
             lastMicCardChordName = null;
+            resetChordSmoothState(micChordSmoothState);
             pitchNote.textContent = '--';
             pitchStatus.textContent = 'Speel akkoord...';
             if (!state.micActive) {
@@ -7874,6 +8362,23 @@
             state.songCountIn = !state.songCountIn;
             syncSongTransportUI();
         });
+        btnSongRhythm.addEventListener('click', () => {
+            const song = getActiveSong();
+            if (!song) return;
+            haptic(8);
+            const curDef = getSongRhythmDef(song);
+            const idx = SONG_RHYTHMS.findIndex(r => r.id === curDef.id);
+            const nextDef = SONG_RHYTHMS[(idx + 1) % SONG_RHYTHMS.length];
+            song.rhythm = nextDef.id;
+            saveSongsToStorage();
+            if (state.songPlaying) {
+                state.songStepInBar = 0;
+                state.songBeatInBar = 0;
+            } else {
+                updateSongBeatDots(0, false, 0, nextDef.beats);
+            }
+            syncSongTransportUI();
+        });
         btnSongLoop.addEventListener('click', () => {
             haptic(6);
             if (state.songLoopMode === 'all') {
@@ -8152,6 +8657,18 @@
         });
         btnVert.addEventListener('click', () => { haptic(10); state.orientation = 'vertical'; updateUI(); scrollToActiveBox(); });
         btnHoriz.addEventListener('click', () => { haptic(10); state.orientation = 'horizontal'; updateUI(); scrollToActiveBox(); });
+        btnToneAcoustic.addEventListener('click', () => {
+            haptic(10);
+            state.guitarTone = 'acoustic';
+            applyGuitarToneBus();
+            updateUI();
+        });
+        btnToneElectric.addEventListener('click', () => {
+            haptic(10);
+            state.guitarTone = 'electric';
+            applyGuitarToneBus();
+            updateUI();
+        });
 
         btnMetro.addEventListener('click', () => {
             haptic(10);
