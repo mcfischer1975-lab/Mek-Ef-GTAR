@@ -199,19 +199,16 @@
          INFO-BALKEN (Live Mic-modus / Coach / Heropen-pills / Getikte Noot / Quiz / Fout)
          ========================================== -->
     <div id="bannerStack" class="shrink-0 z-10">
-        <!-- Brede Mic-modusbalk onder de header (zichtbaar zodra Mic aanstaat op gitaar/bas) -->
+        <!-- Compacte Mic-balk onder de header (zichtbaar zodra Mic aanstaat op gitaar/bas) -->
         <div id="micControlBar" class="hidden bg-zinc-950/95 border-b border-emerald-500/30 safe-x py-1.5 items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 min-w-0 flex-1">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                <div id="micLevelWrap" class="w-9 h-1.5 rounded-full bg-zinc-800 overflow-hidden shrink-0" title="Microfoon-signaalsterkte">
+                <div id="micLevelWrap" class="w-10 h-1.5 rounded-full bg-zinc-800 overflow-hidden shrink-0" title="Microfoon-signaalsterkte">
                     <div id="micLevelBar" class="h-full w-0 bg-emerald-400 transition-all duration-75 rounded-full"></div>
                 </div>
-                <span id="micModeHint" class="text-[11px] text-zinc-300 truncate">Speel 1 noot</span>
+                <span id="micModeHint" class="text-[11px] text-zinc-300 truncate">Speel 1 noot — licht op op de hals</span>
             </div>
-            <div class="flex bg-zinc-900 border border-white/15 rounded-xl p-0.5 shrink-0">
-                <button id="btnMicNote" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500 text-black transition active:scale-95 whitespace-nowrap">Losse noot</button>
-                <button id="btnMicChord" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 transition active:scale-95 whitespace-nowrap">Herken akkoord</button>
-            </div>
+            <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-400/35 text-[10px] font-semibold text-sky-300 shrink-0 whitespace-nowrap">Losse noot</span>
         </div>
 
         <div id="errorBanner" class="hidden bg-rose-950/90 border-b border-rose-500/40 safe-x py-2 flex items-center justify-between gap-2 text-xs text-rose-200">
@@ -246,6 +243,28 @@
             <div class="flex items-center gap-2 shrink-0">
                 <span id="quizFeedback" class="text-xs font-semibold text-emerald-300">Reeks: 0</span>
                 <button id="btnStopQuiz" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/15 text-[11px] font-semibold text-zinc-200">Stop</button>
+            </div>
+        </div>
+
+        <!-- Tik-je-greep (Reverse Chord Finder) balk -->
+        <div id="reverseChordBanner" class="hidden bg-zinc-950/95 border-b border-emerald-500/45 safe-x py-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-300 shrink-0">Greep:</span>
+                    <span id="reverseChordName" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-sm font-mono-code font-extrabold text-white whitespace-nowrap">--</span>
+                    <span id="reverseChordAlt" class="hidden text-[10px] font-mono-code text-zinc-400 truncate">of Am7</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button id="btnReversePlay" type="button" disabled class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 disabled:opacity-35 border border-rose-500/45 text-rose-200 text-[11px] font-semibold active:scale-95 transition whitespace-nowrap">▶ Hoor</button>
+                    <button id="btnReverseClear" type="button" disabled class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-35 border border-white/15 text-zinc-300 text-[11px] font-semibold active:scale-95 transition">Wis</button>
+                    <button id="btnReverseClose" type="button" class="w-7 h-7 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center active:scale-95 transition" aria-label="Sluit Tik je greep">✕</button>
+                </div>
+            </div>
+            <div id="reverseChordNotes" class="text-[10px] font-mono-code text-zinc-400 truncate">Tik op 2 of meer snaren op de hals — nogmaals tikken haalt weg</div>
+            <div id="reverseChordActions" class="hidden grid grid-cols-3 gap-1.5 pt-0.5">
+                <button id="btnReverseToCard" type="button" class="py-1 px-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[10px] font-semibold active:scale-95 transition truncate">→ Akkoordkaart</button>
+                <button id="btnReverseToRoot" type="button" class="py-1 px-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 text-[10px] font-semibold active:scale-95 transition truncate">→ Toonsoort</button>
+                <button id="btnReverseAddSong" type="button" class="py-1 px-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-[10px] font-semibold active:scale-95 transition truncate">+ Liedje</button>
             </div>
         </div>
 
@@ -402,10 +421,10 @@
                     </div>
                 </div>
 
-                <!-- Directe snelknop voor live akkoordherkenning -->
-                <button id="btnQuickChordDetect" type="button" class="w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
-                    <span>🎤</span>
-                    <span id="quickChordDetectLabel">Wat speel ik? (Herken akkoord via Mic)</span>
+                <!-- Directe snelknop voor Tik-je-greep (Reverse Chord Finder) -->
+                <button id="btnReverseChord" type="button" class="w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+                    <span>🎸</span>
+                    <span id="reverseChordBtnLabel">Tik je greep (Welk akkoord is dit?)</span>
                 </button>
             </div>
 
@@ -1221,6 +1240,10 @@
             quizTargetPc: null,
             quizStreak: 0,
 
+            reverseChordActive: false,
+            reverseChordFrets: {}, // { stringIdx: fret }
+            reverseChordMatch: null,
+
             vocalMode: 'range',
             vocalScaleMode: 'auto',
             vocalTolerance: 25,
@@ -1381,8 +1404,7 @@
         const micControlBar = document.getElementById('micControlBar');
         const micLevelBar = document.getElementById('micLevelBar');
         const micModeHint = document.getElementById('micModeHint');
-        const btnMicNote = document.getElementById('btnMicNote');
-        const btnMicChord = document.getElementById('btnMicChord');
+
         const btnMic = document.getElementById('btnMic');
         const btnMicText = document.getElementById('btnMicText');
         const btnAiCoach = document.getElementById('btnAiCoach');
@@ -1420,6 +1442,18 @@
         const quizFeedback = document.getElementById('quizFeedback');
         const btnStopQuiz = document.getElementById('btnStopQuiz');
 
+        const reverseChordBanner = document.getElementById('reverseChordBanner');
+        const reverseChordName = document.getElementById('reverseChordName');
+        const reverseChordAlt = document.getElementById('reverseChordAlt');
+        const reverseChordNotes = document.getElementById('reverseChordNotes');
+        const btnReversePlay = document.getElementById('btnReversePlay');
+        const btnReverseClear = document.getElementById('btnReverseClear');
+        const btnReverseClose = document.getElementById('btnReverseClose');
+        const reverseChordActions = document.getElementById('reverseChordActions');
+        const btnReverseToCard = document.getElementById('btnReverseToCard');
+        const btnReverseToRoot = document.getElementById('btnReverseToRoot');
+        const btnReverseAddSong = document.getElementById('btnReverseAddSong');
+
         const chordCardWrap = document.getElementById('chordCardWrap');
         const chordStripRow = document.getElementById('chordStripRow');
         const chordStripList = document.getElementById('chordStripList');
@@ -1447,8 +1481,8 @@
         const cagedQuickRow = document.getElementById('cagedQuickRow');
         const btnQuickInst = document.getElementById('btnQuickInst');
         const quickInstLabel = document.getElementById('quickInstLabel');
-        const btnQuickChordDetect = document.getElementById('btnQuickChordDetect');
-        const quickChordDetectLabel = document.getElementById('quickChordDetectLabel');
+        const btnReverseChord = document.getElementById('btnReverseChord');
+        const reverseChordBtnLabel = document.getElementById('reverseChordBtnLabel');
         const drawerBody = document.getElementById('drawerBody');
         const btnToggleDrawer = document.getElementById('btnToggleDrawer');
         const drawerStatusChip = document.getElementById('drawerStatusChip');
@@ -3078,6 +3112,7 @@
                         inBox
                     );
                     const isInspected = (state.inspectedNote && state.inspectedNote.stringIdx === sIdx && state.inspectedNote.fret === f);
+                    const isRevPicked = Boolean(state.reverseChordActive && state.reverseChordFrets[sIdx] === f);
 
                     let showDot = false;
                     let fill = '#0284c7';
@@ -3086,7 +3121,7 @@
                     let opacity = inBox ? 1 : 0.24;
                     let radius = 13.5;
 
-                    if (hasRoot && !state.quizActive && !behindCapo) {
+                    if (hasRoot && !state.quizActive && !state.reverseChordActive && !behindCapo) {
                         if (state.showCaged && isTriad && inBox) {
                             showDot = true;
                             fill = isRoot ? '#e11d48' : '#be123c';
@@ -3128,6 +3163,13 @@
                         opacity = 1;
                     }
 
+                    if (isRevPicked) {
+                        showDot = true;
+                        fill = '#10b981';
+                        stroke = '#a7f3d0';
+                        opacity = 1;
+                    }
+
                     const g = createSvgEl('g', { style: 'cursor: pointer;' });
                     g.appendChild(createSvgEl('circle', {
                         cx: pt.x, cy: pt.y, r: 19,
@@ -3158,7 +3200,7 @@
                         }));
 
                         let labelText = '';
-                        if (isInspected || isDetectedNote || !hasRoot) {
+                        if (isRevPicked || isInspected || isDetectedNote || !hasRoot) {
                             labelText = NOTE_NAMES[pc];
                         } else if (state.display === 'notes') {
                             labelText = NOTE_NAMES[pc];
@@ -3235,8 +3277,166 @@
         }
 
         // ==========================================
-        // 7. Klik op een fret (Inspectie & Noot-Quiz)
+        // 7. Klik op een fret (Tik-je-greep, Inspectie & Noot-Quiz)
         // ==========================================
+        const REVERSE_CHORD_DEFS = [
+            { suffix: '',      intervals: [0, 4, 7],       priority: 10 },
+            { suffix: 'm',     intervals: [0, 3, 7],       priority: 10 },
+            { suffix: '5',     intervals: [0, 7],          priority: 6  },
+            { suffix: '7',     intervals: [0, 4, 7, 10],   priority: 9  },
+            { suffix: 'm7',    intervals: [0, 3, 7, 10],   priority: 9  },
+            { suffix: 'maj7',  intervals: [0, 4, 7, 11],   priority: 9  },
+            { suffix: 'sus4',  intervals: [0, 5, 7],       priority: 8  },
+            { suffix: 'sus2',  intervals: [0, 2, 7],       priority: 8  },
+            { suffix: 'add9',  intervals: [0, 2, 4, 7],    priority: 8  },
+            { suffix: 'madd9', intervals: [0, 2, 3, 7],    priority: 7  },
+            { suffix: '6',     intervals: [0, 4, 7, 9],    priority: 7  },
+            { suffix: 'm6',    intervals: [0, 3, 7, 9],    priority: 7  },
+            { suffix: 'dim',   intervals: [0, 3, 6],       priority: 7  },
+            { suffix: 'aug',   intervals: [0, 4, 8],       priority: 6  },
+            { suffix: '7sus4', intervals: [0, 5, 7, 10],   priority: 7  },
+            // Zonder kwint (veel gebruikt op gitaar voor 7- en maj7-grepen)
+            { suffix: '7',     intervals: [0, 4, 10],      priority: 5  },
+            { suffix: 'm7',    intervals: [0, 3, 10],      priority: 5  },
+            { suffix: 'maj7',  intervals: [0, 4, 11],      priority: 5  }
+        ];
+
+        function getReverseChordMidis() {
+            const inst = getInst();
+            const entries = [];
+            for (let s = 0; s < inst.count; s++) {
+                const f = state.reverseChordFrets[s];
+                if (f !== undefined && f !== null) {
+                    entries.push({ s, f, midi: inst.midi[s] + f });
+                }
+            }
+            entries.sort((a, b) => a.midi - b.midi);
+            return entries;
+        }
+
+        function identifyReverseChord(entries) {
+            if (!entries || entries.length < 2) return [];
+            const bassPc = ((entries[0].midi % 12) + 12) % 12;
+            const pcs = [...new Set(entries.map(e => ((e.midi % 12) + 12) % 12))];
+            if (pcs.length < 2) return [];
+
+            const matches = [];
+            for (let root = 0; root < 12; root++) {
+                if (!pcs.includes(root)) continue;
+                const relSet = new Set(pcs.map(pc => (pc - root + 12) % 12));
+
+                for (const def of REVERSE_CHORD_DEFS) {
+                    if (def.intervals.length !== relSet.size) continue;
+                    let exact = true;
+                    for (const iv of def.intervals) {
+                        if (!relSet.has(iv)) { exact = false; break; }
+                    }
+                    if (!exact) continue;
+
+                    const isRootInBass = root === bassPc;
+                    const name = isRootInBass
+                        ? (NOTE_NAMES[root] + def.suffix)
+                        : `${NOTE_NAMES[root]}${def.suffix}/${NOTE_NAMES[bassPc]}`;
+                    const score = def.priority + (isRootInBass ? 20 : 0);
+                    matches.push({ name, root, suffix: def.suffix, bassPc, score });
+                }
+            }
+
+            matches.sort((a, b) => b.score - a.score);
+            const seen = new Set();
+            return matches.filter(m => {
+                if (seen.has(m.name)) return false;
+                seen.add(m.name);
+                return true;
+            });
+        }
+
+        function updateReverseChordUI() {
+            if (!reverseChordBanner) return;
+            const active = Boolean(state.reverseChordActive && !isFullScreenTab() && state.activeTab !== 'tuner');
+            reverseChordBanner.classList.toggle('hidden', !active);
+
+            if (btnReverseChord && reverseChordBtnLabel) {
+                btnReverseChord.className = state.reverseChordActive
+                    ? 'w-full py-2 px-3 rounded-xl bg-rose-600/25 hover:bg-rose-600/35 border border-rose-400/50 text-rose-100 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition'
+                    : 'w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.99] transition';
+                reverseChordBtnLabel.textContent = state.reverseChordActive
+                    ? 'Stop Tik je greep'
+                    : 'Tik je greep (Welk akkoord is dit?)';
+            }
+
+            if (!active) return;
+
+            const entries = getReverseChordMidis();
+            btnReversePlay.disabled = entries.length === 0;
+            btnReverseClear.disabled = entries.length === 0;
+
+            if (entries.length === 0) {
+                state.reverseChordMatch = null;
+                reverseChordName.textContent = '--';
+                reverseChordAlt.classList.add('hidden');
+                reverseChordActions.classList.add('hidden');
+                reverseChordNotes.textContent = 'Tik op 2 of meer snaren op de hals — nogmaals tikken haalt weg';
+                return;
+            }
+
+            const noteLabels = [...new Set(entries.map(e => NOTE_NAMES[e.midi % 12]))];
+            reverseChordNotes.textContent = `Tonen (${entries.length} ${entries.length === 1 ? 'snaar' : 'snaren'}): ${noteLabels.join(' • ')}`;
+
+            if (entries.length < 2 || noteLabels.length < 2) {
+                state.reverseChordMatch = null;
+                reverseChordName.textContent = noteLabels[0] || '--';
+                reverseChordAlt.classList.add('hidden');
+                reverseChordActions.classList.add('hidden');
+                return;
+            }
+
+            const matches = identifyReverseChord(entries);
+            if (matches.length > 0) {
+                state.reverseChordMatch = matches[0];
+                reverseChordName.textContent = matches[0].name;
+                if (matches.length > 1) {
+                    reverseChordAlt.textContent = `of ${matches.slice(1, 3).map(m => m.name).join(' / ')}`;
+                    reverseChordAlt.classList.remove('hidden');
+                } else {
+                    reverseChordAlt.classList.add('hidden');
+                }
+                reverseChordActions.classList.remove('hidden');
+                btnReverseAddSong.textContent = '+ Liedje';
+            } else {
+                state.reverseChordMatch = null;
+                reverseChordName.textContent = 'Onbekend';
+                reverseChordAlt.classList.add('hidden');
+                reverseChordActions.classList.add('hidden');
+            }
+        }
+
+        function startReverseChordMode() {
+            stopQuiz();
+            closeChordCard();
+            state.inspectedNote = null;
+            inspectBanner.classList.add('hidden');
+            state.reverseChordActive = true;
+            state.reverseChordFrets = {};
+            setDrawerOpen(false);
+            updateReverseChordUI();
+            updateReopenPills();
+            renderFretboard();
+        }
+
+        function stopReverseChordMode(reopenDrawer = true) {
+            if (!state.reverseChordActive) return;
+            state.reverseChordActive = false;
+            state.reverseChordFrets = {};
+            state.reverseChordMatch = null;
+            if (reopenDrawer && !isFullScreenTab()) {
+                setDrawerOpen(true);
+            }
+            updateReverseChordUI();
+            updateReopenPills();
+            renderFretboard();
+        }
+
         function handleFretClick(stringIdx, fret, midi) {
             haptic(10);
             const inst = getInst();
@@ -3248,6 +3448,17 @@
 
             // Op tabblad Tuner geen paarse inspectiebalk openen zodat de hals rustig blijft tijdens het stemmen
             if (state.activeTab === 'tuner' && !state.quizActive) {
+                return;
+            }
+
+            if (state.reverseChordActive) {
+                if (state.reverseChordFrets[stringIdx] === effectiveFret) {
+                    delete state.reverseChordFrets[stringIdx];
+                } else {
+                    state.reverseChordFrets[stringIdx] = effectiveFret;
+                }
+                updateReverseChordUI();
+                renderFretboard();
                 return;
             }
 
@@ -3483,27 +3694,7 @@
 
             micControlBar.classList.toggle('hidden', !showMicBar);
             micControlBar.classList.toggle('flex', showMicBar);
-            micModeHint.textContent = state.micMode === 'note'
-                ? 'Speel 1 noot — licht op op de hals'
-                : 'Sla een akkoord aan — opent diagram';
-
-            btnMicNote.className = state.micMode === 'note'
-                ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500 text-black transition active:scale-95 whitespace-nowrap'
-                : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 transition active:scale-95 whitespace-nowrap';
-            btnMicChord.className = state.micMode === 'chord'
-                ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-500 text-black transition active:scale-95 whitespace-nowrap'
-                : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 transition active:scale-95 whitespace-nowrap';
-
-            if (btnQuickChordDetect && quickChordDetectLabel) {
-                const listeningChords = state.micActive && state.micMode === 'chord' && !isVocal && !isTuner;
-                btnQuickChordDetect.className = listeningChords
-                    ? 'w-full py-2 px-3 rounded-xl bg-rose-600/25 hover:bg-rose-600/35 border border-rose-400/50 text-rose-100 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition'
-                    : 'w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.99] transition';
-                quickChordDetectLabel.textContent = listeningChords
-                    ? 'Stop akkoordherkenning (luistert live...)'
-                    : 'Wat speel ik? (Herken akkoord via Mic)';
-            }
-
+            micModeHint.textContent = 'Speel 1 noot — licht op op de hals';
             syncHeaderBadges();
         }
 
@@ -3874,9 +4065,8 @@
 
             const isTunerTab = state.activeTab === 'tuner';
             const isVocalTab = state.activeTab === 'vocal';
-            const useNoteMode = isTunerTab || isVocalTab || state.micMode === 'note';
 
-            if (useNoteMode) {
+            if (true) {
                 micAnalyser.getFloatTimeDomainData(micTimeBuf);
                 if (!isTunerTab && !isVocalTab) {
                     let rms = 0;
@@ -7747,6 +7937,7 @@
                 coachBanner.classList.add('hidden');
                 inspectBanner.classList.add('hidden');
                 quizBanner.classList.add('hidden');
+                reverseChordBanner.classList.add('hidden');
                 bottomDock.classList.remove('shrink-0', 'border-t', 'hidden');
                 bottomDock.classList.add('flex-1', 'flex', 'flex-col', 'min-h-0');
                 drawerBody.classList.remove('max-h-[54dvh]', 'max-h-[24dvh]', 'hidden');
@@ -7804,6 +7995,7 @@
             btnCapoReset.disabled = state.capo <= 0;
 
             updateMicUI();
+            updateReverseChordUI();
             updateAiContextUI();
             updateReopenPills();
 
@@ -7919,36 +8111,7 @@
             haptic(12);
             toggleMicrophone();
         });
-        btnMicNote.addEventListener('click', () => {
-            haptic(8);
-            state.micMode = 'note';
-            state.detectedChord = null;
-            state.detectedMidi = null;
-            micChordCandName = null;
-            micChordCandCount = 0;
-            lastMicCardChordName = null;
-            pitchNote.textContent = '--';
-            pitchStatus.textContent = 'Luistert...';
-            updateMicUI();
-            renderFretboard();
-        });
-        btnMicChord.addEventListener('click', () => {
-            haptic(8);
-            state.micMode = 'chord';
-            state.detectedMidi = null;
-            state.detectedChord = null;
-            liveChordStableName = null;
-            liveChordStableCount = 0;
-            liveChordConfirmed = null;
-            micChordCandName = null;
-            micChordCandCount = 0;
-            lastMicCardChordName = null;
-            resetChordSmoothState(micChordSmoothState);
-            pitchNote.textContent = '--';
-            pitchStatus.textContent = 'Speel akkoord...';
-            updateMicUI();
-            renderFretboard();
-        });
+
         pitchPill.addEventListener('click', () => {
             if (state.detectedChord && state.activeTab !== 'vocal') {
                 haptic(12);
@@ -8053,30 +8216,71 @@
             requestAnimationFrame(scrollToActiveBox);
         });
 
-        btnQuickChordDetect.addEventListener('click', async () => {
+        btnReverseChord.addEventListener('click', () => {
             haptic(12);
-            const alreadyListeningChords = state.micActive && state.micMode === 'chord' && state.activeTab !== 'vocal' && state.activeTab !== 'tuner';
-            if (alreadyListeningChords) {
-                stopMicrophone();
-                return;
+            if (state.reverseChordActive) {
+                stopReverseChordMode(true);
+            } else {
+                startReverseChordMode();
             }
-            state.micMode = 'chord';
-            state.detectedMidi = null;
-            state.detectedChord = null;
-            liveChordStableName = null;
-            liveChordStableCount = 0;
-            liveChordConfirmed = null;
-            micChordCandName = null;
-            micChordCandCount = 0;
-            lastMicCardChordName = null;
-            resetChordSmoothState(micChordSmoothState);
-            pitchNote.textContent = '--';
-            pitchStatus.textContent = 'Speel akkoord...';
-            if (!state.micActive) {
-                await toggleMicrophone(true);
-            }
-            updateMicUI();
+        });
+        btnReversePlay.addEventListener('click', () => {
+            haptic(12);
+            const entries = getReverseChordMidis();
+            if (entries.length === 0) return;
+            const inst = getInst();
+            playChordStrumMidis(entries.map(e => e.midi), 'D', 1.0, 2.2, inst.isBass, true);
+        });
+        btnReverseClear.addEventListener('click', () => {
+            haptic(8);
+            state.reverseChordFrets = {};
+            updateReverseChordUI();
             renderFretboard();
+        });
+        btnReverseClose.addEventListener('click', () => {
+            haptic(8);
+            stopReverseChordMode(true);
+        });
+        btnReverseToCard.addEventListener('click', () => {
+            const match = state.reverseChordMatch;
+            if (!match) return;
+            haptic(12);
+            const parsed = parseChordSymbol(match.name);
+            const rootPc = parsed ? parsed.root : match.root;
+            const suffix = parsed ? parsed.suffix : '';
+            stopReverseChordMode(false);
+            openChordCard(rootPc, suffix, 'Greep', true);
+        });
+        btnReverseToRoot.addEventListener('click', () => {
+            const match = state.reverseChordMatch;
+            if (!match) return;
+            haptic(12);
+            const parsed = parseChordSymbol(match.name);
+            state.root = parsed ? parsed.root : match.root;
+            state.quality = parsed ? parsed.quality : (match.suffix.startsWith('m') && !match.suffix.startsWith('maj') ? 'minor' : 'major');
+            stopReverseChordMode(true);
+            updateUI();
+            scrollToActiveBox();
+        });
+        btnReverseAddSong.addEventListener('click', () => {
+            const match = state.reverseChordMatch;
+            const song = getActiveSong();
+            if (!match || !song) return;
+            haptic(15);
+            const parsed = parseChordSymbol(match.name);
+            const chordStr = parsed ? parsed.canonical : match.name;
+            if (!Array.isArray(song.sections) || song.sections.length === 0) {
+                song.sections = [{ name: 'Schema', bars: [chordStr] }];
+            } else {
+                const lastSec = song.sections[song.sections.length - 1];
+                if (!Array.isArray(lastSec.bars)) lastSec.bars = [];
+                lastSec.bars.push(chordStr);
+            }
+            saveSongsToStorage();
+            btnReverseAddSong.textContent = `✓ ${chordStr} erbij`;
+            setTimeout(() => {
+                if (btnReverseAddSong) btnReverseAddSong.textContent = '+ Liedje';
+            }, 1400);
         });
 
         function syncFullscreenIcons() {
