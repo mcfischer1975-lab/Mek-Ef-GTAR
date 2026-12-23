@@ -252,7 +252,7 @@
                 <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                     <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-300 shrink-0">Greep:</span>
                     <span id="reverseChordName" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-sm font-mono-code font-extrabold text-white whitespace-nowrap">--</span>
-                    <span id="reverseChordAlt" class="hidden text-[10px] font-mono-code text-zinc-400 truncate">of Am7</span>
+                    <span id="reverseChordAutoBadge" class="hidden px-1.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/40 text-[9px] font-mono-code font-bold text-sky-300 whitespace-nowrap" title="Losse snaren automatisch ingeschat (blauw omlijnde O)">auto O</span>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                     <button id="btnReversePlay" type="button" disabled class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 disabled:opacity-35 border border-rose-500/45 text-rose-200 text-[11px] font-semibold active:scale-95 transition whitespace-nowrap">▶ Hoor</button>
@@ -260,8 +260,9 @@
                     <button id="btnReverseClose" type="button" class="w-7 h-7 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center active:scale-95 transition" aria-label="Sluit Tik je greep">✕</button>
                 </div>
             </div>
+            <div id="reverseChordAltWrap" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
             <div class="flex items-center justify-between gap-2">
-                <div id="reverseChordNotes" class="text-[10px] font-mono-code text-zinc-400 truncate flex-1 min-w-0">Tik op snaren of op O/× boven de topkam voor losse snaren</div>
+                <div id="reverseChordNotes" class="text-[10px] font-mono-code text-zinc-400 truncate flex-1 min-w-0">Tik je vingers aan — losse snaren (blauw O) worden slim ingeschat</div>
                 <button id="btnReverseOpenAll" type="button" class="px-2 py-0.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-[10px] font-mono-code font-semibold text-sky-300 active:scale-95 transition shrink-0 whitespace-nowrap" title="Zet alle lege snaren op open (O) of weer uit (×)">+ Open</button>
             </div>
             <div id="reverseChordActions" class="hidden grid grid-cols-3 gap-1.5 pt-0.5">
@@ -1244,7 +1245,10 @@
             quizStreak: 0,
 
             reverseChordActive: false,
-            reverseChordFrets: {}, // { stringIdx: fret }
+            reverseChordFrets: {}, // { stringIdx: fret | -1 (gelockt uit) }
+            reverseChordResolvedFrets: {}, // effectieve greep incl. auto-O
+            reverseChordAutoOpen: [], // snaren die automatisch op O staan
+            reverseChordPickedAltName: null,
             reverseChordMatch: null,
 
             vocalMode: 'range',
@@ -1447,7 +1451,8 @@
 
         const reverseChordBanner = document.getElementById('reverseChordBanner');
         const reverseChordName = document.getElementById('reverseChordName');
-        const reverseChordAlt = document.getElementById('reverseChordAlt');
+        const reverseChordAutoBadge = document.getElementById('reverseChordAutoBadge');
+        const reverseChordAltWrap = document.getElementById('reverseChordAltWrap');
         const reverseChordNotes = document.getElementById('reverseChordNotes');
         const btnReversePlay = document.getElementById('btnReversePlay');
         const btnReverseClear = document.getElementById('btnReverseClear');
@@ -3116,11 +3121,16 @@
                         inBox
                     );
                     const isInspected = (state.inspectedNote && state.inspectedNote.stringIdx === sIdx && state.inspectedNote.fret === f);
-                    const revVal = state.reverseChordActive ? state.reverseChordFrets[sIdx] : undefined;
+                    const revExplicit = state.reverseChordActive ? state.reverseChordFrets[sIdx] : undefined;
+                    const revResolved = state.reverseChordActive ? state.reverseChordResolvedFrets[sIdx] : undefined;
                     const isRevOpenSlot = Boolean(state.reverseChordActive && f === capo);
-                    const isRevPicked = Boolean(state.reverseChordActive && revVal === f);
-                    const isRevOpenActive = Boolean(isRevOpenSlot && revVal === capo);
-                    const isRevOpenMuted = Boolean(isRevOpenSlot && (revVal === undefined || revVal === null));
+                    const isRevAutoOpen = Boolean(isRevOpenSlot && revResolved === capo && state.reverseChordAutoOpen.includes(sIdx));
+                    const isRevLockedOpen = Boolean(isRevOpenSlot && revExplicit === capo);
+                    const isRevFretted = Boolean(state.reverseChordActive && f > capo && revExplicit === f);
+                    const isRevPicked = Boolean(isRevFretted || isRevLockedOpen || isRevAutoOpen);
+                    const isRevOpenActive = Boolean(isRevLockedOpen || isRevAutoOpen);
+                    const isRevLockedMuted = Boolean(isRevOpenSlot && revExplicit === -1);
+                    const isRevOpenMuted = Boolean(isRevOpenSlot && !isRevOpenActive && !(revExplicit > capo));
 
                     let showDot = false;
                     let fill = '#0284c7';
@@ -3173,10 +3183,15 @@
 
                     if (isRevPicked) {
                         showDot = true;
-                        if (isRevOpenActive) {
+                        if (isRevLockedOpen) {
                             fill = '#065f46';
                             stroke = '#34d399';
                             textCol = '#ecfdf5';
+                            radius = 12;
+                        } else if (isRevAutoOpen) {
+                            fill = '#0c4a6e';
+                            stroke = '#38bdf8';
+                            textCol = '#bae6fd';
                             radius = 12;
                         } else {
                             fill = '#10b981';
@@ -3186,8 +3201,8 @@
                     } else if (isRevOpenMuted) {
                         showDot = true;
                         fill = '#18181b';
-                        stroke = '#52525b';
-                        textCol = '#a1a1aa';
+                        stroke = isRevLockedMuted ? '#71717a' : '#3f3f46';
+                        textCol = isRevLockedMuted ? '#e4e4e7' : '#71717a';
                         radius = 11;
                         opacity = 0.95;
                     }
@@ -3215,11 +3230,16 @@
                             }));
                         }
 
-                        g.appendChild(createSvgEl('circle', {
+                        const circleAttrs = {
                             cx: pt.x, cy: pt.y, r: radius,
-                            fill, stroke, 'stroke-width': isRevOpenActive ? 2.2 : ((isRoot && !state.quizActive && !state.reverseChordActive) ? 2.4 : 1.5),
+                            fill, stroke,
+                            'stroke-width': isRevOpenActive ? 2.1 : ((isRoot && !state.quizActive && !state.reverseChordActive) ? 2.4 : 1.5),
                             opacity
-                        }));
+                        };
+                        if (isRevAutoOpen) {
+                            circleAttrs['stroke-dasharray'] = '3 2';
+                        }
+                        g.appendChild(createSvgEl('circle', circleAttrs));
 
                         let labelText = '';
                         if (isRevOpenActive) {
@@ -3307,57 +3327,64 @@
         // ==========================================
         const REVERSE_CHORD_DEFS = [
             // Volledige basis- en jazz/rock-akkoorden
-            { suffix: '',        intervals: [0, 4, 7],          priority: 12 },
-            { suffix: 'm',       intervals: [0, 3, 7],          priority: 12 },
-            { suffix: '7',       intervals: [0, 4, 7, 10],      priority: 10 },
-            { suffix: 'm7',      intervals: [0, 3, 7, 10],      priority: 10 },
-            { suffix: 'maj7',    intervals: [0, 4, 7, 11],      priority: 10 },
-            { suffix: 'sus4',    intervals: [0, 5, 7],          priority: 9  },
-            { suffix: 'sus2',    intervals: [0, 2, 7],          priority: 9  },
-            { suffix: 'add9',    intervals: [0, 2, 4, 7],       priority: 9  },
-            { suffix: 'madd9',   intervals: [0, 2, 3, 7],       priority: 8  },
-            { suffix: '6',       intervals: [0, 4, 7, 9],       priority: 8  },
-            { suffix: 'm6',      intervals: [0, 3, 7, 9],       priority: 8  },
-            { suffix: 'dim',     intervals: [0, 3, 6],          priority: 8  },
-            { suffix: 'dim7',    intervals: [0, 3, 6, 9],       priority: 8  },
-            { suffix: 'm7b5',    intervals: [0, 3, 6, 10],      priority: 8  },
-            { suffix: 'aug',     intervals: [0, 4, 8],          priority: 7  },
-            { suffix: '7sus4',   intervals: [0, 5, 7, 10],      priority: 8  },
-            { suffix: 'm(maj7)', intervals: [0, 3, 7, 11],      priority: 7  },
-            { suffix: '7#5',     intervals: [0, 4, 8, 10],      priority: 7  },
-            { suffix: '7b5',     intervals: [0, 4, 6, 10],      priority: 7  },
-            { suffix: '9',       intervals: [0, 2, 4, 7, 10],   priority: 8  },
-            { suffix: 'm9',      intervals: [0, 2, 3, 7, 10],   priority: 8  },
-            { suffix: 'maj9',    intervals: [0, 2, 4, 7, 11],   priority: 8  },
-            { suffix: '6/9',     intervals: [0, 2, 4, 7, 9],    priority: 7  },
-            { suffix: 'add4',    intervals: [0, 4, 5, 7],       priority: 6  },
+            { suffix: '',        intervals: [0, 4, 7],          priority: 14 },
+            { suffix: 'm',       intervals: [0, 3, 7],          priority: 14 },
+            { suffix: '7',       intervals: [0, 4, 7, 10],      priority: 12 },
+            { suffix: 'm7',      intervals: [0, 3, 7, 10],      priority: 12 },
+            { suffix: 'maj7',    intervals: [0, 4, 7, 11],      priority: 12 },
+            { suffix: 'sus4',    intervals: [0, 5, 7],          priority: 10 },
+            { suffix: 'sus2',    intervals: [0, 2, 7],          priority: 10 },
+            { suffix: 'add9',    intervals: [0, 2, 4, 7],       priority: 10 },
+            { suffix: 'madd9',   intervals: [0, 2, 3, 7],       priority: 9  },
+            { suffix: '6',       intervals: [0, 4, 7, 9],       priority: 9  },
+            { suffix: 'm6',      intervals: [0, 3, 7, 9],       priority: 9  },
+            { suffix: 'dim',     intervals: [0, 3, 6],          priority: 9  },
+            { suffix: 'dim7',    intervals: [0, 3, 6, 9],       priority: 9  },
+            { suffix: 'm7b5',    intervals: [0, 3, 6, 10],      priority: 9  },
+            { suffix: 'aug',     intervals: [0, 4, 8],          priority: 8  },
+            { suffix: '7sus4',   intervals: [0, 5, 7, 10],      priority: 10 },
+            { suffix: 'm(maj7)', intervals: [0, 3, 7, 11],      priority: 8  },
+            { suffix: '7#5',     intervals: [0, 4, 8, 10],      priority: 8  },
+            { suffix: '7b5',     intervals: [0, 4, 6, 10],      priority: 8  },
+            { suffix: '9',       intervals: [0, 2, 4, 7, 10],   priority: 9  },
+            { suffix: 'm9',      intervals: [0, 2, 3, 7, 10],   priority: 9  },
+            { suffix: 'maj9',    intervals: [0, 2, 4, 7, 11],   priority: 9  },
+            { suffix: '6/9',     intervals: [0, 2, 4, 7, 9],    priority: 8  },
+            { suffix: 'add4',    intervals: [0, 4, 5, 7],       priority: 7  },
             { suffix: '5',       intervals: [0, 7],             priority: 7  },
             // Gitaargrepen zonder kwint (of 7-shell zonder terts)
-            { suffix: '9',       intervals: [0, 2, 4, 10],      priority: 7  },
-            { suffix: 'm9',      intervals: [0, 2, 3, 10],      priority: 7  },
-            { suffix: 'maj9',    intervals: [0, 2, 4, 11],      priority: 7  },
-            { suffix: '6/9',     intervals: [0, 2, 4, 9],       priority: 6  },
-            { suffix: '7',       intervals: [0, 4, 10],         priority: 6  },
-            { suffix: 'm7',      intervals: [0, 3, 10],         priority: 6  },
-            { suffix: 'maj7',    intervals: [0, 4, 11],         priority: 6  },
+            { suffix: '9',       intervals: [0, 2, 4, 10],      priority: 8  },
+            { suffix: 'm9',      intervals: [0, 2, 3, 10],      priority: 8  },
+            { suffix: 'maj9',    intervals: [0, 2, 4, 11],      priority: 8  },
+            { suffix: '6/9',     intervals: [0, 2, 4, 9],       priority: 7  },
+            { suffix: '7',       intervals: [0, 4, 10],         priority: 7  },
+            { suffix: 'm7',      intervals: [0, 3, 10],         priority: 7  },
+            { suffix: 'maj7',    intervals: [0, 4, 11],         priority: 7  },
             { suffix: '7',       intervals: [0, 7, 10],         priority: 4, noteTag: 'geen 3' },
-            // Onvolledige drieklanken zonder kwint (bijv. losse snaren nog niet aangezet)
+            // Onvolledige drieklanken zonder kwint (bijv. losse snaren dichtgezet)
             { suffix: '',        intervals: [0, 4],             priority: 4, noteTag: 'geen 5' },
             { suffix: 'm',       intervals: [0, 3],             priority: 4, noteTag: 'geen 5' }
         ];
 
-        function getReverseChordMidis() {
+        function buildReverseEntriesFromMap(fretMap) {
             const inst = getInst();
             const capo = state.capo || 0;
             const entries = [];
             for (let s = 0; s < inst.count; s++) {
-                const f = state.reverseChordFrets[s];
+                const f = fretMap[s];
                 if (f !== undefined && f !== null && f >= capo) {
                     entries.push({ s, f, midi: inst.midi[s] + f });
                 }
             }
             entries.sort((a, b) => a.midi - b.midi);
             return entries;
+        }
+
+        function getReverseChordMidis() {
+            const map = (state.reverseChordResolvedFrets && Object.keys(state.reverseChordResolvedFrets).length > 0)
+                ? state.reverseChordResolvedFrets
+                : state.reverseChordFrets;
+            return buildReverseEntriesFromMap(map);
         }
 
         function identifyReverseChord(entries) {
@@ -3384,8 +3411,17 @@
                         ? (NOTE_NAMES[root] + def.suffix)
                         : `${NOTE_NAMES[root]}${def.suffix}/${NOTE_NAMES[bassPc]}`;
                     const displayName = def.noteTag ? `${baseName} (${def.noteTag})` : baseName;
-                    const score = def.priority + (isRootInBass ? 20 : 0);
-                    matches.push({ name: baseName, displayName, root, suffix: def.suffix, bassPc, score });
+                    const score = def.priority + (isRootInBass ? 22 : 0);
+                    matches.push({
+                        name: baseName,
+                        displayName,
+                        root,
+                        suffix: def.suffix,
+                        bassPc,
+                        score,
+                        isRootBass: isRootInBass,
+                        hasTag: Boolean(def.noteTag)
+                    });
                 }
             }
 
@@ -3396,6 +3432,176 @@
                 seen.add(m.displayName);
                 return true;
             });
+        }
+
+        // Schat automatisch logische open snaren (O) in bij open basisgrepen (fret 1–4 boven capo),
+        // terwijl handmatige O- of ×-keuzes van de gebruiker altijd gerespecteerd worden.
+        function resolveReverseChordState() {
+            const inst = getInst();
+            const capo = state.capo || 0;
+            const nStr = inst.count;
+            const explicit = state.reverseChordFrets || {};
+
+            const fretted = [];
+            const untouched = [];
+            const exactMap = {};
+
+            for (let s = 0; s < nStr; s++) {
+                const v = explicit[s];
+                if (v === undefined || v === null) {
+                    untouched.push(s);
+                } else if (v >= capo) {
+                    exactMap[s] = v;
+                    if (v > capo) fretted.push({ s, f: v });
+                }
+            }
+
+            const eligible = (
+                !inst.isBass &&
+                nStr === 6 &&
+                fretted.length >= 1 &&
+                fretted.every(item => item.f <= capo + 4) &&
+                untouched.length >= 1
+            );
+
+            if (!eligible) {
+                const ents = buildReverseEntriesFromMap(exactMap);
+                const ms = identifyReverseChord(ents);
+                return {
+                    frets: exactMap,
+                    autoOpen: [],
+                    primary: ms[0] || null,
+                    alternatives: ms.slice(1, 4).map(m => Object.assign({}, m, { frets: exactMap, autoOpen: [] }))
+                };
+            }
+
+            const candidates = [];
+            const seenSigs = new Set();
+            const explicitActiveStrings = Object.keys(exactMap).map(Number);
+            const lowestExplicit = Math.min(...explicitActiveStrings);
+            const explicitActiveCount = explicitActiveStrings.length;
+
+            const addCand = (candMap, styleBonus) => {
+                for (let s = 0; s < nStr; s++) {
+                    const ev = explicit[s];
+                    if (ev === -1 && candMap[s] !== undefined) return;
+                    if (ev >= capo && candMap[s] !== ev) return;
+                }
+                const sig = Array.from({ length: nStr }, (_, s) => candMap[s] === undefined ? -1 : candMap[s]).join(',');
+                if (seenSigs.has(sig)) return;
+                seenSigs.add(sig);
+
+                const ents = buildReverseEntriesFromMap(candMap);
+                if (ents.length < 2) return;
+
+                const autoOpen = [];
+                for (let s = 0; s < nStr; s++) {
+                    if (candMap[s] === capo && (explicit[s] === undefined || explicit[s] === null)) {
+                        autoOpen.push(s);
+                    }
+                }
+
+                const ms = identifyReverseChord(ents);
+                if (ms.length === 0) return;
+
+                const activeS = [];
+                for (let s = 0; s < nStr; s++) {
+                    if (candMap[s] !== undefined) activeS.push(s);
+                }
+                const loS = Math.min(...activeS);
+                const hiS = Math.max(...activeS);
+                let hasInternalMute = false;
+                for (let s = loS; s <= hiS; s++) {
+                    if (candMap[s] === undefined) { hasInternalMute = true; break; }
+                }
+
+                ms.slice(0, 2).forEach((m, idx) => {
+                    // Bij 1 enkele vinger alleen auto-O tonen als er een strakke basisgreep uitkomt (bijv. A2 = Em7)
+                    if (fretted.length === 1 && explicitActiveCount === 1 && m.score < 34) return;
+                    let totalScore = m.score + styleBonus - (hasInternalMute ? 3.5 : 0) - (idx * 2.5);
+                    if (!m.hasTag && ents.length >= 4) totalScore += 1.6;
+                    candidates.push(Object.assign({}, m, { totalScore, frets: candMap, autoOpen }));
+                });
+            };
+
+            // 1. Aaneengesloten slagpatronen vanaf lage E, A, D of G
+            const maxBass = Math.min(3, lowestExplicit);
+            for (let bassStart = 0; bassStart <= maxBass; bassStart++) {
+                const cmap = Object.assign({}, exactMap);
+                for (let s = bassStart; s < nStr; s++) {
+                    if (explicit[s] === undefined || explicit[s] === null) {
+                        cmap[s] = capo;
+                    }
+                }
+                const extraBassOpens = Math.max(0, lowestExplicit - bassStart);
+                const bonus = extraBassOpens <= 1 ? 3.6 : 1.4;
+                addCand(cmap, bonus);
+
+                // Variant met gedempte hoge e-snaar (bijv. Klein F / power-vormen)
+                if ((explicit[5] === undefined || explicit[5] === null) && cmap[5] !== undefined) {
+                    const cmapNoHighE = Object.assign({}, cmap);
+                    delete cmapNoHighE[5];
+                    addCand(cmapNoHighE, bonus - 1.5);
+                }
+            }
+
+            // 2. Open E-bas met gedempte A-snaar (handig voor open E-vormen zoals Em7 op D2+B3)
+            if ((explicit[0] === undefined || explicit[0] === null) && (explicit[1] === undefined || explicit[1] === null)) {
+                const cmap = Object.assign({}, exactMap);
+                cmap[0] = capo;
+                for (let s = 2; s < nStr; s++) {
+                    if (explicit[s] === undefined || explicit[s] === null) cmap[s] = capo;
+                }
+                addCand(cmap, 2.0);
+            }
+
+            // 3. Exacte ingedrukte snaren zonder auto-O
+            addCand(exactMap, fretted.length >= 3 ? 2.5 : 0.0);
+
+            if (candidates.length === 0) {
+                const ents = buildReverseEntriesFromMap(exactMap);
+                const ms = identifyReverseChord(ents);
+                return {
+                    frets: exactMap,
+                    autoOpen: [],
+                    primary: ms[0] || null,
+                    alternatives: []
+                };
+            }
+
+            candidates.sort((a, b) => b.totalScore - a.totalScore);
+            const dedup = [];
+            const seenNames = new Set();
+            candidates.forEach(c => {
+                if (!seenNames.has(c.displayName)) {
+                    seenNames.add(c.displayName);
+                    dedup.push(c);
+                }
+            });
+
+            const topScore = dedup[0].totalScore;
+            let pool = dedup.filter((c, i) => i === 0 || (c.totalScore >= topScore - 10.5 && !c.hasTag)).slice(0, 4);
+            if (pool.length === 1) {
+                pool = dedup.filter((c, i) => i === 0 || c.totalScore >= topScore - 9.0).slice(0, 3);
+            }
+
+            let primary = pool[0];
+            if (state.reverseChordPickedAltName) {
+                const picked = pool.find(c => c.displayName === state.reverseChordPickedAltName);
+                if (picked) {
+                    primary = picked;
+                } else {
+                    state.reverseChordPickedAltName = null;
+                }
+            }
+            const alternatives = pool.filter(c => c.displayName !== primary.displayName).slice(0, 3);
+
+            return {
+                frets: primary.frets,
+                autoOpen: primary.autoOpen,
+                primary,
+                alternatives
+            };
         }
 
         function updateReverseChordUI() {
@@ -3414,14 +3620,22 @@
 
             if (!active) return;
 
+            const resolved = resolveReverseChordState();
+            state.reverseChordResolvedFrets = resolved.frets;
+            state.reverseChordAutoOpen = resolved.autoOpen;
+
             const inst = getInst();
             const capo = state.capo || 0;
             let mutedCount = 0;
             let openCount = 0;
+            let hasAnyUserTouch = false;
             for (let s = 0; s < inst.count; s++) {
-                const f = state.reverseChordFrets[s];
-                if (f === undefined || f === null || f < capo) mutedCount++;
-                else if (f === capo) openCount++;
+                if (state.reverseChordFrets[s] !== undefined && state.reverseChordFrets[s] !== null) {
+                    hasAnyUserTouch = true;
+                }
+                const rf = resolved.frets[s];
+                if (rf === undefined || rf === null || rf < capo) mutedCount++;
+                else if (rf === capo) openCount++;
             }
 
             if (btnReverseOpenAll) {
@@ -3432,46 +3646,78 @@
                     : 'px-2 py-0.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-[10px] font-mono-code font-semibold text-sky-300 active:scale-95 transition shrink-0 whitespace-nowrap';
             }
 
-            const entries = getReverseChordMidis();
+            const entries = buildReverseEntriesFromMap(resolved.frets);
             btnReversePlay.disabled = entries.length === 0;
-            btnReverseClear.disabled = entries.length === 0;
+            btnReverseClear.disabled = !hasAnyUserTouch;
+
+            if (reverseChordAutoBadge) {
+                reverseChordAutoBadge.classList.toggle('hidden', resolved.autoOpen.length === 0);
+            }
 
             if (entries.length === 0) {
                 state.reverseChordMatch = null;
                 reverseChordName.textContent = '--';
-                reverseChordAlt.classList.add('hidden');
+                reverseChordAltWrap.classList.add('hidden');
+                reverseChordAltWrap.innerHTML = '';
                 reverseChordActions.classList.add('hidden');
-                reverseChordNotes.textContent = 'Tik op snaren of op O/× boven de topkam voor losse snaren';
+                reverseChordNotes.textContent = 'Tik je vingers aan — losse snaren (blauw O) worden slim ingeschat';
                 return;
             }
 
             const noteLabels = [...new Set(entries.map(e => NOTE_NAMES[e.midi % 12]))];
-            reverseChordNotes.textContent = `Tonen (${entries.length} ${entries.length === 1 ? 'snaar' : 'snaren'}): ${noteLabels.join(' • ')}`;
+            const autoSuffix = resolved.autoOpen.length > 0 ? ' • auto O' : '';
+            reverseChordNotes.textContent = `Tonen (${entries.length} ${entries.length === 1 ? 'snaar' : 'snaren'}${autoSuffix}): ${noteLabels.join(' • ')}`;
 
             if (entries.length < 2 || noteLabels.length < 2) {
                 state.reverseChordMatch = null;
                 reverseChordName.textContent = noteLabels[0] || '--';
-                reverseChordAlt.classList.add('hidden');
+                reverseChordAltWrap.classList.add('hidden');
+                reverseChordAltWrap.innerHTML = '';
                 reverseChordActions.classList.add('hidden');
                 return;
             }
 
-            const matches = identifyReverseChord(entries);
-            if (matches.length > 0) {
-                state.reverseChordMatch = matches[0];
-                reverseChordName.textContent = matches[0].displayName;
-                if (matches.length > 1) {
-                    reverseChordAlt.textContent = `of ${matches.slice(1, 3).map(m => m.displayName).join(' / ')}`;
-                    reverseChordAlt.classList.remove('hidden');
-                } else {
-                    reverseChordAlt.classList.add('hidden');
-                }
+            if (resolved.primary) {
+                state.reverseChordMatch = resolved.primary;
+                reverseChordName.textContent = resolved.primary.displayName;
                 reverseChordActions.classList.remove('hidden');
                 btnReverseAddSong.textContent = '+ Liedje';
+
+                if (resolved.alternatives.length > 0) {
+                    reverseChordAltWrap.innerHTML = '';
+                    const lbl = document.createElement('span');
+                    lbl.className = 'text-[10px] text-zinc-500 shrink-0';
+                    lbl.textContent = 'Of:';
+                    reverseChordAltWrap.appendChild(lbl);
+
+                    resolved.alternatives.forEach(alt => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'px-2 py-0.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-sky-400/40 text-sky-200 text-[10px] font-mono-code font-bold active:scale-95 transition shrink-0 whitespace-nowrap';
+                        b.textContent = alt.displayName;
+                        b.title = `Wissel naar ${alt.displayName}`;
+                        b.addEventListener('click', () => {
+                            haptic(10);
+                            state.reverseChordPickedAltName = alt.displayName;
+                            updateReverseChordUI();
+                            renderFretboard();
+                            const strumEntries = getReverseChordMidis();
+                            if (strumEntries.length > 0) {
+                                playChordStrumMidis(strumEntries.map(e => e.midi), 'D', 1.0, 2.0, getInst().isBass, true);
+                            }
+                        });
+                        reverseChordAltWrap.appendChild(b);
+                    });
+                    reverseChordAltWrap.classList.remove('hidden');
+                } else {
+                    reverseChordAltWrap.classList.add('hidden');
+                    reverseChordAltWrap.innerHTML = '';
+                }
             } else {
                 state.reverseChordMatch = null;
                 reverseChordName.textContent = 'Onbekend';
-                reverseChordAlt.classList.add('hidden');
+                reverseChordAltWrap.classList.add('hidden');
+                reverseChordAltWrap.innerHTML = '';
                 reverseChordActions.classList.add('hidden');
             }
         }
@@ -3483,6 +3729,9 @@
             inspectBanner.classList.add('hidden');
             state.reverseChordActive = true;
             state.reverseChordFrets = {};
+            state.reverseChordResolvedFrets = {};
+            state.reverseChordAutoOpen = [];
+            state.reverseChordPickedAltName = null;
             setDrawerOpen(false);
             updateReverseChordUI();
             updateReopenPills();
@@ -3493,6 +3742,9 @@
             if (!state.reverseChordActive) return;
             state.reverseChordActive = false;
             state.reverseChordFrets = {};
+            state.reverseChordResolvedFrets = {};
+            state.reverseChordAutoOpen = [];
+            state.reverseChordPickedAltName = null;
             state.reverseChordMatch = null;
             if (reopenDrawer && !isFullScreenTab()) {
                 setDrawerOpen(true);
@@ -3516,11 +3768,24 @@
             }
 
             if (state.reverseChordActive) {
-                if (state.reverseChordFrets[stringIdx] === effectiveFret) {
-                    delete state.reverseChordFrets[stringIdx];
+                state.reverseChordPickedAltName = null;
+                if (effectiveFret === capo) {
+                    // Topkam / Capo-positie: wissel intuïtief tussen open (O) en gedempt (×) met harde gebruikerslock
+                    const curResolved = state.reverseChordResolvedFrets[stringIdx];
+                    const curExplicit = state.reverseChordFrets[stringIdx];
+                    if (curResolved === capo || curExplicit === capo) {
+                        state.reverseChordFrets[stringIdx] = -1; // expliciet gedempt (×)
+                    } else {
+                        state.reverseChordFrets[stringIdx] = capo; // expliciet open (O)
+                        playAcousticString(midiToFreq(effectiveMidi), 0, 1.8, 0.34, inst.isBass);
+                    }
                 } else {
-                    state.reverseChordFrets[stringIdx] = effectiveFret;
-                    playAcousticString(midiToFreq(effectiveMidi), 0, 1.8, 0.34, inst.isBass);
+                    if (state.reverseChordFrets[stringIdx] === effectiveFret) {
+                        delete state.reverseChordFrets[stringIdx];
+                    } else {
+                        state.reverseChordFrets[stringIdx] = effectiveFret;
+                        playAcousticString(midiToFreq(effectiveMidi), 0, 1.8, 0.34, inst.isBass);
+                    }
                 }
                 updateReverseChordUI();
                 renderFretboard();
@@ -8301,6 +8566,9 @@
         btnReverseClear.addEventListener('click', () => {
             haptic(8);
             state.reverseChordFrets = {};
+            state.reverseChordResolvedFrets = {};
+            state.reverseChordAutoOpen = [];
+            state.reverseChordPickedAltName = null;
             updateReverseChordUI();
             renderFretboard();
         });
@@ -8308,16 +8576,21 @@
             haptic(10);
             const inst = getInst();
             const capo = state.capo || 0;
+            state.reverseChordPickedAltName = null;
             let mutedCount = 0;
             let openCount = 0;
             for (let s = 0; s < inst.count; s++) {
-                const f = state.reverseChordFrets[s];
-                if (f === undefined || f === null || f < capo) mutedCount++;
-                else if (f === capo) openCount++;
+                const rf = state.reverseChordResolvedFrets[s];
+                if (rf === undefined || rf === null || rf < capo) mutedCount++;
+                else if (rf === capo) openCount++;
             }
             if (mutedCount === 0 && openCount > 0) {
+                // Dempen van alle open snaren (expliciete lock zodat auto-O ze niet direct heropent)
                 for (let s = 0; s < inst.count; s++) {
-                    if (state.reverseChordFrets[s] === capo) delete state.reverseChordFrets[s];
+                    const f = state.reverseChordFrets[s];
+                    if (f === undefined || f === null || f === capo) {
+                        state.reverseChordFrets[s] = -1;
+                    }
                 }
             } else {
                 for (let s = 0; s < inst.count; s++) {
