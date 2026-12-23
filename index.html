@@ -186,12 +186,10 @@
                 <span id="aiKeyDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-400 absolute -top-0.5 -right-0.5 ring-2 ring-black"></span>
             </button>
 
-            <button id="btnFocus" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-300 active:scale-95 transition" title="Volledig scherm (verbergt browserbalken)" aria-label="Volledig scherm">
-                <svg id="iconFocusEnter" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
-                </svg>
-                <svg id="iconFocusExit" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+            <button id="btnOptions" type="button" class="relative p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 active:scale-95 transition" title="Opties & instellingen" aria-label="Open opties">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
             </button>
         </div>
@@ -203,14 +201,13 @@
     <div id="bannerStack" class="shrink-0 z-10">
         <!-- Brede Mic-modusbalk onder de header (zichtbaar zodra Mic aanstaat op gitaar/bas) -->
         <div id="micControlBar" class="hidden bg-zinc-950/95 border-b border-emerald-500/30 safe-x py-1.5 items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
+            <div class="flex items-center gap-1.5 min-w-0">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                <span class="text-[11px] font-semibold text-zinc-200 shrink-0">Live Mic</span>
-                <span id="micModeHint" class="text-[11px] text-zinc-400 truncate">Speel een losse noot</span>
+                <span id="micModeHint" class="text-[11px] text-zinc-300 truncate">Speel 1 noot</span>
             </div>
             <div class="flex bg-zinc-900 border border-white/15 rounded-xl p-0.5 shrink-0">
-                <button id="btnMicNote" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-black transition active:scale-95">Noot</button>
-                <button id="btnMicChord" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 transition active:scale-95">Akkoord</button>
+                <button id="btnMicNote" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500 text-black transition active:scale-95 whitespace-nowrap">Losse noot</button>
+                <button id="btnMicChord" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 transition active:scale-95 whitespace-nowrap">Herken akkoord</button>
             </div>
         </div>
 
@@ -219,15 +216,10 @@
             <button id="btnCloseError" class="px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-100 font-bold" aria-label="Sluit foutmelding">✕</button>
         </div>
 
-        <div id="coachBanner" class="bg-zinc-950 border-b border-white/10 safe-x py-1.5 flex items-center justify-between gap-2 flex-wrap">
-            <p id="coachText" class="text-[11px] sm:text-xs text-zinc-300 leading-snug flex-1 min-w-[180px]">
-                Kies hieronder een <span class="text-sky-400 font-semibold">grondnoot</span> om <span class="text-sky-400 font-semibold">Penta Mineur</span> op de hals te zien.
+        <div id="coachBanner" class="hidden bg-zinc-950 border-b border-white/10 safe-x py-1.5 flex items-center justify-between gap-2">
+            <p id="coachText" class="text-[11px] sm:text-xs text-zinc-300 leading-snug flex-1 min-w-0 truncate">
+                Kies een <span class="text-sky-400 font-semibold">grondnoot</span> om <span class="text-sky-400 font-semibold">Penta Mineur</span> op de hals te zien.
             </p>
-            <!-- Compacte heropen-pills voor laatst gesloten noot/akkoord -->
-            <div id="reopenPillsWrap" class="hidden items-center gap-1.5 shrink-0">
-                <button id="btnReopenInspect" type="button" class="hidden px-2 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/40 text-violet-200 text-[10px] font-mono-code font-bold whitespace-nowrap active:scale-95 transition">↩ Noot: --</button>
-                <button id="btnReopenChord" type="button" class="hidden px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-mono-code font-bold whitespace-nowrap active:scale-95 transition">↩ Akkoord: --</button>
-            </div>
             <span id="coachHint" class="text-[10px] font-mono-code text-zinc-500 shrink-0 hidden sm:inline">Tik op elke fret</span>
         </div>
 
@@ -320,59 +312,70 @@
     </main>
 
     <!-- ==========================================
-         ONDERPANEEL (Snelle balk + 5 Overzichtelijke Tabbladen)
-         Wordt automatisch schermvullend op Tab 5 (Zang)
+         ONDERPANEEL (Compacte balk + 4 Overzichtelijke Tabbladen)
+         Wordt automatisch schermvullend op Tab 4 (Zang)
          ========================================== -->
     <section id="bottomDock" class="shrink-0 glass-panel border-t safe-bottom z-20 transition-all duration-200">
-        <!-- Altijd zichtbare snelle balk voor gitaar/bas (verborgen bij Tab 5 Zang) -->
-        <div id="quickBar" class="safe-x py-2 flex items-center justify-between gap-2 border-b border-white/10">
-            <div class="flex items-center gap-1 shrink-0">
-                <button id="toggleCaged" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-950 text-zinc-500 border-white/10">CAGED</button>
-                <button id="togglePenta" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-sky-500/20 text-sky-300 border-sky-500/45">Penta</button>
-                <button id="toggleBlues" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-950 text-zinc-500 border-white/10">Blues</button>
+        <!-- Altijd zichtbare compacte balk voor gitaar/bas (verborgen bij Zang) -->
+        <div id="quickBar" class="border-b border-white/10">
+            <!-- Optionele CAGED- & lagenbalk (standaard verborgen, aan te zetten in ⚙️ Opties) -->
+            <div id="cagedQuickRow" class="hidden safe-x py-1.5 flex items-center justify-between gap-2 border-b border-white/10 bg-zinc-950/60">
+                <div class="flex items-center gap-1 shrink-0">
+                    <button id="toggleCaged" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-950 text-zinc-500 border-white/10">CAGED</button>
+                    <button id="togglePenta" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-sky-500/20 text-sky-300 border-sky-500/45">Penta</button>
+                    <button id="toggleBlues" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-950 text-zinc-500 border-white/10">Blues</button>
+                </div>
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0 flex-1 justify-end">
+                    <button data-caged="ALL" type="button" class="caged-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-500 text-white border border-rose-400 shrink-0">All</button>
+                    <button data-caged="C" type="button" class="caged-btn w-7 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">C</button>
+                    <button data-caged="A" type="button" class="caged-btn w-7 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">A</button>
+                    <button data-caged="G" type="button" class="caged-btn w-7 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">G</button>
+                    <button data-caged="E" type="button" class="caged-btn w-7 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">E</button>
+                    <button data-caged="D" type="button" class="caged-btn w-7 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">D</button>
+                </div>
             </div>
 
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 flex-1 px-0.5">
-                <button data-caged="ALL" class="caged-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500 text-white border border-rose-400 shrink-0">All</button>
-                <button data-caged="C" class="caged-btn w-8 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">C</button>
-                <button data-caged="A" class="caged-btn w-8 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">A</button>
-                <button data-caged="G" class="caged-btn w-8 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">G</button>
-                <button data-caged="E" class="caged-btn w-8 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">E</button>
-                <button data-caged="D" class="caged-btn w-8 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">D</button>
-            </div>
+            <!-- Schone hoofdrij: 1-tik Gitaar/Bas wissel + Heropen-pills + duidelijke Menu-knop -->
+            <div class="safe-x py-1.5 flex items-center justify-between gap-2">
+                <button id="btnQuickInst" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-[11px] font-semibold text-zinc-200 flex items-center gap-1.5 active:scale-95 transition shrink-0 whitespace-nowrap" title="Wissel snel tussen Gitaar en Bas">
+                    <span id="quickInstLabel">Gitaar (6)</span>
+                    <span class="text-zinc-500 text-[10px]">⇄</span>
+                </button>
 
-            <button id="btnToggleDrawer" type="button" class="px-2 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-zinc-300 active:scale-95 transition shrink-0 flex items-center gap-1" aria-label="Menu inklappen" aria-expanded="true" title="Menu inklappen">
-                <span id="drawerStatusChip" class="hidden text-[10px] font-semibold text-amber-300 whitespace-nowrap">Menu dicht</span>
-                <svg id="drawerChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
-            </button>
+                <!-- Compacte heropen-pills voor laatst gesloten noot/akkoord -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 flex-1">
+                    <div id="reopenPillsWrap" class="hidden items-center gap-1.5 shrink-0">
+                        <button id="btnReopenInspect" type="button" class="hidden px-2 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/40 text-violet-200 text-[10px] font-mono-code font-bold whitespace-nowrap active:scale-95 transition">↩ Noot: --</button>
+                        <button id="btnReopenChord" type="button" class="hidden px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-mono-code font-bold whitespace-nowrap active:scale-95 transition">↩ Akkoord: --</button>
+                    </div>
+                </div>
+
+                <button id="btnToggleDrawer" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-zinc-300 active:scale-95 transition shrink-0 flex items-center gap-1" aria-label="Menu inklappen" aria-expanded="true" title="Menu inklappen">
+                    <span id="drawerStatusChip" class="text-[11px] font-semibold whitespace-nowrap">Menu</span>
+                    <svg id="drawerChevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
         </div>
 
-        <!-- Uitklapbaar tabblad-gedeelte (groeit schermvullend bij Tab 5 Zang) -->
+        <!-- Uitklapbaar tabblad-gedeelte (groeit schermvullend bij Liedje en Zang) -->
         <div id="drawerBody" class="safe-x pt-2 pb-4 space-y-2.5 max-h-[54dvh] overflow-y-auto fret-scroll">
-            <div class="grid grid-cols-5 gap-1 bg-zinc-950 p-1 rounded-xl border border-white/10 sticky top-0 z-10">
-                <button data-tab="structure" class="tab-btn py-1.5 px-0.5 rounded-lg text-[10px] sm:text-[11px] font-semibold bg-zinc-800 text-white truncate">Structuur</button>
-                <button data-tab="jam" class="tab-btn py-1.5 px-0.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-zinc-400 truncate">Jam/MP3</button>
-                <button data-tab="tools" class="tab-btn py-1.5 px-0.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-zinc-400 truncate">Bas/Quiz</button>
-                <button data-tab="tuner" class="tab-btn py-1.5 px-0.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-zinc-400 truncate">Tuner</button>
-                <button data-tab="vocal" class="tab-btn py-1.5 px-0.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-zinc-400 truncate">Zang</button>
+            <div class="grid grid-cols-4 gap-1 bg-zinc-950 p-1 rounded-xl border border-white/10 sticky top-0 z-20">
+                <button data-tab="structure" class="tab-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold bg-zinc-800 text-white truncate">Hals</button>
+                <button data-tab="song" class="tab-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-zinc-400 truncate">Liedje</button>
+                <button data-tab="tuner" class="tab-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-zinc-400 truncate">Tuner</button>
+                <button data-tab="vocal" class="tab-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-zinc-400 truncate">Zang</button>
             </div>
 
             <!-- ==========================================
-                 TAB 1: STRUCTUUR (Toonsoort, Weergave & Capo 0–12)
+                 TAB 1: HALS (Toonsoort, Capo 0–12 & Akkoord herkennen)
                  ========================================== -->
             <div id="tab-structure" class="tab-panel space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex bg-zinc-950 p-0.5 rounded-xl border border-white/10">
                         <button id="btnMinor" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-black">Mineur</button>
                         <button id="btnMajor" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400">Majeur</button>
-                    </div>
-
-                    <div class="flex bg-zinc-950 p-0.5 rounded-xl border border-white/10">
-                        <button data-disp="notes" class="disp-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-800 text-white">Noten</button>
-                        <button data-disp="intervals" class="disp-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400">1-3-5</button>
-                        <button data-disp="clean" class="disp-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400">Schoon</button>
                     </div>
 
                     <div class="flex items-center gap-1.5">
@@ -395,110 +398,233 @@
                         <button id="btnCapoReset" type="button" disabled class="h-9 px-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 disabled:opacity-35 border border-white/15 text-[11px] font-semibold text-zinc-300 active:scale-95 transition shrink-0" aria-label="Capo uitzetten">Uit</button>
                     </div>
                 </div>
+
+                <!-- Directe snelknop voor live akkoordherkenning -->
+                <button id="btnQuickChordDetect" type="button" class="w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+                    <span>🎤</span>
+                    <span id="quickChordDetectLabel">Wat speel ik? (Herken akkoord via Mic)</span>
+                </button>
             </div>
 
             <!-- ==========================================
-                 TAB 2: JAM & MP3
+                 TAB 2: LIEDJE (Oefenschema met Diagrammen/Capo + Backing Jam/MP3/YT)
                  ========================================== -->
-            <div id="tab-jam" class="tab-panel hidden space-y-2.5">
-                <div class="space-y-1">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-zinc-400">Akkoorden die passen in <span id="chordFamilyKey" class="text-white">kies eerst een noot</span>:</span>
+            <div id="tab-song" class="tab-panel hidden space-y-2.5">
+                <!-- Sub-schakelaar: Oefenschema (schermvullend) vs Backing (Jam Loop / MP3 / YouTube) -->
+                <div class="grid grid-cols-2 gap-1 bg-zinc-950 p-1 rounded-xl border border-white/10">
+                    <button id="btnSongSubSheet" type="button" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-sky-500 text-black transition">Oefenschema</button>
+                    <button id="btnSongSubBacking" type="button" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold text-zinc-400 transition">Backing (Jam / MP3)</button>
+                </div>
+
+                <!-- SUBVIEW A: OEFENSCHEMA (Chordify-stijl, rustig op 360px) -->
+                <div id="songSheetPanel" class="space-y-2.5 pb-4">
+                    <!-- Zone 1: Nummerkeuze, AI-invulhulp & Bewerken -->
+                    <div class="flex items-center gap-1.5">
+                        <select id="songSelect" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-zinc-950 border border-white/15 text-xs font-semibold text-white outline-none focus:border-sky-500 truncate" aria-label="Kies liedje"></select>
+                        <button id="btnSongAiToggle" type="button" class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600/35 to-fuchsia-600/35 hover:from-indigo-500/45 hover:to-fuchsia-500/45 border border-fuchsia-400/45 text-[11px] font-bold text-fuchsia-100 flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap" title="Liedje invullen via Gemini AI" aria-label="Liedje invullen via AI">
+                            <span>✨</span>
+                            <span>AI</span>
+                        </button>
+                        <button id="btnSongEditToggle" type="button" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-xs font-semibold text-zinc-200 flex items-center justify-center active:scale-95 transition shrink-0" title="Liedje bewerken" aria-label="Liedje bewerken">✎</button>
+                        <button id="btnSongNew" type="button" class="w-9 h-9 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sm font-bold text-sky-200 flex items-center justify-center active:scale-95 transition shrink-0" title="Nieuw liedje" aria-label="Nieuw liedje">+</button>
                     </div>
-                    <div id="chordFamilyGrid" class="grid grid-cols-6 gap-1.5"></div>
-                </div>
 
-                <div class="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-xl border border-white/10">
-                    <button data-jamsrc="loop" class="jamsrc-btn py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-800 text-white">Jam Loop</button>
-                    <button data-jamsrc="mp3" class="jamsrc-btn py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400">MP3 + Akkoord</button>
-                    <button data-jamsrc="youtube" class="jamsrc-btn py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400">YouTube</button>
-                </div>
-
-                <div id="jam-loop-panel" class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <button id="btnJamToggle" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold active:scale-95 transition">▶ Start Jam</button>
-                        <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
-                            <button id="btnJamBlues" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/25 text-amber-300">Blues I-IV-V</button>
-                            <button id="btnJamPop" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Rock / Pop</button>
+                    <!-- Inline AI Schema-ophaler (Optie A + Google Search Grounding met automatische fallback) -->
+                    <div id="songAiPanel" class="hidden p-3 rounded-2xl bg-zinc-950 border border-fuchsia-400/40 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="text-xs">✨</span>
+                                <span class="text-xs font-bold text-white truncate">Liedje ophalen via AI</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button id="btnSongAiSearchToggle" type="button" class="px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/45 text-sky-200 text-[10px] font-semibold active:scale-95 transition whitespace-nowrap" title="Zoek akkoorden eerst live via Google Search">🌐 Web: Aan</button>
+                                <button id="btnSongAiCancel" type="button" class="text-xs text-zinc-400 hover:text-white px-1.5 py-0.5" aria-label="Sluit AI-invulhulp">✕</button>
+                            </div>
                         </div>
+                        <form id="songAiForm" class="flex gap-1.5">
+                            <input id="songAiInput" type="text" autocomplete="off" placeholder="Artiest – Titel (bijv. Beatles - Yesterday)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-900 border border-white/15 text-[16px] sm:text-xs text-white placeholder-zinc-500 outline-none focus:border-fuchsia-400">
+                            <button id="btnSongAiGenerate" type="submit" class="px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-fuchsia-600 hover:from-indigo-400 hover:to-fuchsia-500 disabled:opacity-45 text-white text-xs font-bold active:scale-95 transition shrink-0 whitespace-nowrap">Maak</button>
+                        </form>
+                        <p id="songAiStatus" class="text-[10px] text-zinc-400 leading-snug">Zoekt eerst live op Google naar akkoorden, berekent direct de makkelijkste Capo en slaat het schema op.</p>
                     </div>
-                    <div class="text-xs font-mono-code text-zinc-300">
-                        Akkoord: <span id="jamCurrentChord" class="font-bold text-amber-300">--</span>
-                    </div>
-                </div>
 
-                <div id="jam-mp3-panel" class="hidden p-2.5 rounded-xl bg-zinc-950 border border-white/10 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-200 text-xs font-semibold cursor-pointer active:scale-95 transition">
-                            Kies MP3 / WAV
-                            <input id="mp3FileInput" type="file" accept="audio/*" class="hidden">
-                        </label>
-                        <span id="mp3FileName" class="text-[11px] text-zinc-400 truncate max-w-[140px]">Geen bestand</span>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] text-zinc-400">Live:</span>
-                            <span id="mp3ChordBadge" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono-code font-bold text-xs">--</span>
+                    <!-- Inline Editor voor nieuw of bestaand liedje -->
+                    <div id="songEditorPanel" class="hidden p-3 rounded-2xl bg-zinc-950 border border-sky-500/35 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="songEditorHeading" class="text-xs font-bold text-white">Liedje bewerken</span>
+                            <button id="btnSongEditorCancel" type="button" class="text-xs text-zinc-400 hover:text-white px-1.5 py-0.5">✕</button>
                         </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button id="btnMp3Play" disabled class="px-3 py-1.5 rounded-xl bg-emerald-500 disabled:opacity-40 text-black text-xs font-bold active:scale-95 transition">Afspelen</button>
-                        <input id="mp3Seek" type="range" min="0" max="100" value="0" disabled class="flex-1">
-                        <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
-                            <button data-rate="0.5" class="rate-btn px-2 py-1 rounded text-[10px] font-mono-code text-zinc-400">0.5×</button>
-                            <button data-rate="0.75" class="rate-btn px-2 py-1 rounded text-[10px] font-mono-code text-zinc-400">0.75×</button>
-                            <button data-rate="1" class="rate-btn px-2 py-1 rounded text-[10px] font-mono-code bg-sky-500 text-black font-bold">1×</button>
+                        <div class="flex gap-2">
+                            <input id="songTitleInput" type="text" placeholder="Titel (bijv. Valley Winter Song)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-900 border border-white/15 text-[16px] sm:text-xs text-white placeholder-zinc-500 outline-none focus:border-sky-500">
+                            <div class="flex items-center gap-1 shrink-0 bg-zinc-900 border border-white/15 rounded-xl px-2">
+                                <input id="songBpmInput" type="number" min="45" max="180" value="96" class="w-12 bg-transparent text-[16px] sm:text-xs font-mono-code font-bold text-sky-300 text-center outline-none">
+                                <span class="text-[10px] text-zinc-500 font-mono-code">BPM</span>
+                            </div>
                         </div>
-                    </div>
-                    <audio id="mp3AudioEl" crossorigin="anonymous" class="hidden"></audio>
-                </div>
-
-                <div id="jam-youtube-panel" class="hidden p-2.5 rounded-xl bg-zinc-950 border border-white/10 space-y-2">
-                    <div class="flex gap-1.5">
-                        <input id="ytUrlInput" type="text" placeholder="Plak YouTube link (bijv. A Minor Blues Backing Track)" class="flex-1 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/15 text-[16px] sm:text-xs text-white placeholder-zinc-500 outline-none focus:border-sky-500">
-                        <button id="btnYtLoad" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold active:scale-95 transition">Laad</button>
-                    </div>
-                    <div id="ytPlayerWrap" class="hidden aspect-video w-full max-h-40 rounded-xl overflow-hidden bg-black border border-white/10">
-                        <iframe id="ytIframe" class="w-full h-full" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ==========================================
-                 TAB 3: BAS, HANDIGHEID, METRONOOM & QUIZ
-                 ========================================== -->
-            <div id="tab-tools" class="tab-panel hidden space-y-2.5">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <div class="p-2 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-semibold text-zinc-400">Instrument</span>
-                        <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
-                            <button id="btnGuitar" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500 text-black">Gitaar (6)</button>
-                            <button id="btnBass" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Bas (4)</button>
+                        <div class="space-y-1">
+                            <label for="songSchemaInput" class="block text-[10px] text-zinc-400">
+                                Klinkende akkoorden per regel (sectie optioneel, gebruik <span class="font-mono-code text-zinc-200">%</span> om de vorige maat te herhalen):
+                            </label>
+                            <textarea id="songSchemaInput" rows="4" placeholder="Couplet: Bb Bb Dm C&#10;Refrein: Eb Bb Gm C" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-white/15 text-[16px] sm:text-xs font-mono-code text-white placeholder-zinc-500 outline-none focus:border-sky-500 leading-relaxed"></textarea>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-0.5">
+                            <button id="btnSongDelete" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 disabled:opacity-35 border border-rose-500/35 text-rose-300 text-[11px] font-semibold active:scale-95 transition">Verwijder</button>
+                            <button id="btnSongSave" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold active:scale-95 transition">Opslaan</button>
                         </div>
                     </div>
 
-                    <div class="p-2 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-semibold text-zinc-400">Hals</span>
-                        <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
-                            <button id="btnLefty" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500 text-black">Links (LH)</button>
-                            <button id="btnRighty" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Rechts</button>
+                    <!-- Capo-balk + Slimme Capo + Mini-hals bij Capo > 0 -->
+                    <div class="p-2 rounded-xl bg-zinc-950 border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button id="btnSongCapoDown" type="button" disabled class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-35 border border-white/15 text-sm font-bold text-zinc-100 flex items-center justify-center active:scale-95 transition" aria-label="Capo lager">−</button>
+                                <span id="songCapoLabel" class="px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 text-[11px] font-mono-code font-bold text-zinc-300 whitespace-nowrap min-w-[74px] text-center">Capo 0</span>
+                                <button id="btnSongCapoUp" type="button" class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-35 border border-white/15 text-sm font-bold text-zinc-100 flex items-center justify-center active:scale-95 transition" aria-label="Capo hoger">+</button>
+                            </div>
+                            <button id="btnSongSmartCapo" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 text-[11px] font-semibold flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap">
+                                <span>✨</span>
+                                <span>Slimme Capo</span>
+                            </button>
+                        </div>
+                        <div id="songSmartCapoHint" class="hidden text-[10px] text-sky-300 font-medium px-0.5 leading-snug"></div>
+                        <div id="songNoteHint" class="hidden text-[10px] text-zinc-400 px-0.5 leading-snug"></div>
+                        <div id="songSourcesHint" class="hidden text-[10px] text-zinc-500 px-0.5 leading-snug flex flex-wrap items-center gap-x-2 gap-y-0.5"></div>
+                        <div id="songCapoMiniWrap" class="hidden rounded-lg bg-black/80 border border-white/10 px-1.5 py-1">
+                            <svg id="songCapoNeckSvg" class="w-full h-9 block select-none" role="img" aria-label="Capo positie op de hals"></svg>
                         </div>
                     </div>
 
-                    <div class="p-2 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-semibold text-zinc-400">Stand</span>
-                        <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
-                            <button id="btnVert" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-zinc-700 text-white">Verticaal</button>
-                            <button id="btnHoriz" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Horizontaal</button>
+                    <!-- Zone 2: Akkoorddiagrammen (2 groot naast elkaar of 4 compact) -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span id="songChordsHeading" class="text-[11px] font-semibold text-zinc-300 truncate">Akkoorden (4)</span>
+                                <span id="songHandBadge" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/35 text-[9px] font-mono-code font-bold shrink-0">LH</span>
+                            </div>
+                            <div class="flex bg-zinc-950 p-0.5 rounded-lg border border-white/10 shrink-0">
+                                <button id="btnSongDiag2" type="button" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-zinc-800 text-white transition">2 groot</button>
+                                <button id="btnSongDiag4" type="button" class="px-2 py-1 rounded-md text-[10px] font-semibold text-zinc-400 transition">4 klein</button>
+                            </div>
+                        </div>
+                        <div id="songDiagramsWrap" class="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-0.5"></div>
+                    </div>
+
+                    <!-- Zone 3: Maatblokken per sectie -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-[11px] font-semibold text-zinc-300">Maatschema</span>
+                                <span id="songBeatDots" class="flex items-center gap-1" aria-hidden="true">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-700"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-700"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-700"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-700"></span>
+                                </span>
+                                <span id="songCountdownBadge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-200 text-[10px] font-mono-code font-bold">3</span>
+                            </div>
+                            <button id="btnSongBarEditMode" type="button" class="px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 text-[10px] font-semibold text-zinc-400 hover:text-white active:scale-95 transition shrink-0">✎ Maat</button>
+                        </div>
+
+                        <!-- Snelle losse maat-bewerker (opent als ✎ Maat aanstaat en je op een blok tikt) -->
+                        <div id="songQuickBarEdit" class="hidden p-2 rounded-xl bg-sky-950/50 border border-sky-400/40 flex items-center gap-1.5">
+                            <span id="songQuickBarLabel" class="text-[10px] font-mono-code text-sky-200 shrink-0">Maat 1:</span>
+                            <input id="songQuickBarInput" type="text" placeholder="bijv. Bm of C7" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[16px] sm:text-xs font-mono-code text-white outline-none focus:border-sky-400">
+                            <button id="btnSongQuickBarSave" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-black text-[11px] font-bold active:scale-95 transition shrink-0">OK</button>
+                            <button id="btnSongQuickBarCancel" type="button" class="px-2 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 text-[11px] font-bold shrink-0">✕</button>
+                        </div>
+
+                        <div id="songMeasuresWrap" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Zone 4: Compacte Oefenbalk onderin -->
+                    <div id="songTransportBar" class="sticky bottom-0 z-10 p-2 rounded-2xl bg-zinc-950/95 border border-white/15 shadow-lg shadow-black/70 space-y-2">
+                        <div class="flex items-center justify-between gap-1.5">
+                            <button id="btnSongPlay" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold active:scale-95 transition shrink-0">▶ Start</button>
+
+                            <div class="flex items-center gap-1 bg-zinc-900 border border-white/10 rounded-xl p-0.5 shrink-0">
+                                <button id="btnSongBpmDown" type="button" class="w-7 h-7 rounded-lg hover:bg-zinc-800 text-zinc-200 text-sm font-bold flex items-center justify-center active:scale-95" aria-label="BPM lager">−</button>
+                                <span class="px-1 text-[11px] font-mono-code font-bold text-sky-300 whitespace-nowrap"><span id="songBpmLabel">96</span> BPM</span>
+                                <button id="btnSongBpmUp" type="button" class="w-7 h-7 rounded-lg hover:bg-zinc-800 text-zinc-200 text-sm font-bold flex items-center justify-center active:scale-95" aria-label="BPM hoger">+</button>
+                            </div>
+
+                            <button id="btnSongCountIn" type="button" class="px-2 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 text-[10px] font-mono-code font-bold active:scale-95 transition shrink-0" title="3-2-1 aftellen aan/uit">3-2-1</button>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-1.5">
+                            <button id="btnSongLoop" type="button" class="flex-1 py-1.5 px-2 rounded-xl bg-zinc-900 border border-white/10 text-[11px] font-semibold text-zinc-300 active:scale-95 transition truncate">🔁 Loop: Alles</button>
+                            <button id="btnSongSound" type="button" class="flex-1 py-1.5 px-2 rounded-xl bg-zinc-900 border border-white/10 text-[11px] font-semibold text-zinc-200 active:scale-95 transition truncate">🔊 Akkoord</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-950 border border-white/10">
-                    <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-                        <button id="btnMetro" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-white/15 text-xs font-semibold text-white active:scale-95 transition">Metronoom</button>
+                <!-- SUBVIEW B: BACKING (Bestaande Jam Loop, MP3 + Akkoord, YouTube & Metronoom) -->
+                <div id="songBackingPanel" class="hidden space-y-2.5">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-zinc-400">Akkoorden die passen in <span id="chordFamilyKey" class="text-white">kies eerst een noot</span>:</span>
+                        </div>
+                        <div id="chordFamilyGrid" class="grid grid-cols-6 gap-1.5"></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-xl border border-white/10">
+                        <button data-jamsrc="loop" class="jamsrc-btn py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-800 text-white">Jam Loop</button>
+                        <button data-jamsrc="mp3" class="jamsrc-btn py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400">MP3 + Akkoord</button>
+                        <button data-jamsrc="youtube" class="jamsrc-btn py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400">YouTube</button>
+                    </div>
+
+                    <div id="jam-loop-panel" class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <button id="btnJamToggle" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold active:scale-95 transition">▶ Start Jam</button>
+                            <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
+                                <button id="btnJamBlues" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/25 text-amber-300">Blues I-IV-V</button>
+                                <button id="btnJamPop" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Rock / Pop</button>
+                            </div>
+                        </div>
+                        <div class="text-xs font-mono-code text-zinc-300">
+                            Akkoord: <span id="jamCurrentChord" class="font-bold text-amber-300">--</span>
+                        </div>
+                    </div>
+
+                    <div id="jam-mp3-panel" class="hidden p-2.5 rounded-xl bg-zinc-950 border border-white/10 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-200 text-xs font-semibold cursor-pointer active:scale-95 transition">
+                                Kies MP3 / WAV
+                                <input id="mp3FileInput" type="file" accept="audio/*" class="hidden">
+                            </label>
+                            <span id="mp3FileName" class="text-[11px] text-zinc-400 truncate max-w-[140px]">Geen bestand</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] text-zinc-400">Live:</span>
+                                <span id="mp3ChordBadge" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono-code font-bold text-xs">--</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btnMp3Play" disabled class="px-3 py-1.5 rounded-xl bg-emerald-500 disabled:opacity-40 text-black text-xs font-bold active:scale-95 transition">Afspelen</button>
+                            <input id="mp3Seek" type="range" min="0" max="100" value="0" disabled class="flex-1">
+                            <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
+                                <button data-rate="0.5" class="rate-btn px-2 py-1 rounded text-[10px] font-mono-code text-zinc-400">0.5×</button>
+                                <button data-rate="0.75" class="rate-btn px-2 py-1 rounded text-[10px] font-mono-code text-zinc-400">0.75×</button>
+                                <button data-rate="1" class="rate-btn px-2 py-1 rounded text-[10px] font-mono-code bg-sky-500 text-black font-bold">1×</button>
+                            </div>
+                        </div>
+                        <audio id="mp3AudioEl" crossorigin="anonymous" class="hidden"></audio>
+                    </div>
+
+                    <div id="jam-youtube-panel" class="hidden p-2.5 rounded-xl bg-zinc-950 border border-white/10 space-y-2">
+                        <div class="flex gap-1.5">
+                            <input id="ytUrlInput" type="text" placeholder="Plak YouTube link (bijv. A Minor Blues Backing Track)" class="flex-1 px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/15 text-[16px] sm:text-xs text-white placeholder-zinc-500 outline-none focus:border-sky-500">
+                            <button id="btnYtLoad" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold active:scale-95 transition">Laad</button>
+                        </div>
+                        <div id="ytPlayerWrap" class="hidden aspect-video w-full max-h-40 rounded-xl overflow-hidden bg-black border border-white/10">
+                            <iframe id="ytIframe" class="w-full h-full" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Metronoom & BPM (regelt ook tempo van Jam Loop) -->
+                    <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center gap-2">
+                        <button id="btnMetro" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-white/15 text-xs font-semibold text-white active:scale-95 transition shrink-0">Metronoom</button>
                         <input id="bpmSlider" type="range" min="45" max="180" value="90" class="flex-1">
-                        <span class="text-xs font-mono-code font-bold text-sky-300 w-16 text-right"><span id="bpmValue">90</span> BPM</span>
+                        <span class="text-xs font-mono-code font-bold text-sky-300 w-16 text-right shrink-0"><span id="bpmValue">90</span> BPM</span>
                     </div>
-                    <button id="btnStartQuiz" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/45 text-emerald-300 text-xs font-bold active:scale-95 transition">🎯 Start Noot-Quiz</button>
                 </div>
             </div>
 
@@ -654,6 +780,123 @@
             </div>
         </div>
     </section>
+
+    <!-- ==========================================
+         OPTIES & INSTELLINGEN (Bottom Sheet Overlay)
+         ========================================== -->
+    <div id="optionsBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex flex-col justify-end">
+        <div id="optionsSheet" class="w-full max-w-xl mx-auto glass-panel border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl sm:mb-4 flex flex-col max-h-[86dvh] shadow-2xl shadow-black safe-bottom overflow-hidden">
+            <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-sm">⚙️</span>
+                    <h2 class="text-sm font-bold text-white truncate">Opties &amp; Weergave</h2>
+                </div>
+                <button id="btnOptionsClose" type="button" class="p-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-300 hover:text-white active:scale-95 transition" aria-label="Sluit opties">✕</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto fret-scroll px-4 py-3 space-y-3.5">
+                <!-- Sectie 1: Instrument & Hals -->
+                <div class="space-y-2">
+                    <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Instrument &amp; Hals</div>
+                    <div class="space-y-1.5">
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-zinc-200">Instrument</span>
+                            <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
+                                <button id="btnGuitar" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500 text-black">Gitaar (6)</button>
+                                <button id="btnBass" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Bas (4)</button>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-zinc-200">Handigheid</span>
+                            <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
+                                <button id="btnLefty" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500 text-black">Links (LH)</button>
+                                <button id="btnRighty" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Rechts</button>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-zinc-200">Halsstand</span>
+                            <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10">
+                                <button id="btnVert" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-zinc-700 text-white">Verticaal</button>
+                                <button id="btnHoriz" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Horizontaal</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sectie 2: Weergave & Extra Lagen -->
+                <div class="space-y-2">
+                    <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Weergave op de hals</div>
+                    <div class="space-y-1.5">
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">Tekst in bolletjes</div>
+                                <div class="text-[10px] text-zinc-500">Nootnaam, interval (1-3-5) of leeg</div>
+                            </div>
+                            <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-white/10 shrink-0">
+                                <button data-disp="notes" type="button" class="disp-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-zinc-800 text-white">Noten</button>
+                                <button data-disp="intervals" type="button" class="disp-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">1-3-5</button>
+                                <button data-disp="clean" type="button" class="disp-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400">Schoon</button>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">Penta ladder</div>
+                                <div class="text-[10px] text-zinc-500">De 5 solo-noten (blauw) op de hals</div>
+                            </div>
+                            <button id="optTogglePenta" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0">Aan</button>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">Blues-noot</div>
+                                <div class="text-[10px] text-zinc-500">Voeg de extra rauwe blues-noot (geel) toe</div>
+                            </div>
+                            <button id="optToggleBlues" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0">Uit</button>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">CAGED-balk &amp; boxen</div>
+                                <div class="text-[10px] text-zinc-500">Toon C-A-G-E-D halsposities onder de hals</div>
+                            </div>
+                            <button id="optToggleCagedBar" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0">Uit</button>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">Uitlegbalk bovenaan</div>
+                                <div class="text-[10px] text-zinc-500">Korte hulptekst onder de bovenbalk</div>
+                            </div>
+                            <button id="optToggleCoachBanner" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0">Uit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sectie 3: Oefenen & Scherm -->
+                <div class="space-y-2 pb-1">
+                    <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Oefenen &amp; Scherm</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btnStartQuiz" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/45 text-emerald-300 text-xs font-bold active:scale-95 transition flex items-center justify-center gap-1.5">
+                            <span>🎯</span>
+                            <span>Start Noot-Quiz</span>
+                        </button>
+                        <button id="btnFocus" type="button" class="py-2.5 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 text-xs font-semibold active:scale-95 transition flex items-center justify-center gap-1.5" title="Volledig scherm">
+                            <svg id="iconFocusEnter" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                            </svg>
+                            <svg id="iconFocusExit" class="w-4 h-4 hidden shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+                            </svg>
+                            <span id="focusLabelText">Volledig scherm</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ==========================================
          INGEBOUWDE GEMINI AI COACH (Bottom Sheet Overlay)
@@ -908,6 +1151,7 @@
         // ==========================================
         const STORAGE_KEY = 'gitaar_visualizer_prefs_v1';
         const VOCAL_STORAGE_KEY = 'mekef_gtar_vocal_history_v1';
+        const SONGS_STORAGE_KEY = 'mekef_gtar_songs_v1';
         const GEMINI_KEY_STORAGE = 'mekef_gtar_gemini_key_v1';
 
         const state = {
@@ -921,12 +1165,16 @@
             quality: 'minor',
             cagedShape: 'ALL',
             showCaged: false,
+            showCagedBar: false,
+            showCoachBanner: false,
             showPenta: true,
             showBlues: false,
             display: 'notes',
             orientation: 'vertical',
             activeTab: 'structure',
             controlsOpen: true,
+            drawerWasOpenBeforeChord: false,
+            optionsOpen: false,
 
             micActive: false,
             micMode: 'note',
@@ -972,6 +1220,29 @@
             vocalPlayheadMs: null,
             vocalHistory: [],
 
+            songSubView: 'sheet', // 'sheet' | 'backing'
+            songs: [],
+            activeSongId: null,
+            songDiagramCols: 2,   // 2 | 4
+            songEditorOpen: false,
+            songEditingId: null,
+            songBarEditMode: false,
+            songEditingBar: null, // { secIdx, barIdx }
+            songActiveBarFlatIdx: 0,
+            songActiveSectionIdx: 0,
+            songPlaying: false,
+            songCountIn: true,
+            songCountdownVal: 0,
+            songBeatInBar: 0,
+            songLoopMode: 'all',  // 'off' | 'all' | 'section'
+            songLoopSectionIdx: null,
+            songSoundMode: 'chord', // 'chord' | 'click' | 'mute'
+            songVoicingPrefs: {}, // { 'songId:pc:suffix': idx }
+            songSmartCapoMsg: '',
+            songAiOpen: false,
+            songAiBusy: false,
+            songAiUseSearch: true,
+
             aiOpen: false,
             aiApiKey: '',
             aiBusy: false,
@@ -987,11 +1258,22 @@
                     const saved = JSON.parse(raw);
                     const allowed = [
                         'instrument', 'tuningId', 'leftHanded',
-                        'display', 'orientation', 'bpm', 'jamStyle'
+                        'display', 'orientation', 'bpm', 'jamStyle',
+                        'showCagedBar', 'showCoachBanner', 'songAiUseSearch'
                     ];
                     allowed.forEach(k => {
                         if (saved[k] !== undefined) state[k] = saved[k];
                     });
+                    if (!state.showCagedBar) {
+                        state.showCaged = false;
+                        state.cagedShape = 'ALL';
+                    }
+                    if (state.activeTab === 'tools') {
+                        state.activeTab = 'structure';
+                    } else if (state.activeTab === 'jam') {
+                        state.activeTab = 'song';
+                        state.songSubView = 'backing';
+                    }
                     if (saved.vocalTolerance === 15 || saved.vocalTolerance === 25) {
                         state.vocalTolerance = saved.vocalTolerance;
                     } else {
@@ -1027,7 +1309,10 @@
                     orientation: state.orientation,
                     bpm: state.bpm,
                     jamStyle: state.jamStyle,
-                    vocalTolerance: state.vocalTolerance
+                    vocalTolerance: state.vocalTolerance,
+                    showCagedBar: Boolean(state.showCagedBar),
+                    showCoachBanner: Boolean(state.showCoachBanner),
+                    songAiUseSearch: Boolean(state.songAiUseSearch)
                 };
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
             } catch (_) {}
@@ -1059,6 +1344,10 @@
             } catch (_) {}
         }
 
+        function isFullScreenTab() {
+            return state.activeTab === 'vocal' || (state.activeTab === 'song' && state.songSubView === 'sheet');
+        }
+
         // ==========================================
         // 3. DOM Referenties
         // ==========================================
@@ -1078,9 +1367,17 @@
         const btnMicText = document.getElementById('btnMicText');
         const btnAiCoach = document.getElementById('btnAiCoach');
         const aiKeyDot = document.getElementById('aiKeyDot');
+        const btnOptions = document.getElementById('btnOptions');
+        const optionsBackdrop = document.getElementById('optionsBackdrop');
+        const btnOptionsClose = document.getElementById('btnOptionsClose');
+        const optTogglePenta = document.getElementById('optTogglePenta');
+        const optToggleBlues = document.getElementById('optToggleBlues');
+        const optToggleCagedBar = document.getElementById('optToggleCagedBar');
+        const optToggleCoachBanner = document.getElementById('optToggleCoachBanner');
         const btnFocus = document.getElementById('btnFocus');
         const iconFocusEnter = document.getElementById('iconFocusEnter');
         const iconFocusExit = document.getElementById('iconFocusExit');
+        const focusLabelText = document.getElementById('focusLabelText');
 
         const errorBanner = document.getElementById('errorBanner');
         const errorText = document.getElementById('errorText');
@@ -1127,6 +1424,11 @@
         const fretboardSvg = document.getElementById('fretboardSvg');
         const bottomDock = document.getElementById('bottomDock');
         const quickBar = document.getElementById('quickBar');
+        const cagedQuickRow = document.getElementById('cagedQuickRow');
+        const btnQuickInst = document.getElementById('btnQuickInst');
+        const quickInstLabel = document.getElementById('quickInstLabel');
+        const btnQuickChordDetect = document.getElementById('btnQuickChordDetect');
+        const quickChordDetectLabel = document.getElementById('quickChordDetectLabel');
         const drawerBody = document.getElementById('drawerBody');
         const btnToggleDrawer = document.getElementById('btnToggleDrawer');
         const drawerStatusChip = document.getElementById('drawerStatusChip');
@@ -1149,6 +1451,60 @@
         const btnCapoDown = document.getElementById('btnCapoDown');
         const btnCapoUp = document.getElementById('btnCapoUp');
         const btnCapoReset = document.getElementById('btnCapoReset');
+
+        const btnSongSubSheet = document.getElementById('btnSongSubSheet');
+        const btnSongSubBacking = document.getElementById('btnSongSubBacking');
+        const songSheetPanel = document.getElementById('songSheetPanel');
+        const songBackingPanel = document.getElementById('songBackingPanel');
+        const songSelect = document.getElementById('songSelect');
+        const btnSongAiToggle = document.getElementById('btnSongAiToggle');
+        const songAiPanel = document.getElementById('songAiPanel');
+        const btnSongAiSearchToggle = document.getElementById('btnSongAiSearchToggle');
+        const btnSongAiCancel = document.getElementById('btnSongAiCancel');
+        const songAiForm = document.getElementById('songAiForm');
+        const songAiInput = document.getElementById('songAiInput');
+        const btnSongAiGenerate = document.getElementById('btnSongAiGenerate');
+        const songAiStatus = document.getElementById('songAiStatus');
+        const btnSongEditToggle = document.getElementById('btnSongEditToggle');
+        const btnSongNew = document.getElementById('btnSongNew');
+        const songEditorPanel = document.getElementById('songEditorPanel');
+        const songEditorHeading = document.getElementById('songEditorHeading');
+        const btnSongEditorCancel = document.getElementById('btnSongEditorCancel');
+        const songTitleInput = document.getElementById('songTitleInput');
+        const songBpmInput = document.getElementById('songBpmInput');
+        const songSchemaInput = document.getElementById('songSchemaInput');
+        const btnSongDelete = document.getElementById('btnSongDelete');
+        const btnSongSave = document.getElementById('btnSongSave');
+        const btnSongCapoDown = document.getElementById('btnSongCapoDown');
+        const songCapoLabel = document.getElementById('songCapoLabel');
+        const btnSongCapoUp = document.getElementById('btnSongCapoUp');
+        const btnSongSmartCapo = document.getElementById('btnSongSmartCapo');
+        const songSmartCapoHint = document.getElementById('songSmartCapoHint');
+        const songNoteHint = document.getElementById('songNoteHint');
+        const songSourcesHint = document.getElementById('songSourcesHint');
+        const songCapoMiniWrap = document.getElementById('songCapoMiniWrap');
+        const songCapoNeckSvg = document.getElementById('songCapoNeckSvg');
+        const songChordsHeading = document.getElementById('songChordsHeading');
+        const songHandBadge = document.getElementById('songHandBadge');
+        const btnSongDiag2 = document.getElementById('btnSongDiag2');
+        const btnSongDiag4 = document.getElementById('btnSongDiag4');
+        const songDiagramsWrap = document.getElementById('songDiagramsWrap');
+        const songBeatDots = document.getElementById('songBeatDots');
+        const songCountdownBadge = document.getElementById('songCountdownBadge');
+        const btnSongBarEditMode = document.getElementById('btnSongBarEditMode');
+        const songQuickBarEdit = document.getElementById('songQuickBarEdit');
+        const songQuickBarLabel = document.getElementById('songQuickBarLabel');
+        const songQuickBarInput = document.getElementById('songQuickBarInput');
+        const btnSongQuickBarSave = document.getElementById('btnSongQuickBarSave');
+        const btnSongQuickBarCancel = document.getElementById('btnSongQuickBarCancel');
+        const songMeasuresWrap = document.getElementById('songMeasuresWrap');
+        const btnSongPlay = document.getElementById('btnSongPlay');
+        const btnSongBpmDown = document.getElementById('btnSongBpmDown');
+        const songBpmLabel = document.getElementById('songBpmLabel');
+        const btnSongBpmUp = document.getElementById('btnSongBpmUp');
+        const btnSongCountIn = document.getElementById('btnSongCountIn');
+        const btnSongLoop = document.getElementById('btnSongLoop');
+        const btnSongSound = document.getElementById('btnSongSound');
 
         const chordFamilyKey = document.getElementById('chordFamilyKey');
         const chordFamilyGrid = document.getElementById('chordFamilyGrid');
@@ -1426,8 +1782,106 @@
             '7':    [0, 4, 7, 10],
             'm7':   [0, 3, 7, 10],
             'maj7': [0, 4, 7, 11],
-            '5':    [0, 7]
+            '5':    [0, 7],
+            'sus4': [0, 5, 7],
+            'add9': [0, 2, 4, 7]
         };
+
+        const NOTE_NAMES_FLAT = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+        const NOTE_NAME_TO_PC = {
+            'C': 0, 'B#': 0,
+            'C#': 1, 'DB': 1,
+            'D': 2,
+            'D#': 3, 'EB': 3,
+            'E': 4, 'FB': 4,
+            'F': 5, 'E#': 5,
+            'F#': 6, 'GB': 6,
+            'G': 7,
+            'G#': 8, 'AB': 8,
+            'A': 9,
+            'A#': 10, 'BB': 10,
+            'B': 11, 'CB': 11
+        };
+
+        function formatNoteName(pc, preferFlat = false) {
+            const idx = ((pc % 12) + 12) % 12;
+            return preferFlat ? NOTE_NAMES_FLAT[idx] : NOTE_NAMES[idx];
+        }
+
+        function parseChordSymbol(rawInput) {
+            const raw = String(rawInput || '').trim();
+            if (!raw) return null;
+            const mainPart = raw.split('/')[0].trim();
+            const hadSlash = raw.includes('/');
+            const m = mainPart.match(/^([A-Ga-g])([#b]?)(.*)$/);
+            if (!m) return null;
+
+            const letter = m[1].toUpperCase();
+            const acc = m[2] || '';
+            const pc = NOTE_NAME_TO_PC[(letter + acc).toUpperCase()];
+            if (pc === undefined) return null;
+
+            const preferFlat = acc === 'b';
+            const restRaw = (m[3] || '').trim();
+            const rest = restRaw.toLowerCase();
+
+            let suffix = '';
+            let simplified = hadSlash;
+
+            if (rest === '' || rest === 'maj' || rest === 'major') {
+                suffix = '';
+            } else if (rest === 'm' || rest === 'min' || rest === 'minor' || rest === '-') {
+                suffix = 'm';
+            } else if (rest === '7' || rest === 'dom7') {
+                suffix = '7';
+            } else if (rest === 'm7' || rest === 'min7' || rest === '-7') {
+                suffix = 'm7';
+            } else if (rest === 'maj7' || rest === 'ma7' || rest === 'Δ7' || restRaw === 'M7') {
+                suffix = 'maj7';
+            } else if (rest === '5') {
+                suffix = '5';
+            } else if (rest === 'sus4' || rest === 'sus') {
+                suffix = 'sus4';
+            } else if (rest === 'add9') {
+                suffix = 'add9';
+            } else if (rest.startsWith('maj') || restRaw.startsWith('M7')) {
+                suffix = 'maj7';
+                simplified = true;
+            } else if (rest.startsWith('m7') || rest.startsWith('min7') || rest.startsWith('m9') || rest.startsWith('min9') || rest.startsWith('m11')) {
+                suffix = 'm7';
+                simplified = true;
+            } else if (rest.startsWith('m') || rest.startsWith('min') || rest.startsWith('dim') || rest.startsWith('°') || rest.startsWith('-')) {
+                suffix = 'm';
+                simplified = true;
+            } else if (rest.includes('sus4')) {
+                suffix = 'sus4';
+                simplified = true;
+            } else if (rest.includes('add9')) {
+                suffix = 'add9';
+                simplified = true;
+            } else if (rest.includes('7') || rest.includes('9') || rest.includes('11') || rest.includes('13')) {
+                suffix = '7';
+                simplified = true;
+            } else {
+                suffix = '';
+                simplified = true;
+            }
+
+            const quality = (suffix === 'm' || suffix === 'm7') ? 'minor' : 'major';
+            const intervals = CHORD_INTERVALS_MAP[suffix] || CHORD_INTERVALS_MAP[''];
+            const canonical = formatNoteName(pc, preferFlat) + suffix;
+
+            return {
+                raw,
+                root: pc,
+                suffix,
+                quality,
+                intervals,
+                preferFlat,
+                canonical,
+                simplified
+            };
+        }
 
         // Open akkoordgrepen + 2-snarige Klein F (snaren: [E, A, D, G, B, e], -1 = X, 0 = O)
         const OPEN_CHORD_SHAPES = {
@@ -1462,7 +1916,13 @@
 
             '2:5':    [{ label: 'Open D5',    frets: [-1, -1, 0, 2, 3, -1], fingers: [0, 0, 0, 1, 3, 0], barre: null }],
             '4:5':    [{ label: 'Open E5',    frets: [0, 2, 2, -1, -1, -1], fingers: [0, 1, 3, 0, 0, 0], barre: null }],
-            '9:5':    [{ label: 'Open A5',    frets: [-1, 0, 2, 2, -1, -1], fingers: [0, 0, 1, 3, 0, 0], barre: null }]
+            '9:5':    [{ label: 'Open A5',    frets: [-1, 0, 2, 2, -1, -1], fingers: [0, 0, 1, 3, 0, 0], barre: null }],
+
+            '2:sus4': [{ label: 'Open Dsus4', frets: [-1, -1, 0, 2, 3, 3], fingers: [0, 0, 0, 1, 2, 3], barre: null }],
+            '4:sus4': [{ label: 'Open Esus4', frets: [0, 2, 2, 2, 0, 0],   fingers: [0, 2, 3, 4, 0, 0], barre: null }],
+            '9:sus4': [{ label: 'Open Asus4', frets: [-1, 0, 2, 2, 3, 0],  fingers: [0, 0, 1, 2, 3, 0], barre: null }],
+            '0:add9': [{ label: 'Open Cadd9', frets: [-1, 3, 2, 0, 3, 0],  fingers: [0, 2, 1, 0, 3, 0], barre: null }],
+            '7:add9': [{ label: 'Open Gadd9', frets: [3, 2, 0, 2, 0, 3],   fingers: [2, 1, 0, 3, 0, 4], barre: null }]
         };
 
         function buildMovableEShape(rootPc, suffix) {
@@ -1480,6 +1940,10 @@
                     return { label: `Emaj7-vorm (Fret ${f})`, frets: [f, -1, f + 1, f + 1, f, -1], fingers: [1, 0, 3, 4, 2, 0], barre: null };
                 case '5':
                     return { label: `Power E (Fret ${f})`, frets: [f, f + 2, f + 2, -1, -1, -1], fingers: [1, 3, 4, 0, 0, 0], barre: null };
+                case 'sus4':
+                    return { label: `Esus4-vorm (Fret ${f})`, frets: [f, f + 2, f + 2, f + 2, f, f], fingers: [1, 2, 3, 4, 1, 1], barre: { fret: f, from: 0, to: 5, finger: 1 } };
+                case 'add9':
+                    return { label: `E-vorm (Fret ${f})`, frets: [f, f + 2, f + 2, f + 1, f, f], fingers: [1, 3, 4, 2, 1, 1], barre: { fret: f, from: 0, to: 5, finger: 1 } };
                 default:
                     return null;
             }
@@ -1500,6 +1964,10 @@
                     return { label: `Amaj7-vorm (Fret ${f})`, frets: [-1, f, f + 2, f + 1, f + 2, f], fingers: [0, 1, 3, 2, 4, 1], barre: { fret: f, from: 1, to: 5, finger: 1 } };
                 case '5':
                     return { label: `Power A (Fret ${f})`, frets: [-1, f, f + 2, f + 2, -1, -1], fingers: [0, 1, 3, 4, 0, 0], barre: null };
+                case 'sus4':
+                    return { label: `Asus4-vorm (Fret ${f})`, frets: [-1, f, f + 2, f + 2, f + 3, f], fingers: [0, 1, 2, 3, 4, 1], barre: { fret: f, from: 1, to: 5, finger: 1 } };
+                case 'add9':
+                    return { label: `A-vorm (Fret ${f})`, frets: [-1, f, f + 2, f + 2, f + 2, f], fingers: [0, 1, 2, 3, 4, 1], barre: { fret: f, from: 1, to: 5, finger: 1 } };
                 default:
                     return null;
             }
@@ -1531,13 +1999,19 @@
         }
 
         function renderChordDiagramSvg(voicing, shapeRootPc, capo, isLH) {
-            chordDiagramSvg.innerHTML = '';
+            renderChordDiagramIntoSvg(chordDiagramSvg, voicing, shapeRootPc, capo, isLH, false);
+        }
+
+        function renderChordDiagramIntoSvg(targetSvg, voicing, shapeRootPc, capo, isLH, hideCapoPill = false) {
+            if (!targetSvg) return;
+            targetSvg.innerHTML = '';
 
             const positiveFrets = voicing.frets.filter(f => f > 0);
             const minPos = positiveFrets.length > 0 ? Math.min(...positiveFrets) : 1;
             const maxPos = positiveFrets.length > 0 ? Math.max(...positiveFrets) : 1;
             const baseFret = maxPos <= 4 ? 1 : minPos;
-            const showCapoHeader = capo > 0;
+            const showCapoHeader = capo > 0 && !hideCapoPill;
+            const hasCapo = capo > 0;
 
             const svgW = 148;
             const topY = showCapoHeader ? 46 : 28;
@@ -1549,7 +2023,7 @@
             const gridH = rowH * fretRows;
             const svgH = topY + gridH + 18;
 
-            chordDiagramSvg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+            targetSvg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
 
             const colForString = (sIdx) => isLH ? (5 - sIdx) : sIdx;
             const xForCol = (col) => padL + col * colGap;
@@ -1562,7 +2036,7 @@
                 const pillH = 15;
                 const pillX = padL + gridW / 2 - pillW / 2;
                 const pillY = 4;
-                chordDiagramSvg.appendChild(createSvgEl('rect', {
+                targetSvg.appendChild(createSvgEl('rect', {
                     x: pillX, y: pillY, width: pillW, height: pillH, rx: 7.5,
                     fill: '#0284c7', stroke: '#7dd3fc', 'stroke-width': 1
                 }));
@@ -1575,20 +2049,20 @@
                     'text-anchor': 'middle'
                 });
                 capoLabel.textContent = `CAPO ${capo}`;
-                chordDiagramSvg.appendChild(capoLabel);
+                targetSvg.appendChild(capoLabel);
             }
 
             // Achtergrond hals
-            chordDiagramSvg.appendChild(createSvgEl('rect', {
+            targetSvg.appendChild(createSvgEl('rect', {
                 x: padL - 4, y: topY, width: gridW + 8, height: gridH, rx: 4,
                 fill: '#16110e', stroke: '#332720', 'stroke-width': 1
             }));
 
             // Topkam of Capo-balk bij baseFret === 1, anders fret-indicator links
             if (baseFret === 1) {
-                chordDiagramSvg.appendChild(createSvgEl('rect', {
+                targetSvg.appendChild(createSvgEl('rect', {
                     x: padL - 4, y: topY - 2.5, width: gridW + 8, height: 5, rx: 2,
-                    fill: showCapoHeader ? '#0ea5e9' : '#e4e4e7'
+                    fill: hasCapo ? '#0ea5e9' : '#e4e4e7'
                 }));
             } else {
                 const frTxt = createSvgEl('text', {
@@ -1600,13 +2074,13 @@
                     'text-anchor': 'end'
                 });
                 frTxt.textContent = `${baseFret}fr`;
-                chordDiagramSvg.appendChild(frTxt);
+                targetSvg.appendChild(frTxt);
             }
 
             // Horizontale fretlijnen
             for (let r = 1; r <= fretRows; r++) {
                 const y = yForRow(r);
-                chordDiagramSvg.appendChild(createSvgEl('line', {
+                targetSvg.appendChild(createSvgEl('line', {
                     x1: padL - 4, y1: y, x2: padL + gridW + 4, y2: y,
                     stroke: '#4b3d35', 'stroke-width': 1.3
                 }));
@@ -1619,7 +2093,7 @@
 
             for (let s = 0; s < 6; s++) {
                 const x = xForString(s);
-                chordDiagramSvg.appendChild(createSvgEl('line', {
+                targetSvg.appendChild(createSvgEl('line', {
                     x1: x, y1: topY, x2: x, y2: topY + gridH,
                     stroke: s < 2 ? '#d4d4d8' : '#a1a1aa',
                     'stroke-width': strWidths[s]
@@ -1635,7 +2109,7 @@
                     'text-anchor': 'middle'
                 });
                 sLbl.textContent = stdNames[s];
-                chordDiagramSvg.appendChild(sLbl);
+                targetSvg.appendChild(sLbl);
 
                 // O / X boven topkam (met ruimte onder CAPO X)
                 const relF = voicing.frets[s];
@@ -1650,10 +2124,10 @@
                         'text-anchor': 'middle'
                     });
                     xTxt.textContent = '×';
-                    chordDiagramSvg.appendChild(xTxt);
+                    targetSvg.appendChild(xTxt);
                 } else if (relF === 0) {
                     const isOpenRoot = ((stdOpenMidi[s] % 12) === shapeRootPc);
-                    chordDiagramSvg.appendChild(createSvgEl('circle', {
+                    targetSvg.appendChild(createSvgEl('circle', {
                         cx: x, cy: markerY, r: 4,
                         fill: 'none',
                         stroke: isOpenRoot ? '#fb7185' : '#38bdf8',
@@ -1683,7 +2157,7 @@
                     }
                 }
 
-                chordDiagramSvg.appendChild(createSvgEl('rect', {
+                targetSvg.appendChild(createSvgEl('rect', {
                     x: xLeft, y: cy - barH / 2, width: barW, height: barH, rx: barH / 2,
                     fill: hasRootInBarre ? '#e11d48' : '#0284c7',
                     stroke: hasRootInBarre ? '#fda4af' : '#7dd3fc',
@@ -1701,7 +2175,7 @@
                         'text-anchor': 'middle'
                     });
                     bTxt.textContent = String(barre.finger);
-                    chordDiagramSvg.appendChild(bTxt);
+                    targetSvg.appendChild(bTxt);
                 }
             }
 
@@ -1717,7 +2191,7 @@
                 const cy = topY + (rowIdx + 0.5) * rowH;
                 const isRootNote = (((stdOpenMidi[s] + relF) % 12) === shapeRootPc);
 
-                chordDiagramSvg.appendChild(createSvgEl('circle', {
+                targetSvg.appendChild(createSvgEl('circle', {
                     cx, cy, r: 7.4,
                     fill: isRootNote ? '#e11d48' : '#0284c7',
                     stroke: isRootNote ? '#fda4af' : '#7dd3fc',
@@ -1735,7 +2209,7 @@
                         'text-anchor': 'middle'
                     });
                     fTxt.textContent = String(finger);
-                    chordDiagramSvg.appendChild(fTxt);
+                    targetSvg.appendChild(fTxt);
                 }
             }
         }
@@ -1800,7 +2274,7 @@
 
         function updateReopenPills() {
             if (!reopenPillsWrap || !btnReopenInspect || !btnReopenChord) return;
-            const hideOnTab = state.activeTab === 'vocal' || state.activeTab === 'tuner';
+            const hideOnTab = isFullScreenTab() || state.activeTab === 'tuner';
             const showInspect = !hideOnTab && !state.inspectedNote && Boolean(state.lastInspectedNote);
             const showChord = !hideOnTab && !state.chordCard && Boolean(state.lastChordCard);
 
@@ -1829,13 +2303,29 @@
             reopenPillsWrap.classList.toggle('flex', anyVisible);
         }
 
+        function syncDrawerMaxHeight() {
+            if (isFullScreenTab()) return;
+            const chordOpen = Boolean(state.chordCard && state.activeTab !== 'tuner');
+            drawerBody.classList.toggle('max-h-[24dvh]', chordOpen);
+            drawerBody.classList.toggle('max-h-[54dvh]', !chordOpen);
+        }
+
         function openChordCard(rootPc, suffix = '', source = 'Akkoord', shouldPlay = false) {
             const pc = ((rootPc % 12) + 12) % 12;
             const suf = CHORD_INTERVALS_MAP[suffix] ? suffix : '';
             const quality = (suf === 'm' || suf === 'm7') ? 'minor' : 'major';
             const intervals = CHORD_INTERVALS_MAP[suf];
 
+            const wasChordOpen = Boolean(state.chordCard);
             const isSame = state.chordCard && state.chordCard.root === pc && state.chordCard.suffix === suf;
+
+            // Sluit eventuele paarse nootbalk netjes naar ↩ Noot om dubbele knoppen te voorkomen
+            if (state.inspectedNote) {
+                state.lastInspectedNote = { ...state.inspectedNote };
+                state.inspectedNote = null;
+                inspectBanner.classList.add('hidden');
+            }
+
             state.chordCard = {
                 root: pc,
                 suffix: suf,
@@ -1845,10 +2335,17 @@
                 voicingIdx: isSame ? state.chordCard.voicingIdx : 0
             };
 
+            // Klap ondermenu automatisch in bij openen vanaf Hals, Structuur of Mic voor maximale halsruimte
+            if (!wasChordOpen && (source === 'Hals' || source === 'Structuur' || source === 'Mic') && !isFullScreenTab() && state.activeTab !== 'tuner') {
+                state.drawerWasOpenBeforeChord = state.controlsOpen;
+                if (state.controlsOpen) setDrawerOpen(false);
+            }
+
             addToChordStrip(state.chordCard);
             renderChordCard();
+            syncDrawerMaxHeight();
             updateReopenPills();
-            if (state.activeTab !== 'vocal') renderFretboard();
+            if (!isFullScreenTab()) renderFretboard();
 
             if (shouldPlay) {
                 playCurrentChordCard();
@@ -1883,12 +2380,17 @@
             }
             state.chordCard = null;
             chordCardWrap.classList.add('hidden');
+            if (state.drawerWasOpenBeforeChord) {
+                state.drawerWasOpenBeforeChord = false;
+                if (!isFullScreenTab()) setDrawerOpen(true);
+            }
+            syncDrawerMaxHeight();
             updateReopenPills();
-            if (state.activeTab !== 'vocal') renderFretboard();
+            if (!isFullScreenTab()) renderFretboard();
         }
 
         function renderChordCard() {
-            const hideOnTab = state.activeTab === 'vocal' || state.activeTab === 'tuner';
+            const hideOnTab = isFullScreenTab() || state.activeTab === 'tuner';
             if (!state.chordCard || hideOnTab) {
                 chordCardWrap.classList.add('hidden');
                 return;
@@ -2016,7 +2518,7 @@
         }
 
         function renderFretboard() {
-            if (state.activeTab === 'vocal') return;
+            if (isFullScreenTab()) return;
 
             const inst = getInst();
             const scaleDef = SCALES[state.quality];
@@ -2403,7 +2905,7 @@
         }
 
         function scrollToActiveBox() {
-            if (state.activeTab === 'vocal') return;
+            if (isFullScreenTab()) return;
             const isHoriz = state.orientation === 'horizontal';
             const capo = state.capo || 0;
             if (state.root === null || state.cagedShape === 'ALL') {
@@ -2540,7 +3042,7 @@
             if (state.micActive && forceOn) return;
 
             if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showError('Microfoon vereist een HTTPS-verbinding (bijv. via Netlify Drop op je telefoon).');
+                showError('Microfoon vereist een HTTPS-verbinding (bijv. via GitHub Pages op je telefoon).');
                 return;
             }
 
@@ -2601,10 +3103,50 @@
             renderFretboard();
         }
 
+        function syncHeaderBadges() {
+            const inst = getInst();
+            const isVocal = state.activeTab === 'vocal';
+            if (isVocal) {
+                lhBadge.classList.add('hidden');
+                lhBadge.classList.remove('sm:inline');
+                tuningBadge.classList.add('hidden');
+                capoBadge.classList.add('hidden');
+                capoBadge.classList.remove('sm:inline');
+                return;
+            }
+
+            const compactMobileHeader = Boolean(state.micActive);
+            // Bij actieve Mic op 360px verbergen we LH en Capo naast de titel (staan al in de subtitel) zodat de titel nooit afkapt
+            if (!state.leftHanded) {
+                lhBadge.classList.add('hidden');
+                lhBadge.classList.remove('sm:inline');
+            } else if (compactMobileHeader) {
+                lhBadge.classList.add('hidden', 'sm:inline');
+            } else {
+                lhBadge.classList.remove('hidden', 'sm:inline');
+            }
+
+            tuningBadge.classList.remove('hidden');
+            tuningBadge.textContent = inst.tuningShort;
+
+            if (state.capo <= 0) {
+                capoBadge.classList.add('hidden');
+                capoBadge.classList.remove('sm:inline');
+            } else {
+                capoBadge.textContent = `Capo ${state.capo}`;
+                if (compactMobileHeader) {
+                    capoBadge.classList.add('hidden', 'sm:inline');
+                } else {
+                    capoBadge.classList.remove('hidden', 'sm:inline');
+                }
+            }
+        }
+
         function updateMicUI() {
             const isVocal = state.activeTab === 'vocal';
             const isTuner = state.activeTab === 'tuner';
-            const showMicBar = state.micActive && !isVocal && !isTuner;
+            const isFullScreen = isFullScreenTab();
+            const showMicBar = state.micActive && !isFullScreen && !isTuner;
 
             if (state.micActive) {
                 if (isVocal) {
@@ -2632,15 +3174,27 @@
             micControlBar.classList.toggle('hidden', !showMicBar);
             micControlBar.classList.toggle('flex', showMicBar);
             micModeHint.textContent = state.micMode === 'note'
-                ? 'Speel een losse noot — licht direct op op de hals'
-                : 'Sla een akkoord aan — herkent akkoord live';
+                ? 'Speel 1 noot — licht op op de hals'
+                : 'Sla een akkoord aan — opent diagram';
 
             btnMicNote.className = state.micMode === 'note'
-                ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-black transition active:scale-95'
-                : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 transition active:scale-95';
+                ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500 text-black transition active:scale-95 whitespace-nowrap'
+                : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 transition active:scale-95 whitespace-nowrap';
             btnMicChord.className = state.micMode === 'chord'
-                ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-black transition active:scale-95'
-                : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 transition active:scale-95';
+                ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-500 text-black transition active:scale-95 whitespace-nowrap'
+                : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 transition active:scale-95 whitespace-nowrap';
+
+            if (btnQuickChordDetect && quickChordDetectLabel) {
+                const listeningChords = state.micActive && state.micMode === 'chord' && !isVocal && !isTuner;
+                btnQuickChordDetect.className = listeningChords
+                    ? 'w-full py-2 px-3 rounded-xl bg-rose-600/25 hover:bg-rose-600/35 border border-rose-400/50 text-rose-100 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition'
+                    : 'w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.99] transition';
+                quickChordDetectLabel.textContent = listeningChords
+                    ? 'Stop akkoordherkenning (luistert live...)'
+                    : 'Wat speel ik? (Herken akkoord via Mic)';
+            }
+
+            syncHeaderBadges();
         }
 
         function detectPitchYIN(buf, sampleRate, minFreq, maxFreq, isVocal = false, prevFreq = null) {
@@ -2859,7 +3413,9 @@
             return dsRate / betterTau;
         }
 
-        function detectChordFromAnalyser(analyser, sampleRate, freqBuf) {
+        function detectChordFromAnalyser(analyser, sampleRate, freqBuf, opts = {}) {
+            const minEnergy = opts.minEnergy !== undefined ? opts.minEnergy : 12;
+            const minScore = opts.minScore !== undefined ? opts.minScore : 0.34;
             analyser.getFloatFrequencyData(freqBuf);
             const chroma = new Float32Array(12);
             const binHz = sampleRate / (freqBuf.length * 2);
@@ -2877,7 +3433,7 @@
                 totalEnergy += mag;
             }
 
-            if (totalEnergy < 12) return null;
+            if (totalEnergy < minEnergy) return null;
 
             let strongCount = 0;
             let maxWeight = 0;
@@ -2931,7 +3487,7 @@
                 }
             }
 
-            return bestScore > 0.34 ? bestChord : null;
+            return bestScore > minScore ? bestChord : null;
         }
 
         function micLoop(now) {
@@ -3030,7 +3586,7 @@
                     }
                 }
             } else {
-                const chord = detectChordFromAnalyser(micAnalyser, micCtx.sampleRate, micFreqBuf);
+                const chord = detectChordFromAnalyser(micAnalyser, micCtx.sampleRate, micFreqBuf, { minEnergy: 22, minScore: 0.40 });
                 if (chord) {
                     if (liveChordStableName === chord.name) {
                         liveChordStableCount++;
@@ -3038,7 +3594,7 @@
                         liveChordStableName = chord.name;
                         liveChordStableCount = 1;
                     }
-                    if (liveChordStableCount >= 2) {
+                    if (liveChordStableCount >= 3) {
                         liveChordConfirmed = chord;
                     }
 
@@ -3061,7 +3617,7 @@
                             micChordCandCount = 1;
                         }
 
-                        if (micChordCandCount >= 2 && lastMicCardChordName !== activeChord.name) {
+                        if (micChordCandCount >= 3 && lastMicCardChordName !== activeChord.name) {
                             lastMicCardChordName = activeChord.name;
                             openChordCard(activeChord.root, activeChord.suffix, 'Mic', false);
                         }
@@ -4898,6 +5454,13 @@
                 `Toonsoort & CAGED: ${keyName}, ${shape}`,
                 `Tempo: ${state.bpm} BPM`
             ];
+            if (state.activeTab === 'song') {
+                const activeSong = getActiveSong();
+                if (activeSong) {
+                    const uniqueNames = getSongUniqueChords(activeSong).map(c => c.canonical).join(', ');
+                    lines.push(`Actief liedje: ${activeSong.title} (${activeSong.bpm || state.bpm} BPM) — klinkende akkoorden: ${uniqueNames}`);
+                }
+            }
             if (state.detectedChord) {
                 lines.push(`Laatst herkende akkoord: ${state.detectedChord.name}`);
             } else if (state.chordCard) {
@@ -4911,10 +5474,11 @@
             }
             const latestVocal = state.vocalResult || (state.vocalHistory.length > 0 ? state.vocalHistory[0] : null);
             if (latestVocal) {
+                const isRange = latestVocal.mode === 'Range';
                 lines.push(
-                    `Zangmeting: Bereik ${latestVocal.minNote}–${latestVocal.maxNote} (${latestVocal.octaves} octaven), ` +
-                    `Tessitura ${latestVocal.tessLabel}, Stemtype ${latestVocal.voiceType}, ` +
-                    `Zuiverheid ${latestVocal.accuracyPct}% (gem. ±${latestVocal.avgDevCents} cents).`
+                    `Zangmeting (${isRange ? 'Range Test' : 'Vrij'}): Bereik ${latestVocal.minNote}–${latestVocal.maxNote} (${latestVocal.octaves} octaven), ` +
+                    `Tessitura ${latestVocal.tessLabel}, Stemtype ${latestVocal.voiceType}` +
+                    (isRange ? '.' : `, Zuiverheid ${latestVocal.accuracyPct}% (gem. ±${latestVocal.avgDevCents} cents).`)
                 );
             }
             return lines.join('\n');
@@ -4954,17 +5518,13 @@
                     `Welke snaardikte past het best bij ${inst.tuningShort}?`,
                     `Hoe stem ik strak in ${inst.tuningShort}?`
                 ];
-            } else if (state.activeTab === 'jam') {
+            } else if (state.activeTab === 'song') {
+                const curSong = getActiveSong();
+                const sTitle = curSong ? curSong.title : 'dit liedje';
                 chips = [
-                    `Geef een vette 90s akkoordprogressie in ${hasRoot ? keyName : 'A Mineur'}`,
-                    `Hoe soleer ik muzikaal over ${hasRoot ? keyName : 'A Mineur'} op ${state.bpm} BPM?`,
-                    'Tips om strak over een backing track te jammen'
-                ];
-            } else if (state.activeTab === 'tools') {
-                chips = [
-                    `Geef een lekkere ${inst.isBass ? 'baslijn' : 'riff'} in ${hasRoot ? keyName : 'E Mineur'} (${inst.tuningShort})`,
-                    'Maak een oefenschema van 10 minuten',
-                    'Tips voor strakker spelen met metronoom'
+                    `Geef een lekker slagritme voor ${sTitle} op ${state.bpm} BPM`,
+                    `Hoe maak ik de greepwissels in ${sTitle} soepeler?`,
+                    `Geef een vette 90s akkoordprogressie in ${hasRoot ? keyName : 'A Mineur'}`
                 ];
             } else {
                 chips = [
@@ -5142,7 +5702,7 @@
             if (state.root === null) {
                 chordFamilyKey.textContent = 'kies eerst een grondnoot';
                 chordFamilyGrid.className = 'grid grid-cols-1';
-                chordFamilyGrid.innerHTML = '<div class="py-2 px-3 rounded-xl bg-zinc-950 border border-white/10 text-[11px] text-zinc-400">Kies eerst een grondnoot op tabblad <strong class="text-white">Structuur</strong> om passende akkoorden te zien.</div>';
+                chordFamilyGrid.innerHTML = '<div class="py-2 px-3 rounded-xl bg-zinc-950 border border-white/10 text-[11px] text-zinc-400">Kies eerst een grondnoot op tabblad <strong class="text-white">Hals</strong> om passende akkoorden te zien.</div>';
                 return;
             }
 
@@ -5377,6 +5937,1193 @@
         }
 
         // ==========================================
+        // 10b. Liedje & Oefenschema (Diagrammen, Slimme Capo & Maatspeler)
+        // ==========================================
+        const DEFAULT_SONGS = [
+            {
+                id: 'starter_pop_capo3',
+                title: 'Pop Klassieker (Capo 3 test)',
+                bpm: 96,
+                sections: [
+                    { name: 'Couplet', bars: ['Bb', 'Bb', 'Dm', 'Dm', 'Eb', 'Eb', 'Gm', 'Eb'] },
+                    { name: 'Refrein', bars: ['Eb', 'F', 'Bb', 'Gm', 'Eb', 'F', 'Bb', 'Bb'] }
+                ]
+            },
+            {
+                id: 'starter_90s_open',
+                title: '90s Acoustic Strummer',
+                bpm: 88,
+                sections: [
+                    { name: 'Couplet', bars: ['Em', 'G', 'D', 'A7', 'Em', 'G', 'D', 'A7'] },
+                    { name: 'Refrein', bars: ['C', 'G', 'D', 'Em', 'C', 'D', 'Em', 'Em'] }
+                ]
+            },
+            {
+                id: 'starter_ballad_f',
+                title: 'Ballad in F (Capo 5 test)',
+                bpm: 84,
+                sections: [
+                    { name: 'Couplet', bars: ['F', 'C', 'Dm', 'Bb', 'F', 'C', 'Bb', 'C'] },
+                    { name: 'Brug',    bars: ['Dm', 'Bb', 'F', 'C', 'Dm', 'Bb', 'C7', 'C7'] }
+                ]
+            }
+        ];
+
+        let songPlayTimer = null;
+
+        function cloneDefaultSongs() {
+            return DEFAULT_SONGS.map(s => ({
+                id: s.id,
+                title: s.title,
+                bpm: s.bpm,
+                sections: s.sections.map(sec => ({ name: sec.name, bars: [...sec.bars] }))
+            }));
+        }
+
+        function loadSongs() {
+            try {
+                const raw = localStorage.getItem(SONGS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        state.songs = parsed;
+                    }
+                }
+            } catch (_) {}
+
+            if (!Array.isArray(state.songs) || state.songs.length === 0) {
+                state.songs = cloneDefaultSongs();
+            }
+            if (!state.activeSongId || !state.songs.some(s => s.id === state.activeSongId)) {
+                state.activeSongId = state.songs[0].id;
+            }
+        }
+
+        function saveSongsToStorage() {
+            try {
+                localStorage.setItem(SONGS_STORAGE_KEY, JSON.stringify(state.songs));
+            } catch (_) {}
+        }
+
+        function getActiveSong() {
+            if (!state.songs || state.songs.length === 0) return null;
+            return state.songs.find(s => s.id === state.activeSongId) || state.songs[0];
+        }
+
+        function flattenSongBars(song) {
+            const out = [];
+            if (!song || !Array.isArray(song.sections)) return out;
+            let flatIdx = 0;
+            song.sections.forEach((sec, secIdx) => {
+                (sec.bars || []).forEach((rawChord, barIdx) => {
+                    out.push({
+                        flatIdx,
+                        secIdx,
+                        barIdx,
+                        sectionName: sec.name || 'Schema',
+                        raw: rawChord,
+                        parsed: parseChordSymbol(rawChord)
+                    });
+                    flatIdx++;
+                });
+            });
+            return out;
+        }
+
+        function getSongUniqueChords(song) {
+            const seen = new Set();
+            const list = [];
+            flattenSongBars(song).forEach(b => {
+                if (!b.parsed) return;
+                const key = `${b.parsed.root}:${b.parsed.suffix}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    list.push(b.parsed);
+                }
+            });
+            return list;
+        }
+
+        function serializeSongSections(song) {
+            if (!song || !Array.isArray(song.sections)) return '';
+            return song.sections.map(sec => `${sec.name}: ${(sec.bars || []).join(' ')}`).join('\n');
+        }
+
+        function parseSongSchemaText(text) {
+            const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const sections = [];
+            let lastValidRaw = null;
+
+            lines.forEach((line, idx) => {
+                let name = lines.length === 1 ? 'Schema' : `Deel ${idx + 1}`;
+                let chordPart = line;
+                const colonIdx = line.indexOf(':');
+                if (colonIdx > 0 && colonIdx < 28) {
+                    const maybeName = line.slice(0, colonIdx).trim();
+                    const after = line.slice(colonIdx + 1).trim();
+                    if (maybeName && after) {
+                        name = maybeName;
+                        chordPart = after;
+                    }
+                }
+
+                const tokens = chordPart.replace(/[|,;]+/g, ' ').split(/\s+/).filter(Boolean);
+                const bars = [];
+                tokens.forEach(tok => {
+                    if (tok === '%' || tok === '-' || tok === '/') {
+                        if (lastValidRaw) bars.push(lastValidRaw);
+                        return;
+                    }
+                    const parsed = parseChordSymbol(tok);
+                    if (parsed) {
+                        bars.push(parsed.raw);
+                        lastValidRaw = parsed.raw;
+                    }
+                });
+
+                if (bars.length > 0) {
+                    sections.push({ name, bars });
+                }
+            });
+
+            return sections;
+        }
+
+        function getSongVoicingIdx(songId, shapeRoot, suffix, total) {
+            if (total <= 0) return 0;
+            const key = `${songId}:${shapeRoot}:${suffix}`;
+            const stored = state.songVoicingPrefs[key] || 0;
+            return ((stored % total) + total) % total;
+        }
+
+        function setSongVoicingIdx(songId, shapeRoot, suffix, nextIdx, total) {
+            if (total <= 0) return;
+            const key = `${songId}:${shapeRoot}:${suffix}`;
+            state.songVoicingPrefs[key] = ((nextIdx % total) + total) % total;
+        }
+
+        function playParsedSongChord(parsed, songId) {
+            if (!parsed) return;
+            const inst = getInst();
+            const isStandardGuitar = !inst.isBass && state.tuningId === 'standard';
+            const capo = state.capo || 0;
+
+            if (isStandardGuitar) {
+                const shapeRoot = (parsed.root - capo + 12) % 12;
+                const voicings = getChordVoicings(shapeRoot, parsed.suffix);
+                if (voicings.length > 0) {
+                    const vIdx = getSongVoicingIdx(songId || 'song', shapeRoot, parsed.suffix, voicings.length);
+                    playChordVoicing(voicings[vIdx], capo);
+                    return;
+                }
+            }
+            playChordByRoot(parsed.root, parsed.quality);
+        }
+
+        function computeBestCapoForSong(song) {
+            const unique = getSongUniqueChords(song);
+            if (unique.length === 0) return { capo: 0, openCount: 0, easyCount: 0, total: 0 };
+
+            let best = { capo: 0, score: -Infinity, openCount: 0, easyCount: 0, total: unique.length };
+
+            for (let c = 0; c <= 7; c++) {
+                let score = 0;
+                let openCount = 0;
+                let easyCount = 0;
+
+                unique.forEach(ch => {
+                    const shapeRoot = (ch.root - c + 12) % 12;
+                    const openShapes = OPEN_CHORD_SHAPES[`${shapeRoot}:${ch.suffix}`] || [];
+                    if (openShapes.length > 0) {
+                        const first = openShapes[0];
+                        if (!first.barre) {
+                            score += 10;
+                            openCount++;
+                        } else {
+                            score += 6;
+                            easyCount++;
+                        }
+                    }
+                });
+
+                // Lichte voorkeur voor een lagere capo-positie bij gelijke speelbaarheid
+                score -= c * 0.15;
+
+                if (score > best.score) {
+                    best = { capo: c, score, openCount, easyCount, total: unique.length };
+                }
+            }
+
+            return best;
+        }
+
+        function renderSongCapoMiniNeck(capo) {
+            if (!songCapoMiniWrap || !songCapoNeckSvg) return;
+            if (capo <= 0) {
+                songCapoMiniWrap.classList.add('hidden');
+                return;
+            }
+
+            songCapoMiniWrap.classList.remove('hidden');
+            songCapoNeckSvg.innerHTML = '';
+
+            const svgW = 320;
+            const svgH = 44;
+            const frets = 12;
+            const padL = 12;
+            const padR = 10;
+            const neckY = 6;
+            const neckH = 26;
+            const fretW = (svgW - padL - padR) / frets;
+
+            songCapoNeckSvg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+
+            // Hals achtergrond
+            songCapoNeckSvg.appendChild(createSvgEl('rect', {
+                x: padL, y: neckY, width: frets * fretW, height: neckH, rx: 4,
+                fill: '#18120e', stroke: '#3f322a', 'stroke-width': 1
+            }));
+
+            // Inlay-stippen
+            [3, 5, 7, 9].forEach(f => {
+                const cx = padL + (f - 0.5) * fretW;
+                songCapoNeckSvg.appendChild(createSvgEl('circle', {
+                    cx, cy: neckY + neckH / 2, r: 2.1, fill: 'rgba(255,255,255,0.22)'
+                }));
+            });
+            const cx12 = padL + 11.5 * fretW;
+            songCapoNeckSvg.appendChild(createSvgEl('circle', { cx: cx12, cy: neckY + neckH * 0.3, r: 2, fill: 'rgba(255,255,255,0.25)' }));
+            songCapoNeckSvg.appendChild(createSvgEl('circle', { cx: cx12, cy: neckY + neckH * 0.7, r: 2, fill: 'rgba(255,255,255,0.25)' }));
+
+            // 6 snaren
+            for (let s = 0; s < 6; s++) {
+                const sy = neckY + 3 + (s * (neckH - 6)) / 5;
+                songCapoNeckSvg.appendChild(createSvgEl('line', {
+                    x1: padL, y1: sy, x2: padL + frets * fretW, y2: sy,
+                    stroke: 'rgba(212,212,216,0.45)', 'stroke-width': s === 5 ? 1.2 : 0.8
+                }));
+            }
+
+            // Fretlijnen & nummers
+            for (let f = 0; f <= frets; f++) {
+                const x = padL + f * fretW;
+                songCapoNeckSvg.appendChild(createSvgEl('line', {
+                    x1: x, y1: neckY, x2: x, y2: neckY + neckH,
+                    stroke: f === 0 ? '#e4e4e7' : '#57473f',
+                    'stroke-width': f === 0 ? 2.5 : 1
+                }));
+                if ([3, 5, 7, 9, 12].includes(f)) {
+                    const t = createSvgEl('text', {
+                        x: padL + (f - 0.5) * fretW, y: svgH - 2,
+                        fill: f === capo ? '#38bdf8' : '#71717a',
+                        'font-size': '8',
+                        'font-family': 'JetBrains Mono, monospace',
+                        'font-weight': f === capo ? '800' : '600',
+                        'text-anchor': 'middle'
+                    });
+                    t.textContent = String(f);
+                    songCapoNeckSvg.appendChild(t);
+                }
+            }
+
+            // Blauwe Capo-markering op de gekozen fret
+            const clampedCapo = Math.min(frets, capo);
+            const capoX = padL + (clampedCapo - 1) * fretW;
+            songCapoNeckSvg.appendChild(createSvgEl('rect', {
+                x: capoX + 1, y: neckY - 2, width: fretW - 2, height: neckH + 4, rx: 3,
+                fill: 'rgba(14, 165, 233, 0.28)', stroke: '#38bdf8', 'stroke-width': 1.5
+            }));
+            songCapoNeckSvg.appendChild(createSvgEl('rect', {
+                x: padL + clampedCapo * fretW - 2.5, y: neckY - 3, width: 5, height: neckH + 6, rx: 2.5,
+                fill: '#38bdf8'
+            }));
+        }
+
+        function updateSongBeatDots(beat, isCountdown = false, countdownVal = 0) {
+            if (songCountdownBadge) {
+                if (isCountdown && countdownVal > 0) {
+                    songCountdownBadge.textContent = `Aftellen: ${countdownVal}`;
+                    songCountdownBadge.classList.remove('hidden');
+                } else {
+                    songCountdownBadge.classList.add('hidden');
+                }
+            }
+            if (!songBeatDots) return;
+            const dots = songBeatDots.querySelectorAll('span');
+            dots.forEach((dot, idx) => {
+                if (!state.songPlaying || isCountdown) {
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-700 transition-colors';
+                } else if (idx === beat) {
+                    dot.className = idx === 0
+                        ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400 transition-all'
+                        : 'w-1.5 h-1.5 rounded-full bg-sky-400 transition-all';
+                } else {
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-700 transition-colors';
+                }
+            });
+        }
+
+        function stopSongPlayback() {
+            if (songPlayTimer) clearInterval(songPlayTimer);
+            songPlayTimer = null;
+            state.songPlaying = false;
+            state.songCountdownVal = 0;
+            state.songBeatInBar = 0;
+            updateSongBeatDots(0, false, 0);
+            syncSongTransportUI();
+        }
+
+        function highlightActiveSongBarAndDiagram(scrollDiagram = true) {
+            const song = getActiveSong();
+            if (!song) return;
+            const flatBars = flattenSongBars(song);
+            const activeItem = flatBars[state.songActiveBarFlatIdx] || flatBars[0];
+            if (!activeItem) return;
+
+            songMeasuresWrap.querySelectorAll('[data-flat-idx]').forEach(btn => {
+                const idx = parseInt(btn.dataset.flatIdx, 10);
+                const isActive = idx === state.songActiveBarFlatIdx;
+                btn.classList.toggle('bg-emerald-500/25', isActive);
+                btn.classList.toggle('border-emerald-400', isActive);
+                btn.classList.toggle('ring-1', isActive);
+                btn.classList.toggle('ring-emerald-400/50', isActive);
+                btn.classList.toggle('bg-zinc-950', !isActive);
+                btn.classList.toggle('border-white/10', !isActive);
+            });
+
+            const activeKey = activeItem.parsed ? `${activeItem.parsed.root}:${activeItem.parsed.suffix}` : null;
+            let activeCardEl = null;
+            songDiagramsWrap.querySelectorAll('[data-chord-key]').forEach(card => {
+                const isMatch = activeKey && card.dataset.chordKey === activeKey;
+                card.classList.toggle('border-emerald-400/80', isMatch);
+                card.classList.toggle('bg-emerald-950/25', isMatch);
+                card.classList.toggle('border-white/10', !isMatch);
+                card.classList.toggle('bg-zinc-950', !isMatch);
+                if (isMatch) activeCardEl = card;
+            });
+
+            if (scrollDiagram && activeCardEl && state.songDiagramCols === 2 && typeof activeCardEl.scrollIntoView === 'function') {
+                activeCardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+            }
+        }
+
+        function startSongPlayback() {
+            const song = getActiveSong();
+            if (!song) return;
+            const flatBars = flattenSongBars(song);
+            if (flatBars.length === 0) return;
+
+            stopJamLoop();
+            stopMetronome();
+            stopSongPlayback();
+            ensureSynthCtx();
+
+            state.songPlaying = true;
+            state.songBeatInBar = 0;
+
+            let startIdx = state.songActiveBarFlatIdx;
+            if (startIdx < 0 || startIdx >= flatBars.length) startIdx = 0;
+            if (state.songLoopMode === 'section' && state.songLoopSectionIdx !== null) {
+                const secBars = flatBars.filter(b => b.secIdx === state.songLoopSectionIdx);
+                if (secBars.length > 0 && flatBars[startIdx].secIdx !== state.songLoopSectionIdx) {
+                    startIdx = secBars[0].flatIdx;
+                }
+            }
+            state.songActiveBarFlatIdx = startIdx;
+            state.songCountdownVal = state.songCountIn ? 3 : 0;
+
+            syncSongTransportUI();
+
+            const playBeat = () => {
+                if (!state.songPlaying) return;
+
+                if (state.songCountdownVal > 0) {
+                    if (state.songSoundMode !== 'mute') {
+                        playMetroClick(state.songCountdownVal === 1);
+                    }
+                    updateSongBeatDots(0, true, state.songCountdownVal);
+                    state.songCountdownVal--;
+                    return;
+                }
+
+                const curSong = getActiveSong();
+                const bars = flattenSongBars(curSong);
+                if (bars.length === 0) {
+                    stopSongPlayback();
+                    return;
+                }
+
+                const curBar = bars[state.songActiveBarFlatIdx] || bars[0];
+                const beat = state.songBeatInBar;
+
+                if (beat === 0) {
+                    highlightActiveSongBarAndDiagram(true);
+                    if (state.songSoundMode === 'chord' && curBar.parsed) {
+                        playParsedSongChord(curBar.parsed, curSong.id);
+                    } else if (state.songSoundMode === 'click') {
+                        playMetroClick(true);
+                    }
+                } else {
+                    if (state.songSoundMode === 'click' || state.songSoundMode === 'chord') {
+                        playMetroClick(false);
+                    }
+                }
+
+                updateSongBeatDots(beat, false, 0);
+
+                state.songBeatInBar++;
+                if (state.songBeatInBar >= 4) {
+                    state.songBeatInBar = 0;
+                    let nextIdx = state.songActiveBarFlatIdx + 1;
+
+                    if (state.songLoopMode === 'section' && state.songLoopSectionIdx !== null) {
+                        const secBars = bars.filter(b => b.secIdx === state.songLoopSectionIdx);
+                        if (secBars.length > 0) {
+                            const lastSecFlat = secBars[secBars.length - 1].flatIdx;
+                            if (nextIdx > lastSecFlat) nextIdx = secBars[0].flatIdx;
+                        }
+                    } else if (nextIdx >= bars.length) {
+                        if (state.songLoopMode === 'all') {
+                            nextIdx = 0;
+                        } else {
+                            stopSongPlayback();
+                            return;
+                        }
+                    }
+
+                    state.songActiveBarFlatIdx = nextIdx;
+                }
+            };
+
+            playBeat();
+            songPlayTimer = setInterval(playBeat, (60 / state.bpm) * 1000);
+        }
+
+        function syncSongTransportUI() {
+            if (!btnSongPlay) return;
+            btnSongPlay.textContent = state.songPlaying ? '■ Stop' : '▶ Start';
+            btnSongPlay.className = state.songPlaying
+                ? 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold active:scale-95 transition shrink-0'
+                : 'px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold active:scale-95 transition shrink-0';
+
+            if (songBpmLabel) songBpmLabel.textContent = state.bpm;
+
+            if (btnSongCountIn) {
+                btnSongCountIn.className = state.songCountIn
+                    ? 'px-2 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 text-[10px] font-mono-code font-bold active:scale-95 transition shrink-0'
+                    : 'px-2 py-1.5 rounded-xl bg-zinc-900 border border-white/10 text-zinc-500 text-[10px] font-mono-code font-bold active:scale-95 transition shrink-0';
+            }
+
+            if (btnSongLoop) {
+                const song = getActiveSong();
+                const secName = (state.songLoopMode === 'section' && song && song.sections[state.songLoopSectionIdx])
+                    ? song.sections[state.songLoopSectionIdx].name
+                    : 'Sectie';
+                const loopText = state.songLoopMode === 'all'
+                    ? '🔁 Loop: Alles'
+                    : (state.songLoopMode === 'section' ? `🔁 Loop: ${secName}` : '🔁 Loop: Uit');
+                btnSongLoop.textContent = loopText;
+                btnSongLoop.className = 'flex-1 py-1.5 px-2 rounded-xl border text-[11px] font-semibold active:scale-95 transition truncate ' + (
+                    state.songLoopMode === 'off'
+                        ? 'bg-zinc-900 border-white/10 text-zinc-400'
+                        : 'bg-sky-500/15 border-sky-400/40 text-sky-200'
+                );
+            }
+
+            if (btnSongSound) {
+                const soundText = state.songSoundMode === 'chord'
+                    ? '🔊 Akkoord'
+                    : (state.songSoundMode === 'click' ? '🥁 Alleen tik' : '🔇 Stil');
+                btnSongSound.textContent = soundText;
+                btnSongSound.className = 'flex-1 py-1.5 px-2 rounded-xl border text-[11px] font-semibold active:scale-95 transition truncate ' + (
+                    state.songSoundMode === 'mute'
+                        ? 'bg-zinc-900 border-white/10 text-zinc-400'
+                        : 'bg-zinc-900 border-white/15 text-zinc-200'
+                );
+            }
+        }
+
+        function syncSongAiSearchToggleUI() {
+            if (!btnSongAiSearchToggle) return;
+            const on = Boolean(state.songAiUseSearch);
+            btnSongAiSearchToggle.textContent = on ? '🌐 Web: Aan' : '🌐 Web: Uit';
+            btnSongAiSearchToggle.className = on
+                ? 'px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/45 text-sky-200 text-[10px] font-semibold active:scale-95 transition whitespace-nowrap'
+                : 'px-2 py-0.5 rounded-lg bg-zinc-900 border border-white/10 text-zinc-400 text-[10px] font-semibold active:scale-95 transition whitespace-nowrap';
+            if (!state.songAiBusy && songAiStatus) {
+                songAiStatus.textContent = on
+                    ? 'Zoekt eerst live op Google naar akkoorden, berekent direct de makkelijkste Capo en slaat het schema op.'
+                    : 'Haalt akkoorden uit AI-geheugen (zonder webzoekopdracht) en berekent direct de makkelijkste Capo.';
+                songAiStatus.className = 'text-[10px] text-zinc-400 leading-snug';
+            }
+        }
+
+        function openSongAiPanel() {
+            closeSongEditor();
+            closeQuickBarEditor();
+            state.songAiOpen = true;
+            songAiPanel.classList.remove('hidden');
+            syncSongAiSearchToggleUI();
+            songAiInput.focus();
+        }
+
+        function closeSongAiPanel() {
+            state.songAiOpen = false;
+            songAiPanel.classList.add('hidden');
+            songAiInput.blur();
+        }
+
+        function applySmartCapoToSong(song, simplifiedCount = 0, fromAi = false, aiMode = null) {
+            if (!song) return;
+            const best = computeBestCapoForSong(song);
+            state.capo = best.capo;
+            let prefix = '';
+            if (fromAi) {
+                if (aiMode === 'web') prefix = '🌐 AI + Web geladen • ';
+                else if (aiMode === 'fallback') prefix = '✨ AI (fallback geheugen) • ';
+                else prefix = '✨ AI geladen • ';
+            }
+            const simpPart = simplifiedCount > 0
+                ? ` • ${simplifiedCount} ${simplifiedCount === 1 ? 'greep' : 'grepen'} versimpeld`
+                : '';
+
+            if (best.total === 0) {
+                state.songSmartCapoMsg = fromAi ? `${prefix.replace(/ • $/, '')}.` : '';
+            } else if (best.capo === 0) {
+                state.songSmartCapoMsg = `${prefix}Capo 0 is optimaal (${best.openCount} van ${best.total} open akkoorden)${simpPart}.`;
+            } else {
+                const openInfo = best.easyCount > 0
+                    ? `${best.openCount} open + ${best.easyCount} lichte greep`
+                    : `${best.openCount} van ${best.total} open akkoorden`;
+                state.songSmartCapoMsg = `${prefix}Slimme Capo → Fret ${best.capo} (${openInfo})${simpPart}.`;
+            }
+        }
+
+        function extractJsonObject(rawText) {
+            const text = String(rawText || '').trim();
+            if (!text) return null;
+            try {
+                return JSON.parse(text);
+            } catch (_) {}
+            const stripped = text
+                .replace(/^```(?:json)?\s*/i, '')
+                .replace(/\s*```$/i, '')
+                .trim();
+            try {
+                return JSON.parse(stripped);
+            } catch (_) {}
+            const firstBrace = stripped.indexOf('{');
+            const lastBrace = stripped.lastIndexOf('}');
+            if (firstBrace !== -1 && lastBrace > firstBrace) {
+                try {
+                    return JSON.parse(stripped.slice(firstBrace, lastBrace + 1));
+                } catch (_) {}
+            }
+            return null;
+        }
+
+        function extractGroundingSources(apiData) {
+            const gm = apiData?.candidates?.[0]?.groundingMetadata;
+            if (!gm) return { usedSearch: false, sources: [] };
+            const chunks = Array.isArray(gm.groundingChunks) ? gm.groundingChunks : [];
+            const queries = Array.isArray(gm.webSearchQueries) ? gm.webSearchQueries : [];
+            const seen = new Set();
+            const sources = [];
+
+            chunks.forEach(ch => {
+                const uri = ch?.web?.uri;
+                if (!uri || !/^https?:\/\//i.test(uri)) return;
+                let label = String(ch?.web?.title || '').trim();
+                try {
+                    const host = new URL(uri).hostname.replace(/^www\./i, '');
+                    if (!label || label.length > 34) label = host;
+                } catch (_) {
+                    if (!label) label = 'Bron';
+                }
+                const key = label.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    sources.push({ label: label.slice(0, 32), uri });
+                }
+            });
+
+            return {
+                usedSearch: chunks.length > 0 || queries.length > 0,
+                sources: sources.slice(0, 3)
+            };
+        }
+
+        function normalizeAiSongResponse(parsed, fallbackTitle) {
+            if (!parsed || typeof parsed !== 'object') {
+                return { error: 'Kon het AI-antwoord niet als akkoordenschema uitlezen. Probeer opnieuw met "Artiest - Titel".' };
+            }
+            if (parsed.found === false) {
+                return { notFound: true, error: parsed.reason || 'Dit nummer werd niet herkend. Probeer een duidelijke "Artiest - Titel".' };
+            }
+
+            const rawSections = Array.isArray(parsed.sections) ? parsed.sections : [];
+            const cleanSections = [];
+            let simplifiedCount = 0;
+            let lastValidRaw = null;
+
+            rawSections.forEach((sec, sIdx) => {
+                const secName = String(sec && sec.name ? sec.name : `Deel ${sIdx + 1}`).trim().slice(0, 28);
+                const rawBars = Array.isArray(sec && sec.bars) ? sec.bars : [];
+                const cleanBars = [];
+
+                rawBars.forEach(item => {
+                    const tok = String(item || '').trim();
+                    if (!tok) return;
+                    if ((tok === '%' || tok === '-' || tok === '/') && lastValidRaw) {
+                        cleanBars.push(lastValidRaw);
+                        return;
+                    }
+                    const ch = parseChordSymbol(tok);
+                    if (ch) {
+                        if (ch.simplified) simplifiedCount++;
+                        cleanBars.push(ch.canonical);
+                        lastValidRaw = ch.canonical;
+                    }
+                });
+
+                if (cleanBars.length > 0) {
+                    cleanSections.push({ name: secName, bars: cleanBars });
+                }
+            });
+
+            if (cleanSections.length === 0) {
+                return { error: 'AI gaf geen speelbare akkoorden terug. Probeer een bekender nummer of voer handmatig in.' };
+            }
+
+            return {
+                title: String(parsed.title || fallbackTitle).trim().slice(0, 64),
+                bpm: Math.max(45, Math.min(180, Math.round(Number(parsed.bpm) || 96))),
+                note: String(parsed.note || '').trim().slice(0, 140),
+                sections: cleanSections,
+                simplifiedCount
+            };
+        }
+
+        async function requestAiSongSchema(query, useGoogleSearch) {
+            const systemPrompt =
+                'Je bent een muzikale akkoorden-assistent voor de gitaar-app Mek-Ef Gtar. ' +
+                (useGoogleSearch
+                    ? 'Zoek eerst met Google Search naar de echte gitaarakkoorden, originele toonsoort en BPM van het gevraagde nummer. Let extra op of een online akkoordensheet een capo gebruikt: reken gevonden capo-akkoorden altijd terug naar de echte KLINKENDE akkoorden (Capo 0). '
+                    : '') +
+                'Geef UITSLUITEND één geldig JSON-object terug, zonder markdown-codeblokken of tekst eromheen. ' +
+                'Formaat als je het nummer kent/vindt: ' +
+                '{"found":true,"title":"Artiest - Titel","bpm":96,"note":"Korte Nederlandse speeltip van max 14 woorden (bijv. slagritme of originele stemming)","sections":[{"name":"Couplet","bars":["C","G","Am","F"]}]}. ' +
+                'Regels: ' +
+                '1. Geef altijd de KLINKENDE akkoorden (standaardstemming, Capo 0). Reken zelf NOOIT om naar een capo-versie. ' +
+                '2. Zet 1 akkoord per maat (4 tellen), bij voorkeur 4 of 8 maten per sectie, en houd het compact en speelbaar (2 tot 4 hoofdsecties zoals Intro, Couplet, Refrein, Brug; max 36 maten totaal). ' +
+                '3. Gebruik standaard akkoordnotatie zoals C, Am, Bb, Eb, F#m, G7, Dm7, Cmaj7, Dsus4, Cadd9. ' +
+                '4. Voeg NOOIT songteksten toe. ' +
+                '5. Ken of vind je het gevraagde nummer niet, geef dan terug: {"found":false,"reason":"Korte Nederlandse uitleg"}.';
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(state.aiApiKey)}`;
+            const body = {
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{
+                    role: 'user',
+                    parts: [{
+                        text: useGoogleSearch
+                            ? `Zoek online de echte gitaarakkoorden en geef het klikbare akkoordenschema (klinkende akkoorden, Capo 0) als puur JSON voor: ${query}`
+                            : `Maak het klikbare akkoordenschema (klinkende akkoorden, Capo 0) voor: ${query}`
+                    }]
+                }],
+                generationConfig: {
+                    temperature: 0.2,
+                    maxOutputTokens: 950
+                }
+            };
+
+            if (useGoogleSearch) {
+                body.tools = [{ google_search: {} }];
+            } else {
+                body.generationConfig.responseMimeType = 'application/json';
+            }
+
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                const apiMsg = data?.error?.message || `HTTP ${res.status}`;
+                const isKeyError = res.status === 401 || res.status === 403 || /api[_ ]?key/i.test(apiMsg);
+                const err = new Error(
+                    isKeyError
+                        ? `API-key ongeldig of geweigerd (${apiMsg}). Controleer je key via 🔑 Key.`
+                        : (res.status === 429
+                            ? 'Even te veel aanvragen (limiet bereikt). Wacht een paar seconden en probeer opnieuw.'
+                            : `Gemini fout: ${apiMsg}`)
+                );
+                err.status = res.status;
+                err.isKeyError = isKeyError;
+                throw err;
+            }
+
+            const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+            const parsed = extractJsonObject(rawText);
+            const normalized = normalizeAiSongResponse(parsed, query);
+            const grounding = useGoogleSearch ? extractGroundingSources(data) : { usedSearch: false, sources: [] };
+            return { normalized, grounding };
+        }
+
+        async function generateSongWithAI(rawQuery) {
+            const query = String(rawQuery || '').trim();
+            if (!query || state.songAiBusy) return;
+
+            if (!state.aiApiKey) {
+                showError('Vul eerst eenmalig je gratis Gemini API-key in bij 🔑 Key.');
+                openAiCoach();
+                aiKeyPanel.classList.remove('hidden');
+                aiKeyInput.focus();
+                return;
+            }
+
+            hideError();
+            state.songAiBusy = true;
+            btnSongAiGenerate.disabled = true;
+            songAiInput.disabled = true;
+            btnSongAiSearchToggle.disabled = true;
+            btnSongAiGenerate.textContent = 'Bezig...';
+
+            const wantSearch = Boolean(state.songAiUseSearch);
+            songAiStatus.textContent = wantSearch
+                ? '🌐 Zoekt akkoorden via Google Search...'
+                : '✨ Akkoorden ophalen & Slimme Capo berekenen...';
+            songAiStatus.className = 'text-[10px] text-fuchsia-300 font-medium animate-pulse leading-snug';
+
+            try {
+                let result = null;
+                let aiMode = 'memory';
+
+                if (wantSearch) {
+                    try {
+                        const webAttempt = await requestAiSongSchema(query, true);
+                        if (!webAttempt.normalized.error) {
+                            result = webAttempt;
+                            aiMode = webAttempt.grounding.usedSearch ? 'web' : 'memory';
+                        } else if (webAttempt.normalized.notFound) {
+                            throw new Error(webAttempt.normalized.error);
+                        } else {
+                            // Web-antwoord bevatte geen geldig JSON-schema → val automatisch terug op strikte JSON-modus
+                            songAiStatus.textContent = '✨ Web-indeling onbruikbaar — probeert via directe AI-modus...';
+                            const fb = await requestAiSongSchema(query, false);
+                            if (fb.normalized.error) throw new Error(fb.normalized.error);
+                            result = fb;
+                            aiMode = 'fallback';
+                        }
+                    } catch (webErr) {
+                        if (webErr.isKeyError) {
+                            openAiCoach();
+                            aiKeyPanel.classList.remove('hidden');
+                            throw webErr;
+                        }
+                        // Als het nummer zelf expliciet niet gevonden werd, direct tonen
+                        if (!webErr.status && /niet herkend|niet gevonden/i.test(webErr.message || '')) {
+                            throw webErr;
+                        }
+                        // Automatische terugval bij zoeklimiet (429), niet-ondersteunde tool-call (400) of overige web-fout
+                        songAiStatus.textContent = '✨ Google Search niet beschikbaar — valt terug op AI-geheugen...';
+                        const fb = await requestAiSongSchema(query, false);
+                        if (fb.normalized.error) throw new Error(fb.normalized.error);
+                        result = fb;
+                        aiMode = 'fallback';
+                    }
+                } else {
+                    const memAttempt = await requestAiSongSchema(query, false);
+                    if (memAttempt.normalized.error) throw new Error(memAttempt.normalized.error);
+                    result = memAttempt;
+                    aiMode = 'memory';
+                }
+
+                const norm = result.normalized;
+                const sources = (result.grounding && Array.isArray(result.grounding.sources)) ? result.grounding.sources : [];
+
+                const newSong = {
+                    id: 'song_ai_' + Date.now(),
+                    title: norm.title,
+                    bpm: norm.bpm,
+                    note: norm.note,
+                    aiGenerated: true,
+                    aiMode,
+                    sources,
+                    sections: norm.sections
+                };
+
+                stopSongPlayback();
+                state.songs.unshift(newSong);
+                state.activeSongId = newSong.id;
+                state.bpm = norm.bpm;
+                state.songActiveBarFlatIdx = 0;
+                state.songLoopSectionIdx = null;
+                if (state.songLoopMode === 'section') state.songLoopMode = 'all';
+
+                applySmartCapoToSong(newSong, norm.simplifiedCount, true, aiMode);
+                saveSongsToStorage();
+                songAiInput.value = '';
+                closeSongAiPanel();
+                updateUI();
+                haptic(20);
+            } catch (err) {
+                if (err.isKeyError) {
+                    openAiCoach();
+                    aiKeyPanel.classList.remove('hidden');
+                }
+                showError(err.message || 'Geen verbinding met Gemini. Controleer je internetverbinding.');
+                songAiStatus.textContent = err.message || 'Ophalen mislukt. Probeer nog eens.';
+                songAiStatus.className = 'text-[10px] text-rose-300 leading-snug';
+            } finally {
+                state.songAiBusy = false;
+                btnSongAiGenerate.disabled = false;
+                songAiInput.disabled = false;
+                btnSongAiSearchToggle.disabled = false;
+                btnSongAiGenerate.textContent = 'Maak';
+            }
+        }
+
+        function openSongEditor(isNew = false) {
+            closeSongAiPanel();
+            closeQuickBarEditor();
+            const song = getActiveSong();
+            state.songEditorOpen = true;
+            state.songEditingId = isNew ? null : (song ? song.id : null);
+            songEditorPanel.classList.remove('hidden');
+
+            if (isNew || !song) {
+                songEditorHeading.textContent = 'Nieuw liedje toevoegen';
+                songTitleInput.value = '';
+                songBpmInput.value = String(state.bpm || 96);
+                songSchemaInput.value = 'Couplet: G Bm C Em\nRefrein: C D G Em';
+                btnSongDelete.disabled = true;
+            } else {
+                songEditorHeading.textContent = 'Liedje bewerken';
+                songTitleInput.value = song.title;
+                songBpmInput.value = String(song.bpm || state.bpm || 96);
+                songSchemaInput.value = serializeSongSections(song);
+                btnSongDelete.disabled = state.songs.length <= 1;
+            }
+            songTitleInput.focus();
+        }
+
+        function closeSongEditor() {
+            state.songEditorOpen = false;
+            state.songEditingId = null;
+            songEditorPanel.classList.add('hidden');
+        }
+
+        function openQuickBarEditor(secIdx, barIdx, currentRaw) {
+            state.songEditingBar = { secIdx, barIdx };
+            songQuickBarLabel.textContent = `Maat ${barIdx + 1}:`;
+            songQuickBarInput.value = currentRaw || '';
+            songQuickBarEdit.classList.remove('hidden');
+            songQuickBarInput.focus();
+            songQuickBarInput.select();
+        }
+
+        function closeQuickBarEditor() {
+            state.songEditingBar = null;
+            songQuickBarEdit.classList.add('hidden');
+        }
+
+        function renderSongView() {
+            if (!songSheetPanel || !songBackingPanel) return;
+            const isSheet = state.songSubView === 'sheet';
+
+            btnSongSubSheet.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold transition ' + (
+                isSheet ? 'bg-sky-500 text-black' : 'text-zinc-400 hover:text-zinc-200'
+            );
+            btnSongSubBacking.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold transition ' + (
+                !isSheet ? 'bg-sky-500 text-black' : 'text-zinc-400 hover:text-zinc-200'
+            );
+
+            songSheetPanel.classList.toggle('hidden', !isSheet);
+            songBackingPanel.classList.toggle('hidden', isSheet);
+            if (!isSheet) return;
+
+            const song = getActiveSong();
+            if (!song) return;
+
+            // 1. Song selector
+            songSelect.innerHTML = '';
+            state.songs.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = s.title;
+                if (s.id === song.id) opt.selected = true;
+                songSelect.appendChild(opt);
+            });
+
+            // 2. Capo balk + mini hals
+            const capo = state.capo || 0;
+            songCapoLabel.textContent = capo > 0 ? `Capo ${capo}` : 'Geen capo';
+            songCapoLabel.className = capo > 0
+                ? 'px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/45 text-[11px] font-mono-code font-bold text-sky-300 whitespace-nowrap min-w-[74px] text-center'
+                : 'px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 text-[11px] font-mono-code font-bold text-zinc-300 whitespace-nowrap min-w-[74px] text-center';
+            btnSongCapoDown.disabled = capo <= 0;
+            btnSongCapoUp.disabled = capo >= 12;
+
+            if (state.songSmartCapoMsg) {
+                songSmartCapoHint.textContent = state.songSmartCapoMsg;
+                songSmartCapoHint.classList.remove('hidden');
+            } else {
+                songSmartCapoHint.classList.add('hidden');
+            }
+            if (songNoteHint) {
+                if (song.note) {
+                    songNoteHint.textContent = `Tip: ${song.note}`;
+                    songNoteHint.classList.remove('hidden');
+                } else {
+                    songNoteHint.classList.add('hidden');
+                }
+            }
+            if (songSourcesHint) {
+                const srcs = Array.isArray(song.sources) ? song.sources.filter(s => s && /^https?:\/\//i.test(s.uri)) : [];
+                if (srcs.length > 0) {
+                    songSourcesHint.innerHTML = '<span class="text-zinc-500">Bron:</span>' + srcs.map(s =>
+                        `<a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="text-sky-400/90 hover:text-sky-300 underline truncate max-w-[140px]">${escapeHtml(s.label)}</a>`
+                    ).join('');
+                    songSourcesHint.classList.remove('hidden');
+                } else {
+                    songSourcesHint.innerHTML = '';
+                    songSourcesHint.classList.add('hidden');
+                }
+            }
+            syncSongAiSearchToggleUI();
+            renderSongCapoMiniNeck(capo);
+
+            // 3. Diagrammen (2 groot of 4 klein)
+            const uniqueChords = getSongUniqueChords(song);
+            const inst = getInst();
+            const isStandardGuitar = !inst.isBass && state.tuningId === 'standard';
+            const isFourCol = state.songDiagramCols === 4;
+
+            songChordsHeading.textContent = `Akkoorden (${uniqueChords.length})`;
+            songHandBadge.textContent = state.leftHanded ? 'LH' : 'RH';
+            btnSongDiag2.className = 'px-2 py-1 rounded-md text-[10px] font-semibold transition ' + (!isFourCol ? 'bg-zinc-800 text-white' : 'text-zinc-400');
+            btnSongDiag4.className = 'px-2 py-1 rounded-md text-[10px] font-semibold transition ' + (isFourCol ? 'bg-zinc-800 text-white' : 'text-zinc-400');
+
+            songDiagramsWrap.className = isFourCol
+                ? 'grid grid-cols-4 gap-1.5'
+                : 'flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-0.5';
+            songDiagramsWrap.innerHTML = '';
+
+            if (uniqueChords.length === 0) {
+                songDiagramsWrap.innerHTML = '<div class="w-full p-3 rounded-xl bg-zinc-950 border border-white/10 text-xs text-zinc-400 text-center">Geen geldige akkoorden gevonden. Tik op ✎ Bewerk om akkoorden toe te voegen.</div>';
+            } else {
+                uniqueChords.forEach(ch => {
+                    const chordKey = `${ch.root}:${ch.suffix}`;
+                    const shapeRoot = (ch.root - capo + 12) % 12;
+                    const shapeName = formatNoteName(shapeRoot, ch.preferFlat && capo === 0) + ch.suffix;
+                    const soundName = ch.canonical;
+
+                    const card = document.createElement('div');
+                    card.dataset.chordKey = chordKey;
+                    card.className = (isFourCol
+                        ? 'rounded-xl bg-zinc-950 border border-white/10 p-1 flex flex-col items-center gap-1 transition'
+                        : 'w-[calc(50%-0.25rem)] sm:w-[162px] shrink-0 snap-start rounded-2xl bg-zinc-950 border border-white/10 p-2 flex flex-col items-center gap-1.5 transition');
+
+                    if (!isStandardGuitar) {
+                        const tones = ch.intervals.map(iv => NOTE_NAMES[(ch.root + iv) % 12]).join(' • ');
+                        card.innerHTML = `
+                            <div class="w-full py-3 rounded-xl bg-black border border-white/10 text-center px-1 cursor-pointer">
+                                <div class="text-sm font-mono-code font-extrabold text-white">${soundName}</div>
+                                <div class="text-[9px] font-mono-code text-sky-300 mt-1">${tones}</div>
+                                <div class="text-[9px] text-zinc-500 mt-0.5">${inst.isBass ? 'Bas' : inst.tuningShort}</div>
+                            </div>
+                        `;
+                        card.addEventListener('click', () => {
+                            haptic(10);
+                            playParsedSongChord(ch, song.id);
+                        });
+                        songDiagramsWrap.appendChild(card);
+                        return;
+                    }
+
+                    const voicings = getChordVoicings(shapeRoot, ch.suffix);
+                    const vIdx = getSongVoicingIdx(song.id, shapeRoot, ch.suffix, voicings.length);
+                    const activeVoicing = voicings[vIdx];
+
+                    const svgWrap = document.createElement('button');
+                    svgWrap.type = 'button';
+                    svgWrap.className = 'w-full rounded-xl bg-black border border-white/5 p-1 flex items-center justify-center active:scale-[0.98] transition';
+                    svgWrap.title = `Hoor ${soundName}`;
+                    const svgEl = createSvgEl('svg', {
+                        class: 'w-full h-auto block select-none',
+                        role: 'img',
+                        'aria-label': `Akkoord ${shapeName}`
+                    });
+                    if (activeVoicing) {
+                        renderChordDiagramIntoSvg(svgEl, activeVoicing, shapeRoot, capo, state.leftHanded, true);
+                    }
+                    svgWrap.appendChild(svgEl);
+                    svgWrap.addEventListener('click', () => {
+                        haptic(10);
+                        playParsedSongChord(ch, song.id);
+                    });
+                    card.appendChild(svgWrap);
+
+                    if (isFourCol) {
+                        const nameRow = document.createElement('button');
+                        nameRow.type = 'button';
+                        nameRow.className = 'w-full text-center leading-tight active:scale-95';
+                        nameRow.innerHTML = `<div class="text-xs font-mono-code font-extrabold text-white truncate">${shapeName}</div>` +
+                            (capo > 0 ? `<div class="text-[8.5px] font-mono-code text-sky-300 truncate">${soundName}</div>` : '');
+                        nameRow.title = 'Tik voor volgende greep';
+                        nameRow.addEventListener('click', () => {
+                            haptic(8);
+                            if (voicings.length > 1) {
+                                setSongVoicingIdx(song.id, shapeRoot, ch.suffix, vIdx + 1, voicings.length);
+                                renderSongView();
+                            }
+                            playParsedSongChord(ch, song.id);
+                        });
+                        card.appendChild(nameRow);
+                    } else {
+                        const navRow = document.createElement('div');
+                        navRow.className = 'w-full flex items-center justify-between gap-1';
+
+                        const prevBtn = document.createElement('button');
+                        prevBtn.type = 'button';
+                        prevBtn.disabled = voicings.length <= 1;
+                        prevBtn.className = 'w-7 h-7 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-30 border border-white/10 text-sm font-bold text-zinc-200 flex items-center justify-center active:scale-95 shrink-0';
+                        prevBtn.textContent = '‹';
+                        prevBtn.setAttribute('aria-label', `Vorige greep voor ${shapeName}`);
+                        prevBtn.addEventListener('click', () => {
+                            haptic(8);
+                            setSongVoicingIdx(song.id, shapeRoot, ch.suffix, vIdx - 1, voicings.length);
+                            renderSongView();
+                            playParsedSongChord(ch, song.id);
+                        });
+
+                        const titleBox = document.createElement('div');
+                        titleBox.className = 'flex-1 min-w-0 text-center leading-tight';
+                        titleBox.innerHTML = `<div class="text-sm font-mono-code font-extrabold text-white truncate">${shapeName}</div>` +
+                            (capo > 0
+                                ? `<div class="text-[9px] font-mono-code text-sky-300 truncate">klinkt ${soundName}</div>`
+                                : `<div class="text-[9px] font-mono-code text-zinc-500 truncate">${vIdx + 1}/${voicings.length}</div>`);
+
+                        const nextBtn = document.createElement('button');
+                        nextBtn.type = 'button';
+                        nextBtn.disabled = voicings.length <= 1;
+                        nextBtn.className = 'w-7 h-7 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-30 border border-white/10 text-sm font-bold text-zinc-200 flex items-center justify-center active:scale-95 shrink-0';
+                        nextBtn.textContent = '›';
+                        nextBtn.setAttribute('aria-label', `Volgende greep voor ${shapeName}`);
+                        nextBtn.addEventListener('click', () => {
+                            haptic(8);
+                            setSongVoicingIdx(song.id, shapeRoot, ch.suffix, vIdx + 1, voicings.length);
+                            renderSongView();
+                            playParsedSongChord(ch, song.id);
+                        });
+
+                        navRow.appendChild(prevBtn);
+                        navRow.appendChild(titleBox);
+                        navRow.appendChild(nextBtn);
+                        card.appendChild(navRow);
+                    }
+
+                    songDiagramsWrap.appendChild(card);
+                });
+            }
+
+            // 4. Maatblokken per sectie
+            btnSongBarEditMode.className = state.songBarEditMode
+                ? 'px-2 py-1 rounded-lg bg-sky-500 text-black border border-sky-300 text-[10px] font-bold active:scale-95 transition shrink-0'
+                : 'px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 text-[10px] font-semibold text-zinc-400 hover:text-white active:scale-95 transition shrink-0';
+            btnSongBarEditMode.textContent = state.songBarEditMode ? '✓ Klaar' : '✎ Maat';
+
+            songMeasuresWrap.innerHTML = '';
+            let flatCounter = 0;
+
+            song.sections.forEach((sec, secIdx) => {
+                const secWrap = document.createElement('div');
+                secWrap.className = 'space-y-1.5';
+
+                const secHead = document.createElement('div');
+                secHead.className = 'flex items-center justify-between gap-2';
+                const isLoopSec = state.songLoopMode === 'section' && state.songLoopSectionIdx === secIdx;
+                secHead.innerHTML = `<span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">${escapeHtml(sec.name)}</span>`;
+
+                const secLoopBtn = document.createElement('button');
+                secLoopBtn.type = 'button';
+                secLoopBtn.className = 'px-2 py-0.5 rounded-md text-[9.5px] font-semibold border transition active:scale-95 ' + (
+                    isLoopSec
+                        ? 'bg-sky-500/25 border-sky-400/50 text-sky-200'
+                        : 'bg-zinc-900 border-white/10 text-zinc-500 hover:text-zinc-300'
+                );
+                secLoopBtn.textContent = isLoopSec ? '🔁 Loopt' : 'Loop sectie';
+                secLoopBtn.addEventListener('click', () => {
+                    haptic(8);
+                    if (state.songLoopMode === 'section' && state.songLoopSectionIdx === secIdx) {
+                        state.songLoopMode = 'all';
+                        state.songLoopSectionIdx = null;
+                    } else {
+                        state.songLoopMode = 'section';
+                        state.songLoopSectionIdx = secIdx;
+                        const flatAll = flattenSongBars(song);
+                        const firstInSec = flatAll.find(b => b.secIdx === secIdx);
+                        if (firstInSec) state.songActiveBarFlatIdx = firstInSec.flatIdx;
+                    }
+                    syncSongTransportUI();
+                    renderSongView();
+                });
+                secHead.appendChild(secLoopBtn);
+                secWrap.appendChild(secHead);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-4 gap-1.5';
+
+                (sec.bars || []).forEach((rawChord, barIdx) => {
+                    const myFlat = flatCounter++;
+                    const parsed = parseChordSymbol(rawChord);
+                    let mainLabel = rawChord;
+                    let subLabel = '';
+
+                    if (parsed) {
+                        if (capo > 0 && isStandardGuitar) {
+                            const sRoot = (parsed.root - capo + 12) % 12;
+                            mainLabel = formatNoteName(sRoot, false) + parsed.suffix;
+                            subLabel = parsed.canonical;
+                        } else {
+                            mainLabel = parsed.canonical;
+                        }
+                    }
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.flatIdx = String(myFlat);
+                    btn.className = 'py-2 px-1 rounded-xl bg-zinc-950 border border-white/10 flex flex-col items-center justify-center min-h-[46px] active:scale-95 transition';
+                    btn.innerHTML = `<span class="text-sm font-mono-code font-extrabold text-white leading-none">${escapeHtml(mainLabel)}</span>` +
+                        (subLabel ? `<span class="text-[9px] font-mono-code text-sky-400 mt-0.5 leading-none">${escapeHtml(subLabel)}</span>` : '');
+
+                    btn.addEventListener('click', () => {
+                        haptic(8);
+                        if (state.songBarEditMode) {
+                            openQuickBarEditor(secIdx, barIdx, rawChord);
+                            return;
+                        }
+                        state.songActiveBarFlatIdx = myFlat;
+                        state.songBeatInBar = 0;
+                        highlightActiveSongBarAndDiagram(true);
+                        if (parsed) playParsedSongChord(parsed, song.id);
+                    });
+
+                    grid.appendChild(btn);
+                });
+
+                secWrap.appendChild(grid);
+                songMeasuresWrap.appendChild(secWrap);
+            });
+
+            highlightActiveSongBarAndDiagram(false);
+            syncSongTransportUI();
+        }
+
+        // ==========================================
         // 11. UI Bouwen & Synchroniseren
         // ==========================================
         function buildRootGrid() {
@@ -5398,18 +7145,37 @@
             });
         }
 
+        function openOptionsSheet() {
+            haptic(10);
+            state.optionsOpen = true;
+            optionsBackdrop.classList.remove('hidden');
+        }
+
+        function closeOptionsSheet() {
+            state.optionsOpen = false;
+            optionsBackdrop.classList.add('hidden');
+        }
+
+        function styleOptionToggle(btn, active, activeClasses) {
+            if (!btn) return;
+            btn.textContent = active ? 'Aan' : 'Uit';
+            btn.className = 'px-3 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0 ' + (
+                active ? activeClasses : 'bg-zinc-900 text-zinc-400 border-white/10'
+            );
+        }
+
         function setDrawerOpen(open) {
             state.controlsOpen = open;
             drawerBody.classList.toggle('hidden', !open);
             drawerChevron.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
             if (drawerStatusChip) {
-                drawerStatusChip.classList.toggle('hidden', open);
+                drawerStatusChip.textContent = open ? 'Menu' : 'Open menu';
             }
             btnToggleDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
             btnToggleDrawer.setAttribute('aria-label', open ? 'Menu inklappen' : 'Menu openen');
             btnToggleDrawer.setAttribute('title', open ? 'Menu inklappen' : 'Menu openen');
             btnToggleDrawer.className = open
-                ? 'px-2 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-zinc-300 active:scale-95 transition shrink-0 flex items-center gap-1'
+                ? 'px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-zinc-300 active:scale-95 transition shrink-0 flex items-center gap-1'
                 : 'px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 active:scale-95 transition shrink-0 flex items-center gap-1';
         }
 
@@ -5422,11 +7188,19 @@
                 ? 'Hele hals'
                 : `${state.cagedShape}-vorm (${CAGED_DEFS[state.cagedShape].boxName})`;
             const isVocal = state.activeTab === 'vocal';
+            const isSongSheet = state.activeTab === 'song' && state.songSubView === 'sheet';
+            const isFullScreen = isVocal || isSongSheet;
 
-            fretScroll.classList.toggle('hidden', isVocal);
-            quickBar.classList.toggle('hidden', isVocal);
+            fretScroll.classList.toggle('hidden', isFullScreen);
+            quickBar.classList.toggle('hidden', isFullScreen);
+            if (cagedQuickRow) {
+                cagedQuickRow.classList.toggle('hidden', isFullScreen || !state.showCagedBar);
+            }
+            if (quickInstLabel) {
+                quickInstLabel.textContent = inst.isBass ? 'Bas (4)' : 'Gitaar (6)';
+            }
 
-            if (isVocal) {
+            if (isFullScreen) {
                 coachBanner.classList.add('hidden');
                 inspectBanner.classList.add('hidden');
                 quizBanner.classList.add('hidden');
@@ -5435,33 +7209,40 @@
                 drawerBody.classList.remove('max-h-[54dvh]', 'max-h-[24dvh]', 'hidden');
                 drawerBody.classList.add('flex-1');
 
-                headerTitle.textContent = 'Vocal Pitch Monitor';
-                headerSubtitle.textContent = '7 Octaven (C1–B7) • 6 Stemtypes • Terugluisteren';
-                lhBadge.classList.add('hidden');
-                tuningBadge.classList.add('hidden');
-                capoBadge.classList.add('hidden');
+                if (isVocal) {
+                    headerTitle.textContent = 'Vocal Pitch Monitor';
+                    headerSubtitle.textContent = '7 Octaven (C1–B7) • 6 Stemtypes • Terugluisteren';
+                } else {
+                    const activeSong = getActiveSong();
+                    const lhPart = state.leftHanded ? 'LH • ' : '';
+                    const capoPart = state.capo > 0 ? `Capo ${state.capo}` : 'Geen capo';
+                    headerTitle.textContent = activeSong ? activeSong.title : 'Liedje & Akkoorden';
+                    headerSubtitle.textContent = `${lhPart}${capoPart} • ${state.bpm} BPM`;
+                }
             } else {
                 bottomDock.classList.add('shrink-0', 'border-t');
                 bottomDock.classList.remove('flex-1', 'flex', 'flex-col', 'min-h-0', 'hidden');
-                const chordOpen = Boolean(state.chordCard && state.activeTab !== 'tuner');
-                drawerBody.classList.toggle('max-h-[24dvh]', chordOpen);
-                drawerBody.classList.toggle('max-h-[54dvh]', !chordOpen);
+                syncDrawerMaxHeight();
                 drawerBody.classList.remove('flex-1');
                 drawerBody.classList.toggle('hidden', !state.controlsOpen);
 
-                coachBanner.classList.remove('hidden');
+                coachBanner.classList.toggle('hidden', !state.showCoachBanner);
                 if (state.quizActive) quizBanner.classList.remove('hidden');
 
                 headerTitle.textContent = keyName;
+                const lhPart = state.leftHanded ? 'LH • ' : '';
+                const capoPart = state.capo > 0 ? ` • Capo ${state.capo}` : '';
                 headerSubtitle.textContent = hasRoot
-                    ? `${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'} • ${shapeLabel}${state.capo > 0 ? ` • Capo ${state.capo}` : ''}`
-                    : `${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'} • Penta ${scaleDef.label}${state.capo > 0 ? ` • Capo ${state.capo}` : ''} • Kies een noot`;
-                lhBadge.classList.toggle('hidden', !state.leftHanded);
-                tuningBadge.classList.remove('hidden');
-                tuningBadge.textContent = inst.tuningShort;
-                capoBadge.classList.toggle('hidden', state.capo <= 0);
-                if (state.capo > 0) capoBadge.textContent = `Capo ${state.capo}`;
+                    ? `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'} • ${shapeLabel}${capoPart}`
+                    : `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'} • Penta ${scaleDef.label}${capoPart} • Kies een noot`;
             }
+
+            // Opties-toggles synchroniseren
+            styleOptionToggle(optTogglePenta, state.showPenta, 'bg-sky-500/20 text-sky-300 border-sky-500/45');
+            styleOptionToggle(optToggleBlues, state.showBlues, 'bg-amber-500/20 text-amber-300 border-amber-500/45');
+            styleOptionToggle(optToggleCagedBar, state.showCagedBar, 'bg-rose-500/20 text-rose-300 border-rose-500/45');
+            styleOptionToggle(optToggleCoachBanner, state.showCoachBanner, 'bg-emerald-500/20 text-emerald-300 border-emerald-500/45');
+            syncHeaderBadges();
 
             // Capo stepper synchroniseren
             if (state.capo > 0) {
@@ -5503,14 +7284,14 @@
 
             cagedBtns.forEach(b => {
                 const active = b.dataset.caged === state.cagedShape;
-                b.className = 'caged-btn ' + (b.dataset.caged === 'ALL' ? 'px-2.5' : 'w-8') + ' py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0 ' + (
+                b.className = 'caged-btn ' + (b.dataset.caged === 'ALL' ? 'px-2' : 'w-7') + ' py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0 ' + (
                     active ? 'bg-rose-500 text-white border-rose-400' : 'bg-zinc-900 text-zinc-400 border-white/10'
                 );
             });
 
             tabBtns.forEach(b => {
                 const active = b.dataset.tab === state.activeTab;
-                b.className = 'tab-btn py-1.5 px-0.5 rounded-lg text-[10px] sm:text-[11px] font-semibold truncate transition ' + (
+                b.className = 'tab-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold truncate transition ' + (
                     active ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-zinc-200'
                 );
             });
@@ -5566,11 +7347,15 @@
             renderChordCard();
             savePrefs();
 
+            if (state.activeTab === 'song') {
+                renderSongView();
+            }
+
             if (isVocal) {
                 updateVocalPlayBtn();
                 updateVocalStatsUI(state.vocalResult);
                 requestAnimationFrame(drawVocalCanvas);
-            } else {
+            } else if (!isSongSheet) {
                 renderFretboard();
             }
         }
@@ -5626,9 +7411,14 @@
         btnVocalAiAnalyze.addEventListener('click', () => {
             const v = state.vocalResult || (state.vocalHistory[0] || null);
             const capoTxt = state.capo > 0 ? ` (huidige gitaarinstelling: Capo fret ${state.capo})` : '';
-            const prompt = v
-                ? `Analyseer mijn zangmeting (${v.voiceType}, bereik ${v.minNote}–${v.maxNote}, tessitura ${v.tessLabel}, zuiverheid ${v.accuracyPct}%)${capoTxt}. Geef me 3 passende 90s rock nummers, welke gitaarstemming/capo daarbij helpt en 2 korte zangoefeningen.`
-                : `Ik wil mijn stembereik en 90s rock zang verbeteren${capoTxt}. Geef me 3 praktische tips voor mijn stemtest en passende nummers.`;
+            let prompt;
+            if (v) {
+                const isRange = v.mode === 'Range';
+                const metricPart = isRange ? 'modus Range Test (bereikmeting)' : `zuiverheid ${v.accuracyPct}%`;
+                prompt = `Analyseer mijn zangmeting (${v.voiceType}, bereik ${v.minNote}–${v.maxNote}, tessitura ${v.tessLabel}, ${metricPart})${capoTxt}. Geef me 3 passende 90s rock nummers, welke gitaarstemming/capo daarbij helpt en 2 korte zangoefeningen.`;
+            } else {
+                prompt = `Ik wil mijn stembereik en 90s rock zang verbeteren${capoTxt}. Geef me 3 praktische tips voor mijn stemtest en passende nummers.`;
+            }
             openAiCoach(prompt);
         });
         btnAiClose.addEventListener('click', closeAiCoach);
@@ -5668,14 +7458,85 @@
             sendAiMessage(aiInput.value);
         });
 
+        btnOptions.addEventListener('click', openOptionsSheet);
+        btnOptionsClose.addEventListener('click', closeOptionsSheet);
+        optionsBackdrop.addEventListener('click', (e) => {
+            if (e.target === optionsBackdrop) closeOptionsSheet();
+        });
+
+        optTogglePenta.addEventListener('click', () => {
+            haptic(8);
+            state.showPenta = !state.showPenta;
+            updateUI();
+        });
+        optToggleBlues.addEventListener('click', () => {
+            haptic(8);
+            state.showBlues = !state.showBlues;
+            updateUI();
+        });
+        optToggleCagedBar.addEventListener('click', () => {
+            haptic(8);
+            state.showCagedBar = !state.showCagedBar;
+            if (!state.showCagedBar) {
+                state.showCaged = false;
+                state.cagedShape = 'ALL';
+            }
+            updateUI();
+            requestAnimationFrame(scrollToActiveBox);
+        });
+        optToggleCoachBanner.addEventListener('click', () => {
+            haptic(8);
+            state.showCoachBanner = !state.showCoachBanner;
+            updateUI();
+        });
+
+        btnQuickInst.addEventListener('click', () => {
+            haptic(10);
+            state.instrument = state.instrument === 'guitar' ? 'bass' : 'guitar';
+            state.tuningId = 'standard';
+            state.tunerTargetIdx = null;
+            populateTuningPresets();
+            updateUI();
+            requestAnimationFrame(scrollToActiveBox);
+        });
+
+        btnQuickChordDetect.addEventListener('click', async () => {
+            haptic(12);
+            const alreadyListeningChords = state.micActive && state.micMode === 'chord' && state.activeTab !== 'vocal' && state.activeTab !== 'tuner';
+            if (alreadyListeningChords) {
+                stopMicrophone();
+                return;
+            }
+            state.micMode = 'chord';
+            state.detectedMidi = null;
+            state.detectedChord = null;
+            liveChordStableName = null;
+            liveChordStableCount = 0;
+            liveChordConfirmed = null;
+            micChordCandName = null;
+            micChordCandCount = 0;
+            lastMicCardChordName = null;
+            pitchNote.textContent = '--';
+            pitchStatus.textContent = 'Speel akkoord...';
+            if (!state.micActive) {
+                await toggleMicrophone(true);
+            }
+            updateMicUI();
+            renderFretboard();
+        });
+
         function syncFullscreenIcons() {
             const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
             iconFocusEnter.classList.toggle('hidden', isFs);
             iconFocusExit.classList.toggle('hidden', !isFs);
+            if (focusLabelText) {
+                focusLabelText.textContent = isFs ? 'Sluit volledig scherm' : 'Volledig scherm';
+            }
             if (state.activeTab === 'vocal') setTimeout(drawVocalCanvas, 120);
         }
         btnFocus.addEventListener('click', () => {
             haptic(10);
+            closeOptionsSheet();
             const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
             const docEl = document.documentElement;
             if (!isFs) {
@@ -5691,6 +7552,7 @@
 
         btnToggleDrawer.addEventListener('click', () => {
             haptic(8);
+            state.drawerWasOpenBeforeChord = false;
             setDrawerOpen(!state.controlsOpen);
         });
 
@@ -5711,16 +7573,254 @@
             b.addEventListener('click', () => {
                 haptic(8);
                 const prevTab = state.activeTab;
+                const wasFull = isFullScreenTab();
                 if (prevTab === 'vocal' && b.dataset.tab !== 'vocal') {
                     stopVocalPlayback();
+                }
+                if (prevTab === 'song' && b.dataset.tab !== 'song') {
+                    stopSongPlayback();
                 }
                 state.activeTab = b.dataset.tab;
                 setDrawerOpen(true);
                 updateUI();
-                if (prevTab === 'vocal' && state.activeTab !== 'vocal') {
+                if (wasFull && !isFullScreenTab()) {
                     requestAnimationFrame(scrollToActiveBox);
                 }
             });
+        });
+
+        // === Liedje & Oefenschema Listeners ===
+        btnSongSubSheet.addEventListener('click', () => {
+            if (state.songSubView === 'sheet') return;
+            haptic(8);
+            stopJamLoop();
+            state.songSubView = 'sheet';
+            updateUI();
+        });
+        btnSongSubBacking.addEventListener('click', () => {
+            if (state.songSubView === 'backing') return;
+            haptic(8);
+            stopSongPlayback();
+            state.songSubView = 'backing';
+            updateUI();
+            requestAnimationFrame(scrollToActiveBox);
+        });
+
+        songSelect.addEventListener('change', () => {
+            haptic(8);
+            stopSongPlayback();
+            closeSongEditor();
+            closeSongAiPanel();
+            closeQuickBarEditor();
+            state.activeSongId = songSelect.value;
+            state.songActiveBarFlatIdx = 0;
+            state.songLoopSectionIdx = null;
+            if (state.songLoopMode === 'section') state.songLoopMode = 'all';
+            state.songSmartCapoMsg = '';
+            const active = getActiveSong();
+            if (active && active.bpm) {
+                state.bpm = Math.max(45, Math.min(180, active.bpm));
+            }
+            updateUI();
+        });
+
+        btnSongAiToggle.addEventListener('click', () => {
+            haptic(10);
+            if (state.songAiOpen) {
+                closeSongAiPanel();
+            } else {
+                openSongAiPanel();
+            }
+        });
+        btnSongAiSearchToggle.addEventListener('click', () => {
+            if (state.songAiBusy) return;
+            haptic(8);
+            state.songAiUseSearch = !state.songAiUseSearch;
+            savePrefs();
+            syncSongAiSearchToggleUI();
+        });
+        btnSongAiCancel.addEventListener('click', () => {
+            haptic(6);
+            closeSongAiPanel();
+        });
+        songAiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            generateSongWithAI(songAiInput.value);
+        });
+
+        btnSongEditToggle.addEventListener('click', () => {
+            haptic(8);
+            if (state.songEditorOpen && state.songEditingId !== null) {
+                closeSongEditor();
+            } else {
+                openSongEditor(false);
+            }
+        });
+        btnSongNew.addEventListener('click', () => {
+            haptic(8);
+            openSongEditor(true);
+        });
+        btnSongEditorCancel.addEventListener('click', () => {
+            haptic(6);
+            closeSongEditor();
+        });
+        btnSongSave.addEventListener('click', () => {
+            const title = (songTitleInput.value || '').trim() || 'Nieuw liedje';
+            const bpm = Math.max(45, Math.min(180, parseInt(songBpmInput.value, 10) || 96));
+            const sections = parseSongSchemaText(songSchemaInput.value);
+            if (sections.length === 0) {
+                showError('Voer minstens één geldig akkoord in (bijv. G Bm C Em).');
+                return;
+            }
+            hideError();
+            haptic(14);
+            stopSongPlayback();
+
+            if (state.songEditingId) {
+                const target = state.songs.find(s => s.id === state.songEditingId);
+                if (target) {
+                    target.title = title;
+                    target.bpm = bpm;
+                    target.sections = sections;
+                }
+            } else {
+                const newSong = {
+                    id: 'song_' + Date.now(),
+                    title,
+                    bpm,
+                    sections
+                };
+                state.songs.unshift(newSong);
+                state.activeSongId = newSong.id;
+            }
+
+            state.bpm = bpm;
+            state.songActiveBarFlatIdx = 0;
+            state.songSmartCapoMsg = '';
+            saveSongsToStorage();
+            closeSongEditor();
+            updateUI();
+        });
+
+        btnSongDelete.addEventListener('click', () => {
+            if (!state.songEditingId || state.songs.length <= 1) return;
+            haptic(12);
+            stopSongPlayback();
+            state.songs = state.songs.filter(s => s.id !== state.songEditingId);
+            state.activeSongId = state.songs[0].id;
+            state.songActiveBarFlatIdx = 0;
+            state.songSmartCapoMsg = '';
+            saveSongsToStorage();
+            closeSongEditor();
+            updateUI();
+        });
+
+        btnSongCapoDown.addEventListener('click', () => {
+            if (state.capo <= 0) return;
+            haptic(8);
+            state.capo--;
+            state.songSmartCapoMsg = '';
+            updateUI();
+        });
+        btnSongCapoUp.addEventListener('click', () => {
+            if (state.capo >= 12) return;
+            haptic(8);
+            state.capo++;
+            state.songSmartCapoMsg = '';
+            updateUI();
+        });
+        btnSongSmartCapo.addEventListener('click', () => {
+            const song = getActiveSong();
+            if (!song) return;
+            haptic(14);
+            applySmartCapoToSong(song, 0, false);
+            updateUI();
+        });
+
+        btnSongDiag2.addEventListener('click', () => {
+            haptic(6);
+            state.songDiagramCols = 2;
+            renderSongView();
+        });
+        btnSongDiag4.addEventListener('click', () => {
+            haptic(6);
+            state.songDiagramCols = 4;
+            renderSongView();
+        });
+
+        btnSongBarEditMode.addEventListener('click', () => {
+            haptic(8);
+            state.songBarEditMode = !state.songBarEditMode;
+            if (!state.songBarEditMode) closeQuickBarEditor();
+            renderSongView();
+        });
+        btnSongQuickBarSave.addEventListener('click', () => {
+            if (!state.songEditingBar) return;
+            const parsed = parseChordSymbol(songQuickBarInput.value);
+            if (!parsed) {
+                showError('Geen geldig akkoord (bijv. Am, C7, Bb of Dsus4).');
+                return;
+            }
+            hideError();
+            haptic(10);
+            const song = getActiveSong();
+            if (song && song.sections[state.songEditingBar.secIdx]) {
+                song.sections[state.songEditingBar.secIdx].bars[state.songEditingBar.barIdx] = parsed.raw;
+                saveSongsToStorage();
+            }
+            closeQuickBarEditor();
+            renderSongView();
+        });
+        btnSongQuickBarCancel.addEventListener('click', () => {
+            haptic(6);
+            closeQuickBarEditor();
+        });
+
+        btnSongPlay.addEventListener('click', () => {
+            haptic(12);
+            if (state.songPlaying) stopSongPlayback();
+            else startSongPlayback();
+        });
+        btnSongBpmDown.addEventListener('click', () => {
+            haptic(6);
+            state.bpm = Math.max(45, state.bpm - 4);
+            const s = getActiveSong();
+            if (s) { s.bpm = state.bpm; saveSongsToStorage(); }
+            savePrefs();
+            if (state.songPlaying) startSongPlayback();
+            else updateUI();
+        });
+        btnSongBpmUp.addEventListener('click', () => {
+            haptic(6);
+            state.bpm = Math.min(180, state.bpm + 4);
+            const s = getActiveSong();
+            if (s) { s.bpm = state.bpm; saveSongsToStorage(); }
+            savePrefs();
+            if (state.songPlaying) startSongPlayback();
+            else updateUI();
+        });
+        btnSongCountIn.addEventListener('click', () => {
+            haptic(6);
+            state.songCountIn = !state.songCountIn;
+            syncSongTransportUI();
+        });
+        btnSongLoop.addEventListener('click', () => {
+            haptic(6);
+            if (state.songLoopMode === 'all') {
+                state.songLoopMode = 'off';
+                state.songLoopSectionIdx = null;
+            } else {
+                state.songLoopMode = 'all';
+                state.songLoopSectionIdx = null;
+            }
+            syncSongTransportUI();
+            renderSongView();
+        });
+        btnSongSound.addEventListener('click', () => {
+            haptic(6);
+            const order = ['chord', 'click', 'mute'];
+            state.songSoundMode = order[(order.indexOf(state.songSoundMode) + 1) % order.length];
+            syncSongTransportUI();
         });
 
         btnMinor.addEventListener('click', () => { haptic(10); state.quality = 'minor'; updateUI(); scrollToActiveBox(); });
@@ -5744,7 +7844,7 @@
             state.capo--;
             if (state.chordCard) state.chordCard.voicingIdx = 0;
             updateUI();
-            scrollToActiveBox();
+            requestAnimationFrame(scrollToActiveBox);
         });
         btnCapoUp.addEventListener('click', () => {
             if (state.capo >= 12) return;
@@ -5752,7 +7852,7 @@
             state.capo++;
             if (state.chordCard) state.chordCard.voicingIdx = 0;
             updateUI();
-            scrollToActiveBox();
+            requestAnimationFrame(scrollToActiveBox);
         });
         btnCapoReset.addEventListener('click', () => {
             if (state.capo === 0) return;
@@ -5760,7 +7860,7 @@
             state.capo = 0;
             if (state.chordCard) state.chordCard.voicingIdx = 0;
             updateUI();
-            scrollToActiveBox();
+            requestAnimationFrame(scrollToActiveBox);
         });
 
         btnCloseChordCard.addEventListener('click', () => {
@@ -5990,7 +8090,7 @@
             if (state.jamActive) startJamLoop();
         });
 
-        btnStartQuiz.addEventListener('click', () => { haptic(12); startQuiz(); });
+        btnStartQuiz.addEventListener('click', () => { haptic(12); closeOptionsSheet(); if (isFullScreenTab()) { stopVocalPlayback(); stopSongPlayback(); state.activeTab = 'structure'; updateUI(); } startQuiz(); });
         btnStopQuiz.addEventListener('click', () => { haptic(10); stopQuiz(); });
 
         tuningSelect.addEventListener('change', () => {
@@ -6098,6 +8198,7 @@
         // Initialisatie
         window.onload = function () {
             loadSavedPrefs();
+            loadSongs();
             loadVocalHistory();
             renderVocalVoiceChart(null);
             renderVocalNoteAnalysis(null);
