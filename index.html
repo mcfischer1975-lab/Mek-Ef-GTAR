@@ -345,8 +345,8 @@
                 <!-- Compacte heropen-pills voor laatst gesloten noot/akkoord -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 flex-1">
                     <div id="reopenPillsWrap" class="hidden items-center gap-1.5 shrink-0">
-                        <button id="btnReopenInspect" type="button" class="hidden px-2 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/40 text-violet-200 text-[10px] font-mono-code font-bold whitespace-nowrap active:scale-95 transition">↩ Noot: --</button>
-                        <button id="btnReopenChord" type="button" class="hidden px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-mono-code font-bold whitespace-nowrap active:scale-95 transition">↩ Akkoord: --</button>
+                        <button id="btnReopenInspect" type="button" class="hidden px-2 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/40 text-violet-200 text-[10px] font-mono-code font-bold whitespace-nowrap active:scale-95 transition">↩ --</button>
+                        <button id="btnReopenChord" type="button" class="hidden px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-mono-code font-bold whitespace-nowrap active:scale-95 transition">↩ --</button>
                     </div>
                 </div>
 
@@ -411,13 +411,13 @@
                  ========================================== -->
             <div id="tab-song" class="tab-panel hidden space-y-2.5">
                 <!-- Sub-schakelaar: Oefenschema (schermvullend) vs Backing (Jam Loop / MP3 / YouTube) -->
-                <div class="grid grid-cols-2 gap-1 bg-zinc-950 p-1 rounded-xl border border-white/10">
-                    <button id="btnSongSubSheet" type="button" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-sky-500 text-black transition">Oefenschema</button>
-                    <button id="btnSongSubBacking" type="button" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold text-zinc-400 transition">Backing (Jam / MP3)</button>
+                <div class="grid grid-cols-2 gap-1 bg-zinc-950 p-0.5 rounded-xl border border-white/10">
+                    <button id="btnSongSubSheet" type="button" class="py-1 px-2 rounded-lg text-[11px] font-semibold bg-sky-500 text-black transition">Oefenschema</button>
+                    <button id="btnSongSubBacking" type="button" class="py-1 px-2 rounded-lg text-[11px] font-semibold text-zinc-400 transition">Backing (Jam / MP3)</button>
                 </div>
 
                 <!-- SUBVIEW A: OEFENSCHEMA (Chordify-stijl, rustig op 360px) -->
-                <div id="songSheetPanel" class="space-y-2.5 pb-4">
+                <div id="songSheetPanel" class="space-y-2 pb-4">
                     <!-- Zone 1: Nummerkeuze, AI-invulhulp & Bewerken -->
                     <div class="flex items-center gap-1.5">
                         <select id="songSelect" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-zinc-950 border border-white/15 text-xs font-semibold text-white outline-none focus:border-sky-500 truncate" aria-label="Kies liedje"></select>
@@ -474,14 +474,14 @@
                     </div>
 
                     <!-- Capo-balk + Slimme Capo + Mini-hals bij Capo > 0 -->
-                    <div class="p-2 rounded-xl bg-zinc-950 border border-white/10 space-y-2">
-                        <div class="flex items-center justify-between gap-1.5 flex-wrap">
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <button id="btnSongCapoDown" type="button" disabled class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-35 border border-white/15 text-sm font-bold text-zinc-100 flex items-center justify-center active:scale-95 transition" aria-label="Capo lager">−</button>
-                                <span id="songCapoLabel" class="px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 text-[11px] font-mono-code font-bold text-zinc-300 whitespace-nowrap min-w-[74px] text-center">Capo 0</span>
-                                <button id="btnSongCapoUp" type="button" class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-35 border border-white/15 text-sm font-bold text-zinc-100 flex items-center justify-center active:scale-95 transition" aria-label="Capo hoger">+</button>
+                    <div id="songCapoBar" class="p-1.5 rounded-xl bg-zinc-950 border border-white/10 space-y-1.5">
+                        <div class="flex items-center justify-between gap-1.5">
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button id="btnSongCapoDown" type="button" disabled class="w-7 h-7 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-35 border border-white/15 text-sm font-bold text-zinc-100 flex items-center justify-center active:scale-95 transition" aria-label="Capo lager">−</button>
+                                <span id="songCapoLabel" class="px-2 py-0.5 rounded-lg bg-zinc-900 border border-white/10 text-[11px] font-mono-code font-bold text-zinc-300 whitespace-nowrap min-w-[70px] text-center">Capo 0</span>
+                                <button id="btnSongCapoUp" type="button" class="w-7 h-7 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-35 border border-white/15 text-sm font-bold text-zinc-100 flex items-center justify-center active:scale-95 transition" aria-label="Capo hoger">+</button>
                             </div>
-                            <button id="btnSongSmartCapo" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 text-[11px] font-semibold flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap">
+                            <button id="btnSongSmartCapo" type="button" class="px-2 py-1 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 text-[11px] font-semibold flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap">
                                 <span>✨</span>
                                 <span>Slimme Capo</span>
                             </button>
@@ -495,11 +495,12 @@
                     </div>
 
                     <!-- Zone 2: Akkoorddiagrammen (2 groot naast elkaar of 4 compact) -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span id="songChordsHeading" class="text-[11px] font-semibold text-zinc-300 truncate">Akkoorden (4)</span>
                                 <span id="songHandBadge" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/35 text-[9px] font-mono-code font-bold shrink-0">LH</span>
+                                <span id="songDiagCounter" class="hidden px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-[9px] font-mono-code font-semibold text-zinc-400 shrink-0 whitespace-nowrap">1–2 / 4 ↔</span>
                             </div>
                             <div class="flex bg-zinc-950 p-0.5 rounded-lg border border-white/10 shrink-0">
                                 <button id="btnSongDiag2" type="button" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-zinc-800 text-white transition">2 groot</button>
@@ -909,7 +910,7 @@
                     <div class="flex items-center gap-1.5">
                         <span class="text-sm">✨</span>
                         <h2 class="text-sm font-bold text-white truncate">Mek-Ef AI Coach</h2>
-                        <span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 border border-fuchsia-400/35 text-[9px] font-mono-code text-fuchsia-200">Gemini 3.5 Lite</span>
+                        <span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 border border-fuchsia-400/35 text-[9px] font-mono-code text-fuchsia-200 shrink-0 whitespace-nowrap">3.5 Lite</span>
                     </div>
                     <p id="aiContextBadge" class="text-[10px] font-mono-code text-zinc-400 truncate mt-0.5">Context: Standard • LH • Kies een noot</p>
                 </div>
@@ -1486,6 +1487,7 @@
         const songCapoNeckSvg = document.getElementById('songCapoNeckSvg');
         const songChordsHeading = document.getElementById('songChordsHeading');
         const songHandBadge = document.getElementById('songHandBadge');
+        const songDiagCounter = document.getElementById('songDiagCounter');
         const btnSongDiag2 = document.getElementById('btnSongDiag2');
         const btnSongDiag4 = document.getElementById('btnSongDiag4');
         const songDiagramsWrap = document.getElementById('songDiagramsWrap');
@@ -2281,7 +2283,7 @@
             if (showInspect) {
                 const n = state.lastInspectedNote;
                 const label = `${NOTE_NAMES[n.midi % 12]}${Math.floor(n.midi / 12) - 1}`;
-                btnReopenInspect.textContent = `↩ Noot: ${label}`;
+                btnReopenInspect.textContent = `↩ ${label}`;
                 btnReopenInspect.title = `Open laatst gesloten noot (${label}) opnieuw`;
                 btnReopenInspect.classList.remove('hidden');
             } else {
@@ -2291,7 +2293,7 @@
             if (showChord) {
                 const c = state.lastChordCard;
                 const label = NOTE_NAMES[c.root] + c.suffix;
-                btnReopenChord.textContent = `↩ Akkoord: ${label}`;
+                btnReopenChord.textContent = `↩ ${label}`;
                 btnReopenChord.title = `Open laatst gesloten akkoord (${label}) opnieuw`;
                 btnReopenChord.classList.remove('hidden');
             } else {
@@ -2963,6 +2965,11 @@
 
             playAcousticString(midiToFreq(effectiveMidi), 0, 1.8, 0.34, inst.isBass);
 
+            // Op tabblad Tuner geen paarse inspectiebalk openen zodat de hals rustig blijft tijdens het stemmen
+            if (state.activeTab === 'tuner' && !state.quizActive) {
+                return;
+            }
+
             const pc = effectiveMidi % 12;
             const octave = Math.floor(effectiveMidi / 12) - 1;
             const noteName = NOTE_NAMES[pc];
@@ -3106,17 +3113,20 @@
         function syncHeaderBadges() {
             const inst = getInst();
             const isVocal = state.activeTab === 'vocal';
+            const isSongSheet = state.activeTab === 'song' && state.songSubView === 'sheet';
             if (isVocal) {
                 lhBadge.classList.add('hidden');
                 lhBadge.classList.remove('sm:inline');
                 tuningBadge.classList.add('hidden');
+                tuningBadge.classList.remove('sm:inline');
                 capoBadge.classList.add('hidden');
                 capoBadge.classList.remove('sm:inline');
                 return;
             }
 
-            const compactMobileHeader = Boolean(state.micActive);
-            // Bij actieve Mic op 360px verbergen we LH en Capo naast de titel (staan al in de subtitel) zodat de titel nooit afkapt
+            // Op 360px houden we de titelregel ruim: stemming alleen op bredere schermen (sm+),
+            // en bij actieve Mic of Liedje-scherm wijken LH en Capo uit naar de subtitelregel.
+            const compactMobileHeader = Boolean(state.micActive || isSongSheet);
             if (!state.leftHanded) {
                 lhBadge.classList.add('hidden');
                 lhBadge.classList.remove('sm:inline');
@@ -3126,8 +3136,8 @@
                 lhBadge.classList.remove('hidden', 'sm:inline');
             }
 
-            tuningBadge.classList.remove('hidden');
             tuningBadge.textContent = inst.tuningShort;
+            tuningBadge.classList.add('hidden', 'sm:inline');
 
             if (state.capo <= 0) {
                 capoBadge.classList.add('hidden');
@@ -5432,10 +5442,14 @@
         function formatAiMarkdown(text) {
             const safe = escapeHtml(text);
             return safe
-                .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-                .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-zinc-800 text-sky-300 font-mono-code text-[11px]">$1</code>')
+                .replace(/^\s*#{1,4}\s+(.+)$/gm, '<div class="text-white font-bold mt-2 mb-0.5">$1</div>')
                 .replace(/^\s*[-*]\s+/gm, '• ')
-                .replace(/\n/g, '<br>');
+                .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
+                .replace(/(^|[^\w*])\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?!\*)/g, '$1<em class="italic text-zinc-100">$2</em>')
+                .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-zinc-800 text-sky-300 font-mono-code text-[11px]">$1</code>')
+                .replace(/\n/g, '<br>')
+                .replace(/<\/div><br>/g, '</div>')
+                .replace(/<br><div /g, '<div ');
         }
 
         function getAppContextSummary() {
@@ -6304,6 +6318,7 @@
 
             if (scrollDiagram && activeCardEl && state.songDiagramCols === 2 && typeof activeCardEl.scrollIntoView === 'function') {
                 activeCardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                setTimeout(updateSongDiagCounter, 220);
             }
         }
 
@@ -6473,15 +6488,28 @@
             songAiInput.blur();
         }
 
-        function applySmartCapoToSong(song, simplifiedCount = 0, fromAi = false, aiMode = null) {
+        function formatWebFallbackReason(err) {
+            if (!err) return 'web overgeslagen';
+            const msg = String(err.rawApiMsg || err.message || '');
+            if (/billing|paid|free tier|payment/i.test(msg)) return 'billing vereist';
+            if (err.status === 429 || /quota|limit|resource_exhausted/i.test(msg)) return 'limiet (429)';
+            if (/grounding|google_search|tool|not supported/i.test(msg)) return `niet ondersteund (${err.status || 400})`;
+            if (err.status) return `HTTP ${err.status}`;
+            if (/json|indeling|uitlezen/i.test(msg)) return 'geen JSON';
+            return 'web niet beschikbaar';
+        }
+
+        function applySmartCapoToSong(song, simplifiedCount = 0, fromAi = false, aiMode = null, fallbackReason = '') {
             if (!song) return;
             const best = computeBestCapoForSong(song);
             state.capo = best.capo;
             let prefix = '';
             if (fromAi) {
                 if (aiMode === 'web') prefix = '🌐 AI + Web geladen • ';
-                else if (aiMode === 'fallback') prefix = '✨ AI (fallback geheugen) • ';
-                else prefix = '✨ AI geladen • ';
+                else if (aiMode === 'fallback') {
+                    const reasonPart = fallbackReason ? `: ${fallbackReason}` : '';
+                    prefix = `✨ AI geheugen (web${reasonPart}) • `;
+                } else prefix = '✨ AI geladen • ';
             }
             const simpPart = simplifiedCount > 0
                 ? ` • ${simplifiedCount} ${simplifiedCount === 1 ? 'greep' : 'grepen'} versimpeld`
@@ -6652,15 +6680,17 @@
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
                 const apiMsg = data?.error?.message || `HTTP ${res.status}`;
-                const isKeyError = res.status === 401 || res.status === 403 || /api[_ ]?key/i.test(apiMsg);
+                const isSearchBillingOrTool = useGoogleSearch && /billing|paid|grounding|google_search|tool|quota/i.test(apiMsg);
+                const isKeyError = !isSearchBillingOrTool && (res.status === 401 || /api[_ ]?key/i.test(apiMsg) || (res.status === 403 && !useGoogleSearch));
                 const err = new Error(
                     isKeyError
                         ? `API-key ongeldig of geweigerd (${apiMsg}). Controleer je key via 🔑 Key.`
                         : (res.status === 429
                             ? 'Even te veel aanvragen (limiet bereikt). Wacht een paar seconden en probeer opnieuw.'
-                            : `Gemini fout: ${apiMsg}`)
+                            : `Gemini fout (${res.status}): ${apiMsg}`)
                 );
                 err.status = res.status;
+                err.rawApiMsg = apiMsg;
                 err.isKeyError = isKeyError;
                 throw err;
             }
@@ -6700,6 +6730,7 @@
             try {
                 let result = null;
                 let aiMode = 'memory';
+                let fallbackReason = '';
 
                 if (wantSearch) {
                     try {
@@ -6711,7 +6742,8 @@
                             throw new Error(webAttempt.normalized.error);
                         } else {
                             // Web-antwoord bevatte geen geldig JSON-schema → val automatisch terug op strikte JSON-modus
-                            songAiStatus.textContent = '✨ Web-indeling onbruikbaar — probeert via directe AI-modus...';
+                            fallbackReason = 'geen JSON';
+                            songAiStatus.textContent = '✨ Web gaf geen JSON — valt terug op AI-geheugen...';
                             const fb = await requestAiSongSchema(query, false);
                             if (fb.normalized.error) throw new Error(fb.normalized.error);
                             result = fb;
@@ -6727,8 +6759,9 @@
                         if (!webErr.status && /niet herkend|niet gevonden/i.test(webErr.message || '')) {
                             throw webErr;
                         }
-                        // Automatische terugval bij zoeklimiet (429), niet-ondersteunde tool-call (400) of overige web-fout
-                        songAiStatus.textContent = '✨ Google Search niet beschikbaar — valt terug op AI-geheugen...';
+                        // Automatische terugval met korte concrete HTTP-reden
+                        fallbackReason = formatWebFallbackReason(webErr);
+                        songAiStatus.textContent = `✨ Google Search mislukt (${fallbackReason}) — valt terug op AI-geheugen...`;
                         const fb = await requestAiSongSchema(query, false);
                         if (fb.normalized.error) throw new Error(fb.normalized.error);
                         result = fb;
@@ -6744,8 +6777,10 @@
                 const norm = result.normalized;
                 const sources = (result.grounding && Array.isArray(result.grounding.sources)) ? result.grounding.sources : [];
 
+                const normalizedKey = norm.title.trim().toLowerCase().replace(/\s+/g, ' ');
+                const existingSame = state.songs.find(s => String(s.title || '').trim().toLowerCase().replace(/\s+/g, ' ') === normalizedKey);
                 const newSong = {
-                    id: 'song_ai_' + Date.now(),
+                    id: existingSame ? existingSame.id : ('song_ai_' + Date.now()),
                     title: norm.title,
                     bpm: norm.bpm,
                     note: norm.note,
@@ -6756,6 +6791,8 @@
                 };
 
                 stopSongPlayback();
+                // Overschrijf eerdere versie met dezelfde titel zodat er geen dubbele items in de keuzelijst komen
+                state.songs = state.songs.filter(s => String(s.title || '').trim().toLowerCase().replace(/\s+/g, ' ') !== normalizedKey);
                 state.songs.unshift(newSong);
                 state.activeSongId = newSong.id;
                 state.bpm = norm.bpm;
@@ -6763,7 +6800,8 @@
                 state.songLoopSectionIdx = null;
                 if (state.songLoopMode === 'section') state.songLoopMode = 'all';
 
-                applySmartCapoToSong(newSong, norm.simplifiedCount, true, aiMode);
+                clearStaleInspectNote();
+                applySmartCapoToSong(newSong, norm.simplifiedCount, true, aiMode, fallbackReason);
                 saveSongsToStorage();
                 songAiInput.value = '';
                 closeSongAiPanel();
@@ -6830,14 +6868,37 @@
             songQuickBarEdit.classList.add('hidden');
         }
 
+        function clearStaleInspectNote() {
+            state.inspectedNote = null;
+            state.lastInspectedNote = null;
+            if (inspectBanner) inspectBanner.classList.add('hidden');
+            updateReopenPills();
+        }
+
+        function updateSongDiagCounter() {
+            if (!songDiagCounter || !songDiagramsWrap) return;
+            const total = songDiagramsWrap.querySelectorAll('[data-chord-key]').length;
+            if (state.songDiagramCols !== 2 || total <= 2) {
+                songDiagCounter.classList.add('hidden');
+                return;
+            }
+            const firstCard = songDiagramsWrap.querySelector('[data-chord-key]');
+            const cardW = firstCard ? (firstCard.offsetWidth + 8) : 168;
+            const startIdx = Math.max(0, Math.min(total - 2, Math.round(songDiagramsWrap.scrollLeft / Math.max(1, cardW))));
+            const fromNum = startIdx + 1;
+            const toNum = Math.min(total, fromNum + 1);
+            songDiagCounter.textContent = `${fromNum}–${toNum} / ${total} ↔`;
+            songDiagCounter.classList.remove('hidden');
+        }
+
         function renderSongView() {
             if (!songSheetPanel || !songBackingPanel) return;
             const isSheet = state.songSubView === 'sheet';
 
-            btnSongSubSheet.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold transition ' + (
+            btnSongSubSheet.className = 'py-1 px-2 rounded-lg text-[11px] font-semibold transition ' + (
                 isSheet ? 'bg-sky-500 text-black' : 'text-zinc-400 hover:text-zinc-200'
             );
-            btnSongSubBacking.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold transition ' + (
+            btnSongSubBacking.className = 'py-1 px-2 rounded-lg text-[11px] font-semibold transition ' + (
                 !isSheet ? 'bg-sky-500 text-black' : 'text-zinc-400 hover:text-zinc-200'
             );
 
@@ -6862,8 +6923,8 @@
             const capo = state.capo || 0;
             songCapoLabel.textContent = capo > 0 ? `Capo ${capo}` : 'Geen capo';
             songCapoLabel.className = capo > 0
-                ? 'px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/45 text-[11px] font-mono-code font-bold text-sky-300 whitespace-nowrap min-w-[74px] text-center'
-                : 'px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 text-[11px] font-mono-code font-bold text-zinc-300 whitespace-nowrap min-w-[74px] text-center';
+                ? 'px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/45 text-[11px] font-mono-code font-bold text-sky-300 whitespace-nowrap min-w-[70px] text-center'
+                : 'px-2 py-0.5 rounded-lg bg-zinc-900 border border-white/10 text-[11px] font-mono-code font-bold text-zinc-300 whitespace-nowrap min-w-[70px] text-center';
             btnSongCapoDown.disabled = capo <= 0;
             btnSongCapoUp.disabled = capo >= 12;
 
@@ -7121,6 +7182,7 @@
 
             highlightActiveSongBarAndDiagram(false);
             syncSongTransportUI();
+            requestAnimationFrame(updateSongDiagCounter);
         }
 
         // ==========================================
@@ -7227,14 +7289,18 @@
                 drawerBody.classList.toggle('hidden', !state.controlsOpen);
 
                 coachBanner.classList.toggle('hidden', !state.showCoachBanner);
+                if (state.activeTab === 'tuner') {
+                    inspectBanner.classList.add('hidden');
+                }
                 if (state.quizActive) quizBanner.classList.remove('hidden');
 
                 headerTitle.textContent = keyName;
                 const lhPart = state.leftHanded ? 'LH • ' : '';
+                const tuningPart = state.tuningId !== 'standard' ? ` • ${inst.tuningShort}` : '';
                 const capoPart = state.capo > 0 ? ` • Capo ${state.capo}` : '';
                 headerSubtitle.textContent = hasRoot
-                    ? `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'} • ${shapeLabel}${capoPart}`
-                    : `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'} • Penta ${scaleDef.label}${capoPart} • Kies een noot`;
+                    ? `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'}${tuningPart} • ${shapeLabel}${capoPart}`
+                    : `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'}${tuningPart} • Penta ${scaleDef.label}${capoPart} • Kies een noot`;
             }
 
             // Opties-toggles synchroniseren
@@ -7720,6 +7786,7 @@
             haptic(8);
             state.capo--;
             state.songSmartCapoMsg = '';
+            clearStaleInspectNote();
             updateUI();
         });
         btnSongCapoUp.addEventListener('click', () => {
@@ -7727,15 +7794,18 @@
             haptic(8);
             state.capo++;
             state.songSmartCapoMsg = '';
+            clearStaleInspectNote();
             updateUI();
         });
         btnSongSmartCapo.addEventListener('click', () => {
             const song = getActiveSong();
             if (!song) return;
             haptic(14);
+            clearStaleInspectNote();
             applySmartCapoToSong(song, 0, false);
             updateUI();
         });
+        songDiagramsWrap.addEventListener('scroll', updateSongDiagCounter, { passive: true });
 
         btnSongDiag2.addEventListener('click', () => {
             haptic(6);
@@ -7842,6 +7912,8 @@
             if (state.capo <= 0) return;
             haptic(8);
             state.capo--;
+            state.songSmartCapoMsg = '';
+            clearStaleInspectNote();
             if (state.chordCard) state.chordCard.voicingIdx = 0;
             updateUI();
             requestAnimationFrame(scrollToActiveBox);
@@ -7850,6 +7922,8 @@
             if (state.capo >= 12) return;
             haptic(8);
             state.capo++;
+            state.songSmartCapoMsg = '';
+            clearStaleInspectNote();
             if (state.chordCard) state.chordCard.voicingIdx = 0;
             updateUI();
             requestAnimationFrame(scrollToActiveBox);
@@ -7858,6 +7932,8 @@
             if (state.capo === 0) return;
             haptic(10);
             state.capo = 0;
+            state.songSmartCapoMsg = '';
+            clearStaleInspectNote();
             if (state.chordCard) state.chordCard.voicingIdx = 0;
             updateUI();
             requestAnimationFrame(scrollToActiveBox);
