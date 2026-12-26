@@ -362,6 +362,10 @@
 
         <!-- HOOFD-GITAARHALS (Fit-to-height in verticaal, scrollable in horizontaal) -->
         <main id="fretScroll" class="flex-1 min-w-0 min-h-0 fret-scroll bg-black relative flex items-start justify-center p-1 sm:p-4">
+            <!-- Zwevende indicator tijdens slepen van het CAGED-kader -->
+            <div id="cagedDragBadge" class="hidden fixed sm:absolute top-16 sm:top-2 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-zinc-950/95 border border-sky-400/60 text-xs font-mono-code font-extrabold text-white shadow-lg shadow-black/80 pointer-events-none whitespace-nowrap"></div>
+            <!-- Snelle Focus-Zoom reset pill rechtsboven op de hals (handig bij dicht zijpaneel) -->
+            <button id="btnFretZoomBadge" type="button" class="hidden absolute top-1.5 right-1.5 z-20 px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/55 text-[10px] font-mono-code font-bold text-sky-200 active:scale-95 transition backdrop-blur-sm" title="Zoom uit naar volledige hals (0–16)">🔍 1:1</button>
             <div id="fretContainer" class="flex items-center justify-center min-w-full min-h-full">
                 <svg id="fretboardSvg" class="block select-none" role="img" aria-label="Interactieve gitaar- en bashals"></svg>
             </div>
@@ -449,6 +453,25 @@
                     <div id="structHorizPlaySlot" class="flex items-center gap-1.5"></div>
                 </div>
 
+                <!-- Inklapbare Ladder-dropdown (standaard dicht op Penta Mineur voor een rustig zijpaneel) -->
+                <div id="scaleDropdownWrap" class="relative">
+                    <button id="btnScaleDropdown" type="button" class="w-full px-2 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-900 border border-white/12 flex items-center justify-between gap-1.5 text-[11px] active:scale-[0.99] transition" aria-expanded="false">
+                        <span class="flex items-center gap-1 min-w-0">
+                            <span class="text-[9.5px] uppercase tracking-wider text-zinc-500 font-semibold shrink-0">Ladder</span>
+                            <span id="scaleDropdownLabel" class="font-semibold text-sky-200 truncate">Penta Mineur</span>
+                        </span>
+                        <span id="scaleDropdownChevron" class="text-[10px] text-zinc-400 transition-transform duration-150 shrink-0">▾</span>
+                    </button>
+                    <div id="scaleDropdownMenu" class="hidden mt-1 p-1 rounded-xl bg-zinc-950 border border-sky-400/35 space-y-0.5 shadow-lg shadow-black/70">
+                        <button type="button" data-scale="penta_minor" class="scale-opt-btn w-full px-2 py-1.5 rounded-lg text-left text-[11px] font-semibold flex items-center justify-between bg-sky-500/20 text-sky-200"><span>Penta Mineur</span><span class="text-[9px] font-mono-code text-zinc-400">5</span></button>
+                        <button type="button" data-scale="penta_major" class="scale-opt-btn w-full px-2 py-1.5 rounded-lg text-left text-[11px] font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-900"><span>Penta Majeur</span><span class="text-[9px] font-mono-code text-zinc-500">5</span></button>
+                        <button type="button" data-scale="nat_minor" class="scale-opt-btn w-full px-2 py-1.5 rounded-lg text-left text-[11px] font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-900"><span>Natuurlijk Mineur</span><span class="text-[9px] font-mono-code text-zinc-500">7</span></button>
+                        <button type="button" data-scale="major" class="scale-opt-btn w-full px-2 py-1.5 rounded-lg text-left text-[11px] font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-900"><span>Volledig Majeur</span><span class="text-[9px] font-mono-code text-zinc-500">7</span></button>
+                        <button type="button" data-scale="dorian" class="scale-opt-btn w-full px-2 py-1.5 rounded-lg text-left text-[11px] font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-900"><span>Dorisch</span><span class="text-[9px] font-mono-code text-zinc-500">7</span></button>
+                        <button type="button" data-scale="mixolydian" class="scale-opt-btn w-full px-2 py-1.5 rounded-lg text-left text-[11px] font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-900"><span>Mixolydisch</span><span class="text-[9px] font-mono-code text-zinc-500">7</span></button>
+                    </div>
+                </div>
+
                 <!-- Lagen: CAGED / Penta / Blues (in Split-View direct in het linker zijpaneel) -->
                 <div id="sideLayersBlock" class="hidden grid grid-cols-3 gap-1">
                     <button type="button" data-layer="caged" class="layer-btn py-1.5 px-1 rounded-lg text-[10px] font-bold border transition active:scale-95 text-center bg-zinc-950 text-zinc-500 border-white/10">CAGED</button>
@@ -460,7 +483,8 @@
                 <div id="sideCagedBlock" class="hidden space-y-1">
                     <div class="flex items-center gap-1">
                         <button type="button" data-caged="ALL" class="caged-btn side-caged-all flex-1 py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-rose-500 text-white border-rose-400">All</button>
-                        <button type="button" class="caged-zones-btn side-zones-btn px-1.5 py-1.5 rounded-lg text-[10px] font-bold border transition active:scale-95 shrink-0 whitespace-nowrap bg-zinc-950 text-zinc-400 border-white/10" aria-pressed="false" title="Eigen kleur per CAGED-vorm (zones in All &amp; kader per box)">Kleuren</button>
+                        <button id="btnBoxZoom" type="button" disabled class="px-1.5 py-1.5 rounded-lg text-[10px] font-bold border transition active:scale-95 shrink-0 whitespace-nowrap bg-zinc-950 text-zinc-500 border-white/10 disabled:opacity-40" aria-pressed="false" title="Zoom in op de actieve CAGED-box">🔍 Box</button>
+                        <button type="button" class="caged-zones-btn side-zones-btn px-1.5 py-1.5 rounded-lg text-[10px] font-bold border transition active:scale-95 shrink-0 whitespace-nowrap bg-zinc-950 text-zinc-400 border-white/10" aria-pressed="false" title="Eigen kleur per CAGED-vorm (zones in All &amp; kader per box)">Kleur</button>
                     </div>
                     <div class="grid grid-cols-5 gap-1">
                         <button type="button" data-caged="C" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">C</button>
@@ -1139,6 +1163,73 @@
             }
         };
 
+        const SCALE_CATALOG = {
+            penta_minor: {
+                id: 'penta_minor',
+                label: 'Penta Mineur',
+                short: 'Penta m',
+                quality: 'minor',
+                penta: [0, 3, 5, 7, 10],
+                blueInterval: 6,
+                triad: [0, 3, 7],
+                chordSuffix: 'm'
+            },
+            penta_major: {
+                id: 'penta_major',
+                label: 'Penta Majeur',
+                short: 'Penta Maj',
+                quality: 'major',
+                penta: [0, 2, 4, 7, 9],
+                blueInterval: 3,
+                triad: [0, 4, 7],
+                chordSuffix: ''
+            },
+            nat_minor: {
+                id: 'nat_minor',
+                label: 'Natuurlijk Mineur',
+                short: 'Mineur (7)',
+                quality: 'minor',
+                penta: [0, 2, 3, 5, 7, 8, 10],
+                blueInterval: 6,
+                triad: [0, 3, 7],
+                chordSuffix: 'm'
+            },
+            major: {
+                id: 'major',
+                label: 'Volledig Majeur',
+                short: 'Majeur (7)',
+                quality: 'major',
+                penta: [0, 2, 4, 5, 7, 9, 11],
+                blueInterval: 3,
+                triad: [0, 4, 7],
+                chordSuffix: ''
+            },
+            dorian: {
+                id: 'dorian',
+                label: 'Dorisch',
+                short: 'Dorisch',
+                quality: 'minor',
+                penta: [0, 2, 3, 5, 7, 9, 10],
+                blueInterval: 6,
+                triad: [0, 3, 7],
+                chordSuffix: 'm'
+            },
+            mixolydian: {
+                id: 'mixolydian',
+                label: 'Mixolydisch',
+                short: 'Mixolydisch',
+                quality: 'major',
+                penta: [0, 2, 4, 5, 7, 9, 10],
+                blueInterval: 3,
+                triad: [0, 4, 7],
+                chordSuffix: ''
+            }
+        };
+
+        function getActiveScaleDef() {
+            return SCALE_CATALOG[state.scaleType] || (state.quality === 'major' ? SCALE_CATALOG.penta_major : SCALE_CATALOG.penta_minor);
+        }
+
         const VOICE_TYPES = [
             {
                 id: 'bass',
@@ -1324,7 +1415,10 @@
             // Schone startweergave: geen grondnoot vooraf gekozen, alleen Penta + Mineur klaar
             root: null,
             quality: 'minor',
+            scaleType: 'penta_minor',
+            scaleMenuOpen: false,
             cagedShape: 'ALL',
+            boxZoom: false,
             showCaged: false,
             showCagedZones: false,
             showCagedBar: false,
@@ -1620,6 +1714,8 @@
         const sideInstLabel = document.getElementById('sideInstLabel');
 
         const fretScroll = document.getElementById('fretScroll');
+        const cagedDragBadge = document.getElementById('cagedDragBadge');
+        const btnFretZoomBadge = document.getElementById('btnFretZoomBadge');
         const fretContainer = document.getElementById('fretContainer');
         const fretboardSvg = document.getElementById('fretboardSvg');
         const bottomDock = document.getElementById('bottomDock');
@@ -1646,6 +1742,12 @@
         const sideLayersBlock = document.getElementById('sideLayersBlock');
         const sideCagedBlock = document.getElementById('sideCagedBlock');
         const sideCagedRootHint = document.getElementById('sideCagedRootHint');
+        const btnBoxZoom = document.getElementById('btnBoxZoom');
+        const btnScaleDropdown = document.getElementById('btnScaleDropdown');
+        const scaleDropdownLabel = document.getElementById('scaleDropdownLabel');
+        const scaleDropdownChevron = document.getElementById('scaleDropdownChevron');
+        const scaleDropdownMenu = document.getElementById('scaleDropdownMenu');
+        const scaleOptBtns = document.querySelectorAll('.scale-opt-btn');
         const sideDispBlock = document.getElementById('sideDispBlock');
         const capoCard = document.getElementById('capoCard');
         const capoHeadRow = document.getElementById('capoHeadRow');
@@ -2960,7 +3062,7 @@
             const now = ctx.currentTime + 0.02;
             const inst = getInst();
             const capo = state.capo || 0;
-            const scaleDef = SCALES[state.quality];
+            const scaleDef = getActiveScaleDef();
             const [rawMinF, rawMaxF] = getBoxFretWindow();
             const minF = Math.max(rawMinF, capo);
             const maxF = Math.max(rawMaxF, minF);
@@ -3056,7 +3158,7 @@
             if (isFullScreenTab()) return;
 
             const inst = getInst();
-            const scaleDef = SCALES[state.quality];
+            const scaleDef = getActiveScaleDef();
             const hasRoot = state.root !== null;
             const capo = state.capo || 0;
             const isStandardGuitar = !inst.isBass && state.tuningId === 'standard';
@@ -3080,6 +3182,17 @@
                 }
             }
 
+            const isZoomed = Boolean(
+                !isHoriz && state.boxZoom && hasRoot && state.cagedShape !== 'ALL' && !state.quizActive && !state.reverseChordActive
+            );
+            const viewStartLine = isZoomed
+                ? Math.max(capo, boxMin <= capo ? capo : Math.max(0, boxMin - 2))
+                : 0;
+            const viewEndLine = isZoomed
+                ? Math.min(NUM_FRETS, Math.max(viewStartLine + 4, boxMax + 1))
+                : NUM_FRETS;
+            const visibleFretCount = Math.max(4, viewEndLine - viewStartLine);
+
             let strGap = inst.isBass ? 56 : 44;
             let fretGap = isHoriz ? 56 : 48;
             let padStart = 46;
@@ -3093,8 +3206,8 @@
                 const availW = Math.max(152, (fretScroll.clientWidth || 184) - 8);
                 const availH = Math.max(300, (fretScroll.clientHeight || 600) - 8);
 
-                // Stabiele rechtermarge: houdt de hals op exact dezelfde breedte bij schakelen All <-> C/A/G/E/D
-                const reserveZoneMargin = Boolean(state.showCagedZones && !state.quizActive && !state.reverseChordActive);
+                // Stabiele rechtermarge: ruimte voor randletters of het ↕-sleephandvat
+                const reserveZoneMargin = Boolean((state.showCagedZones || (hasRoot && state.cagedShape !== 'ALL')) && !state.quizActive && !state.reverseChordActive);
                 woodPad = Math.max(11, Math.min(18, Math.round(availW * 0.065)));
                 padLeft = Math.max(27, Math.min(38, woodPad + 16));
                 padRight = reserveZoneMargin
@@ -3106,17 +3219,19 @@
                 strGap = Math.max(22, Math.min(maxStrGap, maxNeckSpan / Math.max(1, inst.count - 1)));
 
                 padEnd = 10;
-                const prelimFretGap = Math.max(24, Math.min(48, (availH - 46 - padEnd) / NUM_FRETS));
-                baseNoteRadius = Math.max(9.0, Math.min(13.5, Math.min(strGap * 0.43, prelimFretGap * 0.42)));
-                padStart = Math.max(41, Math.min(50, Math.round(baseNoteRadius * 2 + 20)));
-                fretGap = Math.max(24, Math.min(48, (availH - padStart - padEnd) / NUM_FRETS));
-                baseNoteRadius = Math.max(9.0, Math.min(13.5, Math.min(strGap * 0.43, fretGap * 0.42)));
+                const maxFG = isZoomed ? 78 : 48;
+                const maxR = isZoomed ? 16.5 : 13.5;
+                const prelimFretGap = Math.max(24, Math.min(maxFG, (availH - 46 - padEnd) / visibleFretCount));
+                baseNoteRadius = Math.max(9.0, Math.min(maxR, Math.min(strGap * 0.44, prelimFretGap * 0.42)));
+                padStart = Math.max(41, Math.min(54, Math.round(baseNoteRadius * 2 + 20)));
+                fretGap = Math.max(24, Math.min(maxFG, (availH - padStart - padEnd) / visibleFretCount));
+                baseNoteRadius = Math.max(9.0, Math.min(maxR, Math.min(strGap * 0.44, fretGap * 0.42)));
             }
 
             lastRenderedFretGap = fretGap;
 
             const neckSpan = (inst.count - 1) * strGap;
-            const fretSpan = NUM_FRETS * fretGap;
+            const fretSpan = visibleFretCount * fretGap;
 
             const svgW = isHoriz ? (padStart + fretSpan + padEnd) : Math.round(padLeft + neckSpan + padRight);
             const svgH = isHoriz ? (neckSpan + padLeft * 2) : Math.round(padStart + fretSpan + padEnd);
@@ -3127,7 +3242,7 @@
 
             const getStrPos = (visIdx) => padLeft + visIdx * strGap;
             const getFretLinePos = (f) => {
-                if (!isHoriz) return padStart + f * fretGap;
+                if (!isHoriz) return padStart + (f - viewStartLine) * fretGap;
                 return isLH ? (svgW - padStart - f * fretGap) : (padStart + f * fretGap);
             };
             const getNotePos = (visIdx, fret) => {
@@ -3230,7 +3345,7 @@
                 }));
 
                 activeCagedFrame = { bx, by, bw, bh, frameCol };
-                if (state.showCagedZones) {
+                if (state.showCagedZones && isZoomed) {
                     zoneRunsForLabels.push({ shape: state.cagedShape, zc: frameCol, zx: bx, zy: by, zw: bw, zh: bh });
                 }
             }
@@ -3239,6 +3354,7 @@
             const centerS = padLeft + neckSpan / 2;
             const inlayR = isHoriz ? 5.5 : Math.max(3.6, Math.min(5.5, baseNoteRadius * 0.4));
             singleInlays.forEach(f => {
+                if (f <= viewStartLine || f > viewEndLine) return;
                 const mid = (getFretLinePos(f - 1) + getFretLinePos(f)) / 2;
                 fretboardSvg.appendChild(createSvgEl('circle', {
                     cx: isHoriz ? mid : centerS,
@@ -3246,16 +3362,18 @@
                     r: inlayR, fill: 'rgba(255,255,255,0.14)'
                 }));
             });
-            const mid12 = (getFretLinePos(11) + getFretLinePos(12)) / 2;
-            [-strGap * 0.85, strGap * 0.85].forEach(off => {
-                fretboardSvg.appendChild(createSvgEl('circle', {
-                    cx: isHoriz ? mid12 : (centerS + off),
-                    cy: isHoriz ? (centerS + off) : mid12,
-                    r: inlayR, fill: 'rgba(255,255,255,0.18)'
-                }));
-            });
+            if (12 > viewStartLine && 12 <= viewEndLine) {
+                const mid12 = (getFretLinePos(11) + getFretLinePos(12)) / 2;
+                [-strGap * 0.85, strGap * 0.85].forEach(off => {
+                    fretboardSvg.appendChild(createSvgEl('circle', {
+                        cx: isHoriz ? mid12 : (centerS + off),
+                        cy: isHoriz ? (centerS + off) : mid12,
+                        r: inlayR, fill: 'rgba(255,255,255,0.18)'
+                    }));
+                });
+            }
 
-            for (let f = 0; f <= NUM_FRETS; f++) {
+            for (let f = viewStartLine; f <= viewEndLine; f++) {
                 const pos = getFretLinePos(f);
                 const isNut = f === 0;
                 fretboardSvg.appendChild(createSvgEl('line', {
@@ -3267,12 +3385,15 @@
                     'stroke-width': isNut ? (isHoriz ? 5 : 4.2) : 1.6
                 }));
 
-                if (f > 0 && [1, 3, 5, 7, 9, 12, 15].includes(f)) {
+                const showFretNum = isZoomed
+                    ? (f > viewStartLine)
+                    : (f > 0 && [1, 3, 5, 7, 9, 12, 15].includes(f));
+                if (showFretNum) {
                     const mid = (getFretLinePos(f - 1) + pos) / 2;
                     const txt = createSvgEl('text', {
                         x: isHoriz ? mid : Math.max(12, woodX - 3),
                         y: isHoriz ? (svgH - 8) : (mid + 3.5),
-                        fill: f === 12 ? '#e4e4e7' : '#71717a',
+                        fill: f === 12 ? '#e4e4e7' : (isZoomed ? '#a1a1aa' : '#71717a'),
                         'font-size': isHoriz ? '11' : (baseNoteRadius < 11 ? '9.2' : '10'),
                         'font-family': 'JetBrains Mono, monospace',
                         'font-weight': f === 12 ? '700' : '500',
@@ -3285,8 +3406,8 @@
 
             stringOrder.forEach((sIdx, visIdx) => {
                 const sPos = getStrPos(visIdx);
-                const startP = getFretLinePos(0);
-                const endP = getFretLinePos(NUM_FRETS);
+                const startP = getFretLinePos(viewStartLine);
+                const endP = getFretLinePos(viewEndLine);
                 const widthScale = isHoriz ? 1 : Math.max(0.75, Math.min(1, strGap / 40));
                 fretboardSvg.appendChild(createSvgEl('line', {
                     x1: isHoriz ? startP : sPos,
@@ -3332,10 +3453,63 @@
                     'stroke-width': 2.2,
                     opacity: 0.96
                 }));
+
+                // Sleephandvat (↕ verticaal / ↔ horizontaal) om de actieve CAGED-vorm per fret te transponeren
+                if (!isZoomed) {
+                    const dragG = createSvgEl('g', {
+                        id: 'cagedDragHandle',
+                        style: 'cursor: grab; touch-action: none;'
+                    });
+                    if (!isHoriz) {
+                        const hx = Math.min(svgW - 14, woodX + woodW + 1);
+                        const hy = by + bh / 2 - 14;
+                        dragG.appendChild(createSvgEl('rect', {
+                            x: hx - 4, y: hy - 6, width: 22, height: 40, rx: 8,
+                            fill: 'transparent'
+                        }));
+                        dragG.appendChild(createSvgEl('rect', {
+                            x: hx, y: hy, width: 13, height: 28, rx: 6.5,
+                            fill: '#09090b', stroke: frameCol.bright, 'stroke-width': 1.4
+                        }));
+                        const dt = createSvgEl('text', {
+                            x: hx + 6.5, y: hy + 17.5,
+                            fill: frameCol.bright,
+                            'font-size': '10.5',
+                            'font-family': 'JetBrains Mono, monospace',
+                            'font-weight': '800',
+                            'text-anchor': 'middle'
+                        });
+                        dt.textContent = '↕';
+                        dragG.appendChild(dt);
+                    } else {
+                        const hx = bx + bw / 2 - 14;
+                        const hy = Math.min(svgH - 14, woodY + woodH + 2);
+                        dragG.appendChild(createSvgEl('rect', {
+                            x: hx - 6, y: hy - 4, width: 40, height: 22, rx: 8,
+                            fill: 'transparent'
+                        }));
+                        dragG.appendChild(createSvgEl('rect', {
+                            x: hx, y: hy, width: 28, height: 13, rx: 6.5,
+                            fill: '#09090b', stroke: frameCol.bright, 'stroke-width': 1.4
+                        }));
+                        const dt = createSvgEl('text', {
+                            x: hx + 14, y: hy + 10,
+                            fill: frameCol.bright,
+                            'font-size': '10',
+                            'font-family': 'JetBrains Mono, monospace',
+                            'font-weight': '800',
+                            'text-anchor': 'middle'
+                        });
+                        dt.textContent = '↔';
+                        dragG.appendChild(dt);
+                    }
+                    dragG.addEventListener('pointerdown', startCagedFrameDrag);
+                    fretboardSvg.appendChild(dragG);
+                }
             }
 
             // Gedimde regio achter de Capo + blauwe CAPO-klem
-            if (capo > 0) {
+            if (capo > 0 && capo >= viewStartLine) {
                 const pNut = getFretLinePos(0);
                 const pCapo = getFretLinePos(capo);
                 const dimX = isHoriz ? Math.min(pNut, pCapo) : (padLeft - woodPad);
@@ -3459,8 +3633,10 @@
                 }
             }
 
+            const noteStartF = isZoomed ? (viewStartLine === 0 ? 0 : (capo > 0 && viewStartLine === capo ? capo : viewStartLine + 1)) : 0;
+            const noteEndF = isZoomed ? viewEndLine : NUM_FRETS;
             stringOrder.forEach((sIdx, visIdx) => {
-                for (let f = 0; f <= NUM_FRETS; f++) {
+                for (let f = noteStartF; f <= noteEndF; f++) {
                     const behindCapo = capo > 0 && f < capo;
                     const isCapoOpen = capo > 0 && f === capo;
                     const m = inst.midi[sIdx] + f;
@@ -3649,6 +3825,71 @@
                     fretboardSvg.appendChild(g);
                 }
             });
+        }
+
+        let cagedDragState = null;
+
+        function startCagedFrameDrag(e) {
+            if (state.root === null || state.cagedShape === 'ALL') return;
+            e.preventDefault();
+            e.stopPropagation();
+
+            const isHoriz = state.orientation === 'horizontal';
+            const stepPx = Math.max(22, lastRenderedFretGap || 40);
+            const startRoot = state.root;
+            const capo = state.capo || 0;
+
+            cagedDragState = {
+                pointerId: e.pointerId,
+                startCoord: isHoriz ? e.clientX : e.clientY,
+                startRoot,
+                lastDelta: 0,
+                isHoriz,
+                isLH: state.leftHanded,
+                stepPx,
+                capo
+            };
+
+            haptic(12);
+            if (cagedDragBadge) {
+                cagedDragBadge.textContent = `${NOTE_NAMES[state.root]} ${getActiveScaleDef().short} • ${state.cagedShape}-vorm`;
+                cagedDragBadge.classList.remove('hidden');
+            }
+
+            const onMove = (ev) => {
+                if (!cagedDragState || ev.pointerId !== cagedDragState.pointerId) return;
+                ev.preventDefault();
+                const cur = cagedDragState.isHoriz ? ev.clientX : ev.clientY;
+                const rawDiff = cur - cagedDragState.startCoord;
+                const dir = (cagedDragState.isHoriz && cagedDragState.isLH) ? -1 : 1;
+                const delta = Math.round((rawDiff * dir) / cagedDragState.stepPx);
+                if (delta === cagedDragState.lastDelta) return;
+
+                cagedDragState.lastDelta = delta;
+                const nextRoot = ((cagedDragState.startRoot + delta) % 12 + 12) % 12;
+                if (nextRoot !== state.root) {
+                    state.root = nextRoot;
+                    haptic(8);
+                    if (cagedDragBadge) {
+                        cagedDragBadge.textContent = `${NOTE_NAMES[state.root]} ${getActiveScaleDef().short} • ${state.cagedShape}-vorm`;
+                    }
+                    updateUI();
+                }
+            };
+
+            const onEnd = (ev) => {
+                if (!cagedDragState || ev.pointerId !== cagedDragState.pointerId) return;
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onEnd);
+                window.removeEventListener('pointercancel', onEnd);
+                cagedDragState = null;
+                if (cagedDragBadge) cagedDragBadge.classList.add('hidden');
+                haptic(10);
+            };
+
+            window.addEventListener('pointermove', onMove, { passive: false });
+            window.addEventListener('pointerup', onEnd);
+            window.addEventListener('pointercancel', onEnd);
         }
 
         function scrollToActiveBox() {
@@ -4202,7 +4443,7 @@
             }
 
             state.inspectedNote = { stringIdx, fret: effectiveFret, midi: effectiveMidi };
-            const scaleDef = SCALES[state.quality];
+            const scaleDef = getActiveScaleDef();
             let fretLabel;
             if (capo > 0) {
                 const relFret = effectiveFret - capo;
@@ -4845,7 +5086,7 @@
                         pitchStatus.textContent = `${cents > 0 ? '+' : ''}${cents}c`;
                         pitchStatus.className = 'text-[10px] font-mono-code text-zinc-400 hidden sm:inline';
                     } else {
-                        const scaleDef = SCALES[state.quality];
+                        const scaleDef = getActiveScaleDef();
                         const iv = (pc - state.root + 12) % 12;
                         if (iv === 0) {
                             pitchStatus.textContent = 'Grondnoot!';
@@ -8662,7 +8903,7 @@
 
         function updateUI() {
             const inst = getInst();
-            const scaleDef = SCALES[state.quality];
+            const scaleDef = getActiveScaleDef();
             const hasRoot = state.root !== null;
             const keyName = hasRoot ? `${NOTE_NAMES[state.root]} ${scaleDef.label}` : 'Mek-Ef Gtar';
             const shapeLabel = state.cagedShape === 'ALL'
@@ -8887,6 +9128,40 @@
                 const showHint = !hasRoot && (state.showCagedZones || state.cagedShape !== 'ALL');
                 sideCagedRootHint.classList.toggle('hidden', !showHint);
             }
+
+            // Focus-Zoom knop & zwevende reset-pill synchroniseren
+            const canBoxZoom = Boolean(hasRoot && state.cagedShape !== 'ALL' && state.orientation === 'vertical' && !state.quizActive && !state.reverseChordActive);
+            if (!canBoxZoom && state.boxZoom) {
+                state.boxZoom = false;
+            }
+            if (btnBoxZoom) {
+                btnBoxZoom.disabled = !canBoxZoom;
+                btnBoxZoom.setAttribute('aria-pressed', state.boxZoom ? 'true' : 'false');
+                btnBoxZoom.className = 'px-1.5 py-1.5 rounded-lg text-[10px] font-bold border transition active:scale-95 shrink-0 whitespace-nowrap disabled:opacity-40 ' + (
+                    state.boxZoom
+                        ? 'bg-sky-500/25 text-sky-200 border-sky-400/60 shadow-sm shadow-sky-500/20'
+                        : 'bg-zinc-950 text-zinc-300 border-white/10 hover:text-white'
+                );
+            }
+            if (btnFretZoomBadge) {
+                btnFretZoomBadge.classList.toggle('hidden', !(state.boxZoom && canBoxZoom && !isFullScreen));
+            }
+
+            // Ladder-dropdown synchroniseren
+            if (scaleDropdownLabel) {
+                scaleDropdownLabel.textContent = scaleDef.label;
+            }
+            if (scaleDropdownMenu && scaleDropdownChevron && btnScaleDropdown) {
+                scaleDropdownMenu.classList.toggle('hidden', !state.scaleMenuOpen);
+                scaleDropdownChevron.style.transform = state.scaleMenuOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+                btnScaleDropdown.setAttribute('aria-expanded', state.scaleMenuOpen ? 'true' : 'false');
+            }
+            scaleOptBtns.forEach(opt => {
+                const active = opt.dataset.scale === state.scaleType;
+                opt.className = 'scale-opt-btn w-full px-2 py-1.5 rounded-lg text-left text-[11px] font-semibold flex items-center justify-between transition ' + (
+                    active ? 'bg-sky-500/20 text-sky-200 border border-sky-400/35' : 'text-zinc-300 hover:bg-zinc-900 border border-transparent'
+                );
+            });
 
             tabBtns.forEach(b => {
                 const active = b.dataset.tab === state.activeTab;
@@ -9542,8 +9817,53 @@
             syncSongTransportUI();
         });
 
-        btnMinor.addEventListener('click', () => { haptic(10); state.quality = 'minor'; updateUI(); scrollToActiveBox(); });
-        btnMajor.addEventListener('click', () => { haptic(10); state.quality = 'major'; updateUI(); scrollToActiveBox(); });
+        btnMinor.addEventListener('click', () => {
+            haptic(10);
+            state.quality = 'minor';
+            if (state.scaleType === 'penta_major') state.scaleType = 'penta_minor';
+            else if (state.scaleType === 'major' || state.scaleType === 'mixolydian') state.scaleType = 'nat_minor';
+            updateUI();
+            scrollToActiveBox();
+        });
+        btnMajor.addEventListener('click', () => {
+            haptic(10);
+            state.quality = 'major';
+            if (state.scaleType === 'penta_minor') state.scaleType = 'penta_major';
+            else if (state.scaleType === 'nat_minor' || state.scaleType === 'dorian') state.scaleType = 'major';
+            updateUI();
+            scrollToActiveBox();
+        });
+
+        if (btnScaleDropdown) {
+            btnScaleDropdown.addEventListener('click', () => {
+                haptic(8);
+                state.scaleMenuOpen = !state.scaleMenuOpen;
+                updateUI();
+            });
+        }
+        scaleOptBtns.forEach(opt => {
+            opt.addEventListener('click', () => {
+                haptic(10);
+                const id = opt.dataset.scale;
+                if (SCALE_CATALOG[id]) {
+                    state.scaleType = id;
+                    state.quality = SCALE_CATALOG[id].quality;
+                    state.showPenta = true;
+                    state.scaleMenuOpen = false;
+                    updateUI();
+                    scrollToActiveBox();
+                }
+            });
+        });
+
+        function toggleBoxZoom() {
+            if (state.root === null || state.cagedShape === 'ALL') return;
+            haptic(10);
+            state.boxZoom = !state.boxZoom;
+            updateUI();
+        }
+        if (btnBoxZoom) btnBoxZoom.addEventListener('click', toggleBoxZoom);
+        if (btnFretZoomBadge) btnFretZoomBadge.addEventListener('click', toggleBoxZoom);
 
         dispBtns.forEach(b => {
             b.addEventListener('click', () => { haptic(8); state.display = b.dataset.disp; updateUI(); });
