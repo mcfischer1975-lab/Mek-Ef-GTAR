@@ -1,0 +1,628 @@
+#!/usr/bin/env python3
+"""
+Patch-script voor Mek-Ef Gtar — Stap 2 v2
+(Helder afgerond CAGED-kader achter Capo-klem, optionele CAGED-kleuren & kleurzones met
+stabiele halsbreedte, randletter bij losse boxen, betere kleurscheiding E/G & voorcheck).
+Draait bovenop index-stap1-v2.html (of jouw met Stap 1 bijgewerkte index.html).
+Gebruik lokaal: python patch_stap2-v2.py [pad/naar/index.html] [pad/naar/output.html]
+"""
+import sys
+import shutil
+from pathlib import Path
+
+
+def replace_exact(src: str, old: str, new: str, label: str, count: int = 1) -> str:
+    found = src.count(old)
+    if found != count:
+        raise RuntimeError(f"Anker '{label}' verwachtte {count} match(es), maar vond er {found}.")
+    return src.replace(old, new, count)
+
+
+def apply_stap2(html: str) -> str:
+    # ==========================================================
+    # VOORCHECK: Controleer of Stap 1 aanwezig is & Stap 2 nog niet gedraaid is
+    # ==========================================================
+    if 'id="sidePanel"' not in html or 'id="sideCagedBlock"' not in html:
+        raise SystemExit(
+            "Fout: Stap 1 (Split-View zijpaneel) is niet gevonden in dit bestand. "
+            "Draai eerst patch_stap1-v2.py op je originele index.html voordat je Stap 2 uitvoert."
+        )
+    if 'const CAGED_ZONE_COLORS' in html:
+        raise SystemExit(
+            "Let op: Stap 2 is al toegepast op dit bestand. "
+            "Gebruik je Stap 1-bestand (index-stap1-v2.html) als invoer om Stap 2 v2 schoon toe te passen."
+        )
+
+    # ==========================================================
+    # 1. HTML: Compacte Kleuren-toggle in horizontale CAGED-balk, linker zijpaneel & Opties
+    # ==========================================================
+    old_quick_caged = """                    <button data-caged="D" type="button" class="caged-btn quick-caged-btn w-7 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">D</button>
+                </div>"""
+
+    new_quick_caged = """                    <button data-caged="D" type="button" class="caged-btn quick-caged-btn w-7 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-400 border border-white/10 shrink-0">D</button>
+                    <button type="button" class="caged-zones-btn quick-zones-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition active:scale-95 shrink-0 whitespace-nowrap bg-zinc-950 text-zinc-400 border-white/10" aria-pressed="false" title="Eigen kleur per CAGED-vorm (zones in All &amp; kader per box)">Kleuren</button>
+                </div>"""
+    html = replace_exact(html, old_quick_caged, new_quick_caged, "quickBar Kleuren button")
+
+    old_side_caged = """                <!-- CAGED-posities: 1 brede All-knop + daaronder C A G E D op één rij -->
+                <div id="sideCagedBlock" class="hidden space-y-1">
+                    <button type="button" data-caged="ALL" class="caged-btn side-caged-all w-full py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-rose-500 text-white border-rose-400">All</button>
+                    <div class="grid grid-cols-5 gap-1">
+                        <button type="button" data-caged="C" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">C</button>
+                        <button type="button" data-caged="A" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">A</button>
+                        <button type="button" data-caged="G" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">G</button>
+                        <button type="button" data-caged="E" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">E</button>
+                        <button type="button" data-caged="D" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">D</button>
+                    </div>
+                </div>"""
+
+    new_side_caged = """                <!-- CAGED-posities: brede All-knop + compacte Kleuren-schakelaar, daaronder C A G E D op één rij -->
+                <div id="sideCagedBlock" class="hidden space-y-1">
+                    <div class="flex items-center gap-1">
+                        <button type="button" data-caged="ALL" class="caged-btn side-caged-all flex-1 py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-rose-500 text-white border-rose-400">All</button>
+                        <button type="button" class="caged-zones-btn side-zones-btn px-1.5 py-1.5 rounded-lg text-[10px] font-bold border transition active:scale-95 shrink-0 whitespace-nowrap bg-zinc-950 text-zinc-400 border-white/10" aria-pressed="false" title="Eigen kleur per CAGED-vorm (zones in All &amp; kader per box)">Kleuren</button>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1">
+                        <button type="button" data-caged="C" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">C</button>
+                        <button type="button" data-caged="A" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">A</button>
+                        <button type="button" data-caged="G" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">G</button>
+                        <button type="button" data-caged="E" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">E</button>
+                        <button type="button" data-caged="D" class="caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 bg-zinc-900 text-zinc-400 border-white/10">D</button>
+                    </div>
+                    <div id="sideCagedRootHint" class="hidden text-[9.5px] font-medium text-amber-300/90 text-center leading-tight pt-0.5">Kies eerst een grondnoot ↓</div>
+                </div>"""
+    html = replace_exact(html, old_side_caged, new_side_caged, "sidePanel All + Kleuren + root hint")
+
+    old_opt_caged_row = """                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">CAGED-balk &amp; boxen</div>
+                                <div class="text-[10px] text-zinc-500">Extra C-A-G-E-D balk in liggende stand (verticaal altijd in zijpaneel)</div>
+                            </div>
+                            <button id="optToggleCagedBar" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0">Uit</button>
+                        </div>"""
+
+    new_opt_caged_row = """                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">CAGED-kleuren</div>
+                                <div class="text-[10px] text-zinc-500">Eigen kleur per CAGED-vorm (zones in All &amp; kader per box)</div>
+                            </div>
+                            <button id="optToggleCagedZones" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0">Uit</button>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-semibold text-zinc-200">CAGED-balk &amp; boxen</div>
+                                <div class="text-[10px] text-zinc-500">Extra C-A-G-E-D balk in liggende stand (verticaal altijd in zijpaneel)</div>
+                            </div>
+                            <button id="optToggleCagedBar" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0">Uit</button>
+                        </div>"""
+    html = replace_exact(html, old_opt_caged_row, new_opt_caged_row, "Opties CAGED-kleuren toggle")
+
+    # ==========================================================
+    # 2. JS: CAGED_ZONE_COLORS (AMOLED-contrast + los van Penta/Capo/Blues)
+    # ==========================================================
+    old_caged_defs_end = """            G: {
+                boxName: 'Box 5',
+                anchorOffsetMinor: 10,
+                anchorOffsetMajor: 9,
+                desc: 'De brug terug naar Box 1 — ligt over de brede G-vorm en ideaal voor blues-slides.'
+            }
+        };"""
+
+    new_caged_defs_end = """            G: {
+                boxName: 'Box 5',
+                anchorOffsetMinor: 10,
+                anchorOffsetMajor: 9,
+                desc: 'De brug terug naar Box 1 — ligt over de brede G-vorm en ideaal voor blues-slides.'
+            }
+        };
+
+        // Rustige, hoog-contrast AMOLED-kleuren voor de 5 CAGED-vormen
+        // (Teal voor E en Oranje voor G blijven helder gescheiden van Penta-blauw, Capo-blauw en Blues-geel)
+        const CAGED_ZONE_COLORS = {
+            E: {
+                accent: '#2dd4bf',
+                bright: '#5eead4',
+                btnIdle: 'bg-teal-500/15 text-teal-200 border-teal-400/50',
+                btnActive: 'bg-teal-400 text-black border-teal-200'
+            },
+            D: {
+                accent: '#a78bfa',
+                bright: '#c4b5fd',
+                btnIdle: 'bg-violet-500/15 text-violet-200 border-violet-400/50',
+                btnActive: 'bg-violet-500 text-white border-violet-300'
+            },
+            C: {
+                accent: '#34d399',
+                bright: '#6ee7b7',
+                btnIdle: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/50',
+                btnActive: 'bg-emerald-500 text-black border-emerald-300'
+            },
+            A: {
+                accent: '#e879f9',
+                bright: '#f0abfc',
+                btnIdle: 'bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-400/50',
+                btnActive: 'bg-fuchsia-500 text-black border-fuchsia-300'
+            },
+            G: {
+                accent: '#fb923c',
+                bright: '#fdba74',
+                btnIdle: 'bg-orange-500/15 text-orange-200 border-orange-400/50',
+                btnActive: 'bg-orange-500 text-black border-orange-300'
+            }
+        };"""
+    html = replace_exact(html, old_caged_defs_end, new_caged_defs_end, "CAGED_ZONE_COLORS")
+
+    # ==========================================================
+    # 3. JS: state.showCagedZones (standaard rustig uit) + prefs opslag
+    # ==========================================================
+    html = replace_exact(
+        html,
+        "            showCaged: false,\n            showCagedBar: false,",
+        "            showCaged: false,\n            showCagedZones: false,\n            showCagedBar: false,",
+        "state.showCagedZones default false",
+    )
+    html = replace_exact(
+        html,
+        "'showCagedBar', 'showCoachBanner', 'songAiUseSearch'",
+        "'showCagedBar', 'showCagedZones', 'showCoachBanner', 'songAiUseSearch'",
+        "loadSavedPrefs allow showCagedZones",
+    )
+    html = replace_exact(
+        html,
+        "                    showCagedBar: Boolean(state.showCagedBar),",
+        "                    showCagedBar: Boolean(state.showCagedBar),\n                    showCagedZones: Boolean(state.showCagedZones),",
+        "savePrefs showCagedZones",
+    )
+
+    # ==========================================================
+    # 4. JS: DOM refs voor Kleuren-knoppen & lege-root hint
+    # ==========================================================
+    html = replace_exact(
+        html,
+        "        const optToggleCagedBar = document.getElementById('optToggleCagedBar');",
+        "        const optToggleCagedZones = document.getElementById('optToggleCagedZones');\n        const optToggleCagedBar = document.getElementById('optToggleCagedBar');",
+        "DOM ref optToggleCagedZones",
+    )
+    html = replace_exact(
+        html,
+        "        const sideCagedBlock = document.getElementById('sideCagedBlock');",
+        "        const sideCagedBlock = document.getElementById('sideCagedBlock');\n        const sideCagedRootHint = document.getElementById('sideCagedRootHint');",
+        "DOM ref sideCagedRootHint",
+    )
+    html = replace_exact(
+        html,
+        "        const cagedBtns = document.querySelectorAll('.caged-btn');",
+        "        const cagedBtns = document.querySelectorAll('.caged-btn');\n        const cagedZonesBtns = document.querySelectorAll('.caged-zones-btn');",
+        "DOM ref cagedZonesBtns",
+    )
+
+    # ==========================================================
+    # 5. JS: CAGED kleurzones-helper + halo-marge + z-volgorde achter Capo-klem
+    # ==========================================================
+    old_box_helper = """        function getBoxFretWindow() {
+            const capo = state.capo || 0;
+            if (state.root === null || state.cagedShape === 'ALL') return [capo, NUM_FRETS];
+            const def = CAGED_DEFS[state.cagedShape];
+            const inst = getInst();
+            const refLowPc = ((inst.midi[1] - 5) % 12 + 12) % 12;
+            const baseRootFret = (state.root - refLowPc + 12) % 12;
+            const offset = state.quality === 'minor' ? def.anchorOffsetMinor : def.anchorOffsetMajor;
+            let start = (baseRootFret + offset + 12) % 12;
+            if (start === 0 && state.cagedShape !== 'E' && state.cagedShape !== 'G') {
+                start = 12;
+            }
+            if (capo > 0 && start < capo && (start + 12) <= NUM_FRETS) {
+                start += 12;
+            }
+            const minF = Math.max(capo, start - 1);
+            const maxF = Math.min(NUM_FRETS, Math.max(minF + 3, start + 3));
+            return [minF, maxF];
+        }"""
+
+    new_box_helper = """        function getBoxFretWindow() {
+            const capo = state.capo || 0;
+            if (state.root === null || state.cagedShape === 'ALL') return [capo, NUM_FRETS];
+            const def = CAGED_DEFS[state.cagedShape];
+            const inst = getInst();
+            const refLowPc = ((inst.midi[1] - 5) % 12 + 12) % 12;
+            const baseRootFret = (state.root - refLowPc + 12) % 12;
+            const offset = state.quality === 'minor' ? def.anchorOffsetMinor : def.anchorOffsetMajor;
+            let start = (baseRootFret + offset + 12) % 12;
+            if (start === 0 && state.cagedShape !== 'E' && state.cagedShape !== 'G') {
+                start = 12;
+            }
+            if (capo > 0 && start < capo && (start + 12) <= NUM_FRETS) {
+                start += 12;
+            }
+            const minF = Math.max(capo, start - 1);
+            const maxF = Math.min(NUM_FRETS, Math.max(minF + 3, start + 3));
+            return [minF, maxF];
+        }
+
+        function getCagedZoneForFret(fret, baseRootFret, quality) {
+            const rel = ((fret - baseRootFret) % 12 + 12) % 12;
+            if (quality === 'minor') {
+                if (rel < 2) return 'E';
+                if (rel < 5) return 'D';
+                if (rel < 7) return 'C';
+                if (rel < 10) return 'A';
+                return 'G';
+            }
+            if (rel < 2) return 'E';
+            if (rel < 4) return 'D';
+            if (rel < 7) return 'C';
+            if (rel < 9) return 'A';
+            return 'G';
+        }
+
+        function getCagedZoneRuns() {
+            if (state.root === null) return [];
+            const inst = getInst();
+            const capo = state.capo || 0;
+            const refLowPc = ((inst.midi[1] - 5) % 12 + 12) % 12;
+            const baseRootFret = (state.root - refLowPc + 12) % 12;
+            const startF = capo > 0 ? Math.min(NUM_FRETS + 1, capo + 1) : 1;
+            const runs = [];
+            for (let f = startF; f <= NUM_FRETS; f++) {
+                const shape = getCagedZoneForFret(f, baseRootFret, state.quality);
+                if (runs.length > 0 && runs[runs.length - 1].shape === shape) {
+                    runs[runs.length - 1].end = f;
+                } else {
+                    runs.push({ shape, start: f, end: f });
+                }
+            }
+            return runs;
+        }"""
+    html = replace_exact(html, old_box_helper, new_box_helper, "CAGED zone run helpers")
+
+    # Reserve clean right margin (stable width across All <-> single box, no halo clipping) & horizontal top margin
+    old_pad_block = """            let padStart = 46;
+            let padEnd = 26;
+            let padLeft = 36;
+            let padRight = 36;
+            let woodPad = 18;
+            let baseNoteRadius = 13.5;
+
+            if (!isHoriz) {
+                const availW = Math.max(152, (fretScroll.clientWidth || 184) - 8);
+                const availH = Math.max(300, (fretScroll.clientHeight || 600) - 8);
+
+                woodPad = Math.max(11, Math.min(18, Math.round(availW * 0.065)));
+                padLeft = Math.max(27, Math.min(38, woodPad + 16));
+                padRight = Math.max(14, Math.min(34, woodPad + 4));"""
+
+    new_pad_block = """            let padStart = 46;
+            let padEnd = 26;
+            let padLeft = isHoriz ? 38 : 36;
+            let padRight = isHoriz ? 38 : 36;
+            let woodPad = 18;
+            let baseNoteRadius = 13.5;
+
+            if (!isHoriz) {
+                const availW = Math.max(152, (fretScroll.clientWidth || 184) - 8);
+                const availH = Math.max(300, (fretScroll.clientHeight || 600) - 8);
+
+                // Stabiele rechtermarge: houdt de hals op exact dezelfde breedte bij schakelen All <-> C/A/G/E/D
+                const reserveZoneMargin = Boolean(state.showCagedZones && !state.quizActive && !state.reverseChordActive);
+                woodPad = Math.max(11, Math.min(18, Math.round(availW * 0.065)));
+                padLeft = Math.max(27, Math.min(38, woodPad + 16));
+                padRight = reserveZoneMargin
+                    ? Math.max(24, Math.min(36, woodPad + 14))
+                    : Math.max(17, Math.min(34, woodPad + 6));"""
+    html = replace_exact(html, old_pad_block, new_pad_block, "renderFretboard stable margins for halo & labels")
+
+    # Replace old weak dashed box with zone background / active box background + store frame params for overlay
+    old_box_draw = """            if (hasRoot && state.cagedShape !== 'ALL') {
+                const fStart = Math.max(capo, boxMin);
+                const fEnd = Math.min(NUM_FRETS, boxMax);
+                const startLineFret = fStart <= capo ? capo : (fStart - 1);
+                const pA = getFretLinePos(Math.max(0, startLineFret));
+                const pB = getFretLinePos(fEnd);
+                const bx = isHoriz ? Math.min(pA, pB) : (padLeft - woodPad);
+                const by = isHoriz ? (padLeft - woodPad) : Math.min(pA, pB);
+                const bw = isHoriz ? Math.abs(pB - pA) : (neckSpan + woodPad * 2);
+                const bh = isHoriz ? (neckSpan + woodPad * 2) : Math.abs(pB - pA);
+
+                fretboardSvg.appendChild(createSvgEl('rect', {
+                    x: bx, y: by, width: bw, height: bh, rx: 6,
+                    fill: 'rgba(244, 63, 94, 0.08)',
+                    stroke: 'rgba(244, 63, 94, 0.35)',
+                    'stroke-width': 1.2,
+                    'stroke-dasharray': '4 4'
+                }));
+            }"""
+
+    new_box_draw = """            let activeCagedFrame = null;
+            const showAllZonesOnNeck = Boolean(
+                hasRoot && state.cagedShape === 'ALL' && state.showCagedZones && !state.quizActive && !state.reverseChordActive
+            );
+            const showSingleCagedFrame = Boolean(
+                hasRoot && state.cagedShape !== 'ALL' && !state.quizActive && !state.reverseChordActive
+            );
+
+            // Optionele kleurzones per CAGED-vorm in All (rustige AMOLED-tint + strakke zijbalk + randletter)
+            const zoneRunsForLabels = [];
+            if (showAllZonesOnNeck) {
+                const runs = getCagedZoneRuns();
+                runs.forEach(run => {
+                    const zc = CAGED_ZONE_COLORS[run.shape] || CAGED_ZONE_COLORS.E;
+                    const pA = getFretLinePos(run.start - 1);
+                    const pB = getFretLinePos(run.end);
+                    const zx = isHoriz ? Math.min(pA, pB) : woodX;
+                    const zy = isHoriz ? woodY : Math.min(pA, pB);
+                    const zw = isHoriz ? Math.abs(pB - pA) : woodW;
+                    const zh = isHoriz ? woodH : Math.abs(pB - pA);
+
+                    fretboardSvg.appendChild(createSvgEl('rect', {
+                        x: zx + 1, y: zy + 1,
+                        width: Math.max(2, zw - 2), height: Math.max(2, zh - 2),
+                        rx: 6,
+                        fill: zc.accent, 'fill-opacity': 0.13,
+                        stroke: zc.accent, 'stroke-opacity': 0.28, 'stroke-width': 1
+                    }));
+
+                    // Gekleurde accentbalk langs de vrije buitenrand (rechts verticaal, boven horizontaal)
+                    if (!isHoriz) {
+                        fretboardSvg.appendChild(createSvgEl('rect', {
+                            x: woodX + woodW - 3, y: zy + 2,
+                            width: 3, height: Math.max(4, zh - 4), rx: 1.5,
+                            fill: zc.accent, opacity: 0.88
+                        }));
+                    } else {
+                        fretboardSvg.appendChild(createSvgEl('rect', {
+                            x: zx + 2, y: woodY,
+                            width: Math.max(4, zw - 4), height: 3, rx: 1.5,
+                            fill: zc.accent, opacity: 0.88
+                        }));
+                    }
+
+                    zoneRunsForLabels.push({ shape: run.shape, zc, zx, zy, zw, zh });
+                });
+            }
+
+            // Zachte achtergrond-tint voor een geselecteerde losse CAGED-box (kader komt boven snaren/frets, onder Capo)
+            if (showSingleCagedFrame) {
+                const fStart = Math.max(capo, boxMin);
+                const fEnd = Math.min(NUM_FRETS, boxMax);
+                const startLineFret = fStart <= capo ? capo : (fStart - 1);
+                const pA = getFretLinePos(Math.max(0, startLineFret));
+                const pB = getFretLinePos(fEnd);
+                const bx = isHoriz ? Math.min(pA, pB) : woodX;
+                const by = isHoriz ? woodY : Math.min(pA, pB);
+                const bw = isHoriz ? Math.abs(pB - pA) : woodW;
+                const bh = isHoriz ? woodH : Math.abs(pB - pA);
+
+                const frameCol = state.showCagedZones && CAGED_ZONE_COLORS[state.cagedShape]
+                    ? CAGED_ZONE_COLORS[state.cagedShape]
+                    : { accent: '#f43f5e', bright: '#fda4af' };
+
+                fretboardSvg.appendChild(createSvgEl('rect', {
+                    x: bx + 1, y: by + 1,
+                    width: Math.max(2, bw - 2), height: Math.max(2, bh - 2),
+                    rx: 8,
+                    fill: frameCol.accent, 'fill-opacity': 0.13
+                }));
+
+                activeCagedFrame = { bx, by, bw, bh, frameCol };
+                if (state.showCagedZones) {
+                    zoneRunsForLabels.push({ shape: state.cagedShape, zc: frameCol, zx: bx, zy: by, zw: bw, zh: bh });
+                }
+            }"""
+    html = replace_exact(html, old_box_draw, new_box_draw, "renderFretboard CAGED zones & active frame fill")
+
+    # Render activeCagedFrame right BEFORE Capo block (so Capo clamp & pill stay crisply on top),
+    # and make horizontal Capo pill 14px tall for clean +2.25px clearance above halo.
+    old_capo_start = """            // Gedimde regio achter de Capo + blauwe CAPO-klem
+            if (capo > 0) {"""
+
+    new_capo_start = """            // Helder, lichtgevend afgerond CAGED-kader rond de actieve box
+            // (boven snaren en frets, maar achter de Capo-klem zodat de capo altijd scherp blijft)
+            if (activeCagedFrame) {
+                const { bx, by, bw, bh, frameCol } = activeCagedFrame;
+                fretboardSvg.appendChild(createSvgEl('rect', {
+                    x: bx - 0.5, y: by - 0.5,
+                    width: bw + 1, height: bh + 1,
+                    rx: 10,
+                    fill: 'none',
+                    stroke: frameCol.accent,
+                    'stroke-width': 4.5,
+                    opacity: 0.28
+                }));
+                fretboardSvg.appendChild(createSvgEl('rect', {
+                    x: bx, y: by,
+                    width: bw, height: bh,
+                    rx: 9,
+                    fill: 'none',
+                    stroke: frameCol.bright,
+                    'stroke-width': 2.2,
+                    opacity: 0.96
+                }));
+            }
+
+            // Gedimde regio achter de Capo + blauwe CAPO-klem
+            if (capo > 0) {"""
+    html = replace_exact(html, old_capo_start, new_capo_start, "renderFretboard activeCagedFrame before Capo")
+
+    html = replace_exact(
+        html,
+        "                const pillH = isHoriz ? 15 : 13.5;",
+        "                const pillH = isHoriz ? 14 : 13.5;",
+        "horizontal Capo pill height clearance",
+    )
+
+    # Render discrete edge letters right after Capo (outside wood, never overlaps notes/strings)
+    old_before_caged_poly = """            const cagedPoints = [];
+            if (hasRoot && state.showCaged && !state.quizActive) {"""
+
+    new_before_caged_poly = """            // Discrete C/A/G/E/D randlabels voor kleurzones in All en losse boxen met Kleuren aan
+            if (zoneRunsForLabels.length > 0) {
+                const capoPillCenterX = (isHoriz && capo > 0)
+                    ? Math.max(4, Math.min(svgW - 58, getFretLinePos(capo) - 27)) + 27
+                    : null;
+                zoneRunsForLabels.forEach(z => {
+                    if (!isHoriz) {
+                        const t = createSvgEl('text', {
+                            x: woodX + woodW + 8,
+                            y: z.zy + z.zh / 2 + 3.2,
+                            fill: z.zc.bright,
+                            'font-size': baseNoteRadius < 11 ? '8.5' : '9.5',
+                            'font-family': 'JetBrains Mono, monospace',
+                            'font-weight': '800',
+                            'text-anchor': 'middle',
+                            opacity: 0.94
+                        });
+                        t.textContent = z.shape;
+                        fretboardSvg.appendChild(t);
+                    } else {
+                        const lx = z.zx + z.zw / 2;
+                        if (capoPillCenterX !== null && Math.abs(lx - capoPillCenterX) < 34) return;
+                        const t = createSvgEl('text', {
+                            x: lx,
+                            y: Math.max(11, woodY - 6),
+                            fill: z.zc.bright,
+                            'font-size': '9.5',
+                            'font-family': 'JetBrains Mono, monospace',
+                            'font-weight': '800',
+                            'text-anchor': 'middle',
+                            opacity: 0.94
+                        });
+                        t.textContent = z.shape;
+                        fretboardSvg.appendChild(t);
+                    }
+                });
+            }
+
+            const cagedPoints = [];
+            if (hasRoot && state.showCaged && !state.quizActive) {"""
+    html = replace_exact(html, old_before_caged_poly, new_before_caged_poly, "renderFretboard zone edge labels")
+
+    # Slightly softer dim outside active box (0.20 instead of 0.24) for cleaner contrast on AMOLED
+    html = replace_exact(
+        html,
+        "                    let opacity = inBox ? 1 : 0.24;",
+        "                    let opacity = inBox ? 1 : 0.20;",
+        "dim outside box opacity",
+    )
+
+    # ==========================================================
+    # 6. JS: updateUI() synchronisatie voor Kleuren-knoppen, gekleurde CAGED-knoppen & lege-root feedback
+    # ==========================================================
+    html = replace_exact(
+        html,
+        "            styleOptionToggle(optToggleCagedBar, state.showCagedBar, 'bg-rose-500/20 text-rose-300 border-rose-500/45');",
+        "            styleOptionToggle(optToggleCagedZones, state.showCagedZones, 'bg-teal-500/20 text-teal-200 border-teal-400/50');\n            styleOptionToggle(optToggleCagedBar, state.showCagedBar, 'bg-rose-500/20 text-rose-300 border-rose-500/45');",
+        "updateUI optToggleCagedZones sync",
+    )
+
+    old_caged_btns_ui = """            cagedBtns.forEach(b => {
+                const active = b.dataset.caged === state.cagedShape;
+                const tone = active ? 'bg-rose-500 text-white border-rose-400' : 'bg-zinc-900 text-zinc-400 border-white/10';
+                if (b.classList.contains('side-caged-all')) {
+                    b.className = 'caged-btn side-caged-all w-full py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 ' + tone;
+                } else if (b.classList.contains('side-caged-box')) {
+                    b.className = 'caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 text-center ' + tone;
+                } else {
+                    b.className = 'caged-btn quick-caged-btn ' + (b.dataset.caged === 'ALL' ? 'px-2' : 'w-7') + ' py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0 ' + tone;
+                }
+            });"""
+
+    new_caged_btns_ui = """            cagedBtns.forEach(b => {
+                const code = b.dataset.caged;
+                const active = code === state.cagedShape;
+                const zc = (state.showCagedZones && code !== 'ALL') ? CAGED_ZONE_COLORS[code] : null;
+                let tone;
+                if (zc) {
+                    tone = active ? zc.btnActive : zc.btnIdle;
+                } else {
+                    tone = active ? 'bg-rose-500 text-white border-rose-400' : 'bg-zinc-900 text-zinc-400 border-white/10';
+                }
+                if (b.classList.contains('side-caged-all')) {
+                    b.className = 'caged-btn side-caged-all flex-1 py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 ' + tone;
+                } else if (b.classList.contains('side-caged-box')) {
+                    b.className = 'caged-btn side-caged-box py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-95 text-center ' + tone;
+                } else {
+                    b.className = 'caged-btn quick-caged-btn ' + (code === 'ALL' ? 'px-2' : 'w-7') + ' py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 shrink-0 ' + tone;
+                }
+            });
+
+            cagedZonesBtns.forEach(btn => {
+                const on = Boolean(state.showCagedZones);
+                const isSide = btn.classList.contains('side-zones-btn');
+                const dimCls = !hasRoot ? ' opacity-70' : '';
+                const base = isSide
+                    ? 'caged-zones-btn side-zones-btn px-1.5 py-1.5 rounded-lg text-[10px] font-bold border transition active:scale-95 shrink-0 whitespace-nowrap '
+                    : 'caged-zones-btn quick-zones-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition active:scale-95 shrink-0 whitespace-nowrap ';
+                btn.className = base + (on
+                    ? 'bg-teal-500/20 text-teal-200 border-teal-400/55 shadow-sm shadow-teal-500/15'
+                    : 'bg-zinc-950 text-zinc-400 border-white/10 hover:text-zinc-200') + dimCls;
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.title = hasRoot
+                    ? 'Eigen kleur per CAGED-vorm (zones in All & kader per box)'
+                    : 'Kies eerst een grondnoot om de CAGED-kleuren op de hals te zien';
+            });
+
+            if (sideCagedRootHint) {
+                const showHint = !hasRoot && (state.showCagedZones || state.cagedShape !== 'ALL');
+                sideCagedRootHint.classList.toggle('hidden', !showHint);
+            }"""
+    html = replace_exact(html, old_caged_btns_ui, new_caged_btns_ui, "updateUI cagedBtns & cagedZonesBtns")
+
+    # ==========================================================
+    # 7. JS: Event listeners voor Kleuren-schakelaars (zijpaneel, quickBar & Opties)
+    # ==========================================================
+    old_caged_listeners = """        cagedBtns.forEach(b => {
+            b.addEventListener('click', () => {
+                haptic(10);
+                state.cagedShape = b.dataset.caged;
+                updateUI();
+                scrollToActiveBox();
+            });
+        });"""
+
+    new_caged_listeners = """        cagedBtns.forEach(b => {
+            b.addEventListener('click', () => {
+                haptic(10);
+                state.cagedShape = b.dataset.caged;
+                updateUI();
+                scrollToActiveBox();
+            });
+        });
+
+        function toggleCagedZones() {
+            haptic(8);
+            state.showCagedZones = !state.showCagedZones;
+            updateUI();
+        }
+        cagedZonesBtns.forEach(btn => {
+            btn.addEventListener('click', toggleCagedZones);
+        });
+        if (optToggleCagedZones) {
+            optToggleCagedZones.addEventListener('click', toggleCagedZones);
+        }"""
+    html = replace_exact(html, old_caged_listeners, new_caged_listeners, "cagedZonesBtns listeners")
+
+    return html
+
+
+def main():
+    in_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("index.html")
+    out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else in_path
+
+    if not in_path.exists():
+        raise SystemExit(f"Bestand niet gevonden: {in_path}")
+
+    original = in_path.read_text(encoding="utf-8")
+    patched = apply_stap2(original)
+
+    if out_path.resolve() == in_path.resolve():
+        bak_path = in_path.with_suffix(in_path.suffix + ".bak")
+        shutil.copy2(in_path, bak_path)
+        print(f"Backup opgeslagen: {bak_path}")
+
+    out_path.write_text(patched, encoding="utf-8")
+    print(f"Klaar! Geschreven naar: {out_path} ({len(patched):,} tekens)")
+
+
+if __name__ == "__main__":
+    main()
