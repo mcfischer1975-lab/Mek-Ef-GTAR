@@ -351,7 +351,7 @@
                     <span class="text-xs leading-none">‹</span>
                 </button>
             </div>
-            <div id="sidePanelBody" class="flex-1 overflow-y-auto fret-scroll px-2 py-2 space-y-2"></div>
+            <div id="sidePanelBody" class="flex-1 overflow-y-auto fret-scroll px-2 py-1.5 space-y-1.5"></div>
         </aside>
 
         <!-- Slank verticaal rand-lipje wanneer linker zijpaneel dicht is -->
@@ -442,7 +442,7 @@
             <!-- ==========================================
                  TAB 1: HALS (Verhuist automatisch naar #sidePanelBody in verticale Split-View)
                  ========================================== -->
-            <div id="tab-structure" class="tab-panel space-y-2">
+            <div id="tab-structure" class="tab-panel space-y-1.5">
                 <!-- Mineur / Majeur + (in horizontaal) ▶ Akkoord / ▶ Ladder -->
                 <div id="structTopRow" class="flex flex-wrap items-center justify-between gap-2">
                     <div id="structQualWrap" class="flex bg-zinc-950 p-0.5 rounded-xl border border-white/10">
@@ -3193,12 +3193,15 @@
                 : NUM_FRETS;
             const visibleFretCount = Math.max(4, viewEndLine - viewStartLine);
 
+            const capoAtZoomTop = Boolean(isZoomed && capo > 0 && capo === viewStartLine);
+
             let strGap = inst.isBass ? 56 : 44;
             let fretGap = isHoriz ? 56 : 48;
             let padStart = 46;
             let padEnd = 26;
             let padLeft = isHoriz ? 38 : 36;
             let padRight = isHoriz ? 38 : 36;
+            let padBottomHoriz = 52; // Ruimte onder horizontale hals voor zowel fretnummers als ↔-sleephandvat
             let woodPad = 18;
             let baseNoteRadius = 13.5;
 
@@ -3221,11 +3224,17 @@
                 padEnd = 10;
                 const maxFG = isZoomed ? 78 : 48;
                 const maxR = isZoomed ? 16.5 : 13.5;
-                const prelimFretGap = Math.max(24, Math.min(maxFG, (availH - 46 - padEnd) / visibleFretCount));
+                const prelimFretGap = Math.max(24, Math.min(maxFG, (availH - (capoAtZoomTop ? 60 : 46) - padEnd) / visibleFretCount));
                 baseNoteRadius = Math.max(9.0, Math.min(maxR, Math.min(strGap * 0.44, prelimFretGap * 0.42)));
-                padStart = Math.max(41, Math.min(54, Math.round(baseNoteRadius * 2 + 20)));
+                padStart = capoAtZoomTop
+                    ? Math.max(56, Math.min(68, Math.round(29 + baseNoteRadius + 13)))
+                    : Math.max(41, Math.min(54, Math.round(baseNoteRadius * 2 + 20)));
                 fretGap = Math.max(24, Math.min(maxFG, (availH - padStart - padEnd) / visibleFretCount));
                 baseNoteRadius = Math.max(9.0, Math.min(maxR, Math.min(strGap * 0.44, fretGap * 0.42)));
+                if (capoAtZoomTop) {
+                    padStart = Math.max(56, Math.min(68, Math.round(29 + baseNoteRadius + 13)));
+                    fretGap = Math.max(24, Math.min(maxFG, (availH - padStart - padEnd) / visibleFretCount));
+                }
             }
 
             lastRenderedFretGap = fretGap;
@@ -3234,7 +3243,7 @@
             const fretSpan = visibleFretCount * fretGap;
 
             const svgW = isHoriz ? (padStart + fretSpan + padEnd) : Math.round(padLeft + neckSpan + padRight);
-            const svgH = isHoriz ? (neckSpan + padLeft * 2) : Math.round(padStart + fretSpan + padEnd);
+            const svgH = isHoriz ? (padLeft + neckSpan + padBottomHoriz) : Math.round(padStart + fretSpan + padEnd);
 
             fretboardSvg.setAttribute('width', svgW);
             fretboardSvg.setAttribute('height', svgH);
@@ -3392,7 +3401,7 @@
                     const mid = (getFretLinePos(f - 1) + pos) / 2;
                     const txt = createSvgEl('text', {
                         x: isHoriz ? mid : Math.max(12, woodX - 3),
-                        y: isHoriz ? (svgH - 8) : (mid + 3.5),
+                        y: isHoriz ? (woodY + woodH + 13) : (mid + 3.5),
                         fill: f === 12 ? '#e4e4e7' : (isZoomed ? '#a1a1aa' : '#71717a'),
                         'font-size': isHoriz ? '11' : (baseNoteRadius < 11 ? '9.2' : '10'),
                         'font-family': 'JetBrains Mono, monospace',
@@ -3420,7 +3429,7 @@
 
                 const lbl = createSvgEl('text', {
                     x: isHoriz ? (isLH ? svgW - 10 : 10) : sPos,
-                    y: isHoriz ? (sPos + 4) : 11,
+                    y: isHoriz ? (sPos + 4) : (capoAtZoomTop ? 10 : 11),
                     fill: capo > 0 ? '#38bdf8' : '#a1a1aa',
                     'font-size': isHoriz ? '11' : (baseNoteRadius < 11 ? '9.5' : '10.5'),
                     'font-family': 'JetBrains Mono, monospace',
@@ -3483,7 +3492,7 @@
                         dragG.appendChild(dt);
                     } else {
                         const hx = bx + bw / 2 - 14;
-                        const hy = Math.min(svgH - 14, woodY + woodH + 2);
+                        const hy = Math.min(svgH - 15, woodY + woodH + 18);
                         dragG.appendChild(createSvgEl('rect', {
                             x: hx - 6, y: hy - 4, width: 40, height: 22, rx: 8,
                             fill: 'transparent'
@@ -3512,15 +3521,26 @@
             if (capo > 0 && capo >= viewStartLine) {
                 const pNut = getFretLinePos(0);
                 const pCapo = getFretLinePos(capo);
-                const dimX = isHoriz ? Math.min(pNut, pCapo) : (padLeft - woodPad);
-                const dimY = isHoriz ? (padLeft - woodPad) : Math.min(pNut, pCapo);
-                const dimW = isHoriz ? Math.abs(pCapo - pNut) : (neckSpan + woodPad * 2);
-                const dimH = isHoriz ? (neckSpan + woodPad * 2) : Math.abs(pCapo - pNut);
-
-                fretboardSvg.appendChild(createSvgEl('rect', {
-                    x: dimX, y: dimY, width: dimW, height: dimH, rx: 6,
-                    fill: 'rgba(2, 6, 23, 0.58)'
-                }));
+                if (isHoriz) {
+                    const dimX = Math.min(pNut, pCapo);
+                    const dimW = Math.abs(pCapo - pNut);
+                    if (dimW > 1) {
+                        fretboardSvg.appendChild(createSvgEl('rect', {
+                            x: dimX, y: padLeft - woodPad, width: dimW, height: neckSpan + woodPad * 2, rx: 6,
+                            fill: 'rgba(2, 6, 23, 0.58)'
+                        }));
+                    }
+                } else if (capo > viewStartLine) {
+                    // Alleen het zichtbare hout boven de capo dimmen (nooit boven padStart / snaarnamen uit)
+                    const dimY = Math.max(woodY, Math.min(pNut, pCapo));
+                    const dimH = Math.max(0, pCapo - dimY);
+                    if (dimH > 1) {
+                        fretboardSvg.appendChild(createSvgEl('rect', {
+                            x: padLeft - woodPad, y: dimY, width: neckSpan + woodPad * 2, height: dimH, rx: 6,
+                            fill: 'rgba(2, 6, 23, 0.58)'
+                        }));
+                    }
+                }
 
                 const clampOver = isHoriz ? 4 : 3;
                 const clampBarX = isHoriz ? (isLH ? pCapo : pCapo - 8) : (padLeft - woodPad - clampOver);
@@ -3533,7 +3553,7 @@
                     fill: '#0ea5e9', stroke: '#7dd3fc', 'stroke-width': 1.4
                 }));
 
-                // Compact CAPO X pill-label op een vrije plek zonder overlap met capo-open bolletjes
+                // Compact CAPO X pill-label op een vrije plek zonder overlap met capo-open bolletjes of snaarnamen
                 const pillW = isHoriz ? 54 : 48;
                 const pillH = isHoriz ? 14 : 13.5;
                 const pillX = isHoriz
@@ -3542,6 +3562,9 @@
                 let pillY;
                 if (isHoriz) {
                     pillY = 1;
+                } else if (capoAtZoomTop) {
+                    // In Focus-Zoom met Capo bovenaan: strak tussen snaarnamen (y=10) en capo-open bolletjes
+                    pillY = 14;
                 } else if (capo === 1) {
                     // Bij Capo 1 is het gebied boven de topkam 100% vrij van bolletjes
                     pillY = Math.max(15, padStart - pillH - 5);
@@ -3838,12 +3861,43 @@
             const stepPx = Math.max(22, lastRenderedFretGap || 40);
             const startRoot = state.root;
             const capo = state.capo || 0;
+            const shape = state.cagedShape;
+            const def = CAGED_DEFS[shape];
+            const inst = getInst();
+            const refLowPc = ((inst.midi[1] - 5) % 12 + 12) % 12;
+            const baseRootFret = (startRoot - refLowPc + 12) % 12;
+            const offset = state.quality === 'minor' ? def.anchorOffsetMinor : def.anchorOffsetMajor;
+
+            let startAnchor = (baseRootFret + offset + 12) % 12;
+            if (startAnchor === 0 && shape !== 'E' && shape !== 'G') {
+                startAnchor = 12;
+            }
+            if (capo > 0 && startAnchor < capo && (startAnchor + 12) <= NUM_FRETS) {
+                startAnchor += 12;
+            }
+
+            // Harde anker-grenzen zodat het kader nooit achter de Capo schuift of onverwacht verspringt via % 12
+            const minAnchor = capo > 0 ? capo : ((shape === 'E' || shape === 'G') ? 0 : 1);
+            const maxAnchor = capo > 0
+                ? Math.min(NUM_FRETS, capo + 11)
+                : ((shape === 'E' || shape === 'G') ? 11 : 12);
+            const effectiveStartAnchor = Math.max(minAnchor, Math.min(maxAnchor, startAnchor));
+
+            // Vang de pointer op het vaste <svg>-element zodat hertekenen van de hals de sleep-sessie niet afbreekt
+            try {
+                if (fretboardSvg && fretboardSvg.setPointerCapture) {
+                    fretboardSvg.setPointerCapture(e.pointerId);
+                }
+            } catch (_) {}
 
             cagedDragState = {
                 pointerId: e.pointerId,
                 startCoord: isHoriz ? e.clientX : e.clientY,
                 startRoot,
-                lastDelta: 0,
+                startAnchor: effectiveStartAnchor,
+                minAnchor,
+                maxAnchor,
+                lastClampedDelta: 0,
                 isHoriz,
                 isLH: state.leftHanded,
                 stepPx,
@@ -3852,7 +3906,7 @@
 
             haptic(12);
             if (cagedDragBadge) {
-                cagedDragBadge.textContent = `${NOTE_NAMES[state.root]} ${getActiveScaleDef().short} • ${state.cagedShape}-vorm`;
+                cagedDragBadge.textContent = `${NOTE_NAMES[state.root]} ${getActiveScaleDef().short} • ${shape}-vorm`;
                 cagedDragBadge.classList.remove('hidden');
             }
 
@@ -3862,11 +3916,16 @@
                 const cur = cagedDragState.isHoriz ? ev.clientX : ev.clientY;
                 const rawDiff = cur - cagedDragState.startCoord;
                 const dir = (cagedDragState.isHoriz && cagedDragState.isLH) ? -1 : 1;
-                const delta = Math.round((rawDiff * dir) / cagedDragState.stepPx);
-                if (delta === cagedDragState.lastDelta) return;
+                const rawDelta = Math.round((rawDiff * dir) / cagedDragState.stepPx);
+                const targetAnchor = Math.max(
+                    cagedDragState.minAnchor,
+                    Math.min(cagedDragState.maxAnchor, cagedDragState.startAnchor + rawDelta)
+                );
+                const clampedDelta = targetAnchor - cagedDragState.startAnchor;
+                if (clampedDelta === cagedDragState.lastClampedDelta) return;
 
-                cagedDragState.lastDelta = delta;
-                const nextRoot = ((cagedDragState.startRoot + delta) % 12 + 12) % 12;
+                cagedDragState.lastClampedDelta = clampedDelta;
+                const nextRoot = ((cagedDragState.startRoot + clampedDelta) % 12 + 12) % 12;
                 if (nextRoot !== state.root) {
                     state.root = nextRoot;
                     haptic(8);
@@ -3878,10 +3937,17 @@
             };
 
             const onEnd = (ev) => {
-                if (!cagedDragState || ev.pointerId !== cagedDragState.pointerId) return;
+                if (!cagedDragState || (ev && ev.pointerId !== undefined && ev.pointerId !== cagedDragState.pointerId)) return;
+                const pid = cagedDragState.pointerId;
                 window.removeEventListener('pointermove', onMove);
                 window.removeEventListener('pointerup', onEnd);
                 window.removeEventListener('pointercancel', onEnd);
+                window.removeEventListener('blur', onEnd);
+                try {
+                    if (fretboardSvg && fretboardSvg.hasPointerCapture && fretboardSvg.hasPointerCapture(pid)) {
+                        fretboardSvg.releasePointerCapture(pid);
+                    }
+                } catch (_) {}
                 cagedDragState = null;
                 if (cagedDragBadge) cagedDragBadge.classList.add('hidden');
                 haptic(10);
@@ -3890,6 +3956,7 @@
             window.addEventListener('pointermove', onMove, { passive: false });
             window.addEventListener('pointerup', onEnd);
             window.addEventListener('pointercancel', onEnd);
+            window.addEventListener('blur', onEnd);
         }
 
         function scrollToActiveBox() {
@@ -6977,9 +7044,10 @@
 
         function getAppContextSummary() {
             const inst = getInst();
+            const activeScale = getActiveScaleDef();
             const keyName = state.root !== null
-                ? `${NOTE_NAMES[state.root]} ${SCALES[state.quality].label}`
-                : `Nog geen grondnoot gekozen (${SCALES[state.quality].label} staat klaar)`;
+                ? `${NOTE_NAMES[state.root]} ${activeScale.label}`
+                : `Nog geen grondnoot gekozen (${activeScale.label} staat klaar)`;
             const shape = state.cagedShape === 'ALL'
                 ? 'Hele hals'
                 : `${state.cagedShape}-vorm (${CAGED_DEFS[state.cagedShape].boxName})`;
@@ -7023,8 +7091,9 @@
 
         function updateAiContextUI() {
             const inst = getInst();
+            const activeScale = getActiveScaleDef();
             const hasRoot = state.root !== null;
-            const keyName = hasRoot ? `${NOTE_NAMES[state.root]} ${SCALES[state.quality].label}` : `Penta ${SCALES[state.quality].label}`;
+            const keyName = hasRoot ? `${NOTE_NAMES[state.root]} ${activeScale.label}` : activeScale.label;
             const hasKey = Boolean(state.aiApiKey);
             aiKeyDot.classList.toggle('hidden', !hasKey);
             btnAiKeyClear.classList.toggle('hidden', !hasKey);
@@ -8934,6 +9003,7 @@
                 if (tabStructure.parentElement !== sidePanelBody) {
                     sidePanelBody.appendChild(tabStructure);
                 }
+                tabStructure.className = 'tab-panel space-y-1.5';
                 if (structPlayRow && structPlayRow.parentElement !== tabStructure) {
                     tabStructure.insertBefore(structPlayRow, capoCard);
                 }
@@ -8960,6 +9030,7 @@
                 if (tabStructure.parentElement !== drawerBody) {
                     drawerBody.insertBefore(tabStructure, drawerBody.firstChild);
                 }
+                tabStructure.className = 'tab-panel space-y-2';
                 if (structPlayRow && structHorizPlaySlot && structPlayRow.parentElement !== structHorizPlaySlot) {
                     structHorizPlaySlot.appendChild(structPlayRow);
                 }
@@ -9036,7 +9107,7 @@
                 const capoPart = state.capo > 0 ? ` • Capo ${state.capo}` : '';
                 headerSubtitle.textContent = hasRoot
                     ? `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'}${tuningPart} • ${shapeLabel}${capoPart}`
-                    : `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'}${tuningPart} • Penta ${scaleDef.label}${capoPart} • Kies een noot`;
+                    : `${lhPart}${inst.isBass ? 'Bas (4)' : 'Gitaar (6)'}${tuningPart} • ${scaleDef.label}${capoPart} • Kies een noot`;
             }
 
             // Opties-toggles synchroniseren
@@ -9065,7 +9136,7 @@
             updateReopenPills();
 
             if (!hasRoot) {
-                coachText.innerHTML = `Kies hieronder een <span class="text-sky-400 font-semibold">grondnoot</span> (of tik op een fret) om <span class="text-sky-400 font-semibold">Penta ${scaleDef.label}</span> op de hals te zien.`;
+                coachText.innerHTML = `Kies hieronder een <span class="text-sky-400 font-semibold">grondnoot</span> (of tik op een fret) om <span class="text-sky-400 font-semibold">${scaleDef.label}</span> op de hals te zien.`;
             } else if (state.cagedShape === 'ALL') {
                 coachText.innerHTML = `<span class="text-white font-semibold">${keyName}</span> over de hele hals — zet <span class="text-rose-400 font-semibold">CAGED</span> of <span class="text-amber-400 font-semibold">Blues</span> aan voor extra lagen.`;
             } else {
@@ -9076,6 +9147,7 @@
             btnStrum.disabled = !hasRoot;
             btnPlayScale.disabled = !hasRoot;
 
+            const isPentatonicScale = scaleDef.penta.length <= 5;
             layerBtns.forEach(btn => {
                 const l = btn.dataset.layer;
                 const isSide = !btn.id;
@@ -9084,7 +9156,10 @@
                     : 'layer-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition active:scale-95 ';
                 let activeCls = 'bg-zinc-950 text-zinc-500 border-white/10';
                 if (l === 'caged' && state.showCaged) activeCls = 'bg-rose-500/20 text-rose-300 border-rose-500/45';
-                else if (l === 'penta' && state.showPenta) activeCls = 'bg-sky-500/20 text-sky-300 border-sky-500/45';
+                else if (l === 'penta') {
+                    btn.textContent = isPentatonicScale ? 'Penta' : 'Ladder';
+                    if (state.showPenta) activeCls = 'bg-sky-500/20 text-sky-300 border-sky-500/45';
+                }
                 else if (l === 'blues' && state.showBlues) activeCls = 'bg-amber-500/20 text-amber-300 border-amber-500/45';
                 btn.className = base + activeCls;
             });
@@ -9835,12 +9910,21 @@
         });
 
         if (btnScaleDropdown) {
-            btnScaleDropdown.addEventListener('click', () => {
+            btnScaleDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
                 haptic(8);
                 state.scaleMenuOpen = !state.scaleMenuOpen;
                 updateUI();
             });
         }
+        document.addEventListener('pointerdown', (e) => {
+            if (!state.scaleMenuOpen) return;
+            const wrap = document.getElementById('scaleDropdownWrap');
+            if (wrap && !wrap.contains(e.target)) {
+                state.scaleMenuOpen = false;
+                updateUI();
+            }
+        });
         scaleOptBtns.forEach(opt => {
             opt.addEventListener('click', () => {
                 haptic(10);
