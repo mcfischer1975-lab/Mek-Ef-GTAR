@@ -340,7 +340,7 @@
          ========================================== -->
     <div id="workspace" class="flex-1 min-h-0 flex relative overflow-hidden bg-black">
         <!-- Uitschuifbaar linker zijpaneel (~47% op 360px in verticale Hals-stand) -->
-        <aside id="sidePanel" class="hidden w-[47%] min-w-[166px] max-w-[238px] shrink-0 glass-panel border-r border-white/10 flex-col min-h-0 z-10">
+        <aside id="sidePanel" class="hidden w-[47%] min-w-[166px] max-w-[238px] md:max-w-[264px] shrink-0 glass-panel border-r border-white/10 flex-col min-h-0 z-10">
             <div class="px-2 py-1.5 border-b border-white/10 flex items-center justify-between gap-1 shrink-0 bg-zinc-950/75">
                 <button id="btnSideInst" type="button" class="px-1.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-[10px] font-semibold text-zinc-200 flex items-center gap-1 active:scale-95 transition shrink-0 whitespace-nowrap" title="Wissel snel tussen Gitaar en Bas">
                     <span id="sideInstLabel">Gitaar</span>
@@ -1616,6 +1616,10 @@
 
         function isSplitView() {
             return state.activeTab === 'structure' && state.orientation === 'vertical';
+        }
+
+        function isTabletViewport() {
+            return window.innerWidth >= 700 && Math.min(window.innerWidth, window.innerHeight) >= 560;
         }
 
         // ==========================================
@@ -3193,6 +3197,7 @@
                 : NUM_FRETS;
             const visibleFretCount = Math.max(4, viewEndLine - viewStartLine);
 
+            const isTablet = isTabletViewport();
             const capoAtZoomTop = Boolean(isZoomed && capo > 0 && capo === viewStartLine);
 
             let strGap = inst.isBass ? 56 : 44;
@@ -3211,30 +3216,44 @@
 
                 // Stabiele rechtermarge: ruimte voor randletters of het ↕-sleephandvat
                 const reserveZoneMargin = Boolean((state.showCagedZones || (hasRoot && state.cagedShape !== 'ALL')) && !state.quizActive && !state.reverseChordActive);
-                woodPad = Math.max(11, Math.min(18, Math.round(availW * 0.065)));
-                padLeft = Math.max(27, Math.min(38, woodPad + 16));
+                woodPad = Math.max(11, Math.min(isTablet ? 24 : 18, Math.round(availW * (isTablet ? 0.055 : 0.065))));
+                padLeft = Math.max(27, Math.min(isTablet ? 48 : 38, woodPad + (isTablet ? 20 : 16)));
                 padRight = reserveZoneMargin
-                    ? Math.max(24, Math.min(36, woodPad + 14))
-                    : Math.max(17, Math.min(34, woodPad + 6));
+                    ? Math.max(24, Math.min(isTablet ? 46 : 36, woodPad + (isTablet ? 19 : 14)))
+                    : Math.max(17, Math.min(isTablet ? 40 : 34, woodPad + (isTablet ? 10 : 6)));
 
                 const maxNeckSpan = Math.max(84, availW - padLeft - padRight);
-                const maxStrGap = inst.isBass ? 56 : 44;
+                const maxStrGap = isTablet ? (inst.isBass ? 80 : 64) : (inst.isBass ? 56 : 44);
                 strGap = Math.max(22, Math.min(maxStrGap, maxNeckSpan / Math.max(1, inst.count - 1)));
 
-                padEnd = 10;
-                const maxFG = isZoomed ? 78 : 48;
-                const maxR = isZoomed ? 16.5 : 13.5;
-                const prelimFretGap = Math.max(24, Math.min(maxFG, (availH - (capoAtZoomTop ? 60 : 46) - padEnd) / visibleFretCount));
+                padEnd = isTablet ? 14 : 10;
+                const maxFG = isTablet ? (isZoomed ? 112 : 68) : (isZoomed ? 78 : 48);
+                const maxR = isTablet ? (isZoomed ? 23.0 : 19.5) : (isZoomed ? 16.5 : 13.5);
+                const prelimTop = capoAtZoomTop ? (isTablet ? 74 : 60) : (isTablet ? 56 : 46);
+                const prelimFretGap = Math.max(24, Math.min(maxFG, (availH - prelimTop - padEnd) / visibleFretCount));
                 baseNoteRadius = Math.max(9.0, Math.min(maxR, Math.min(strGap * 0.44, prelimFretGap * 0.42)));
                 padStart = capoAtZoomTop
-                    ? Math.max(56, Math.min(68, Math.round(29 + baseNoteRadius + 13)))
-                    : Math.max(41, Math.min(54, Math.round(baseNoteRadius * 2 + 20)));
+                    ? Math.max(56, Math.min(isTablet ? 90 : 68, Math.round((isTablet ? 38 : 29) + baseNoteRadius + (isTablet ? 15 : 13))))
+                    : Math.max(41, Math.min(isTablet ? 68 : 54, Math.round(baseNoteRadius * 2 + (isTablet ? 24 : 20))));
                 fretGap = Math.max(24, Math.min(maxFG, (availH - padStart - padEnd) / visibleFretCount));
                 baseNoteRadius = Math.max(9.0, Math.min(maxR, Math.min(strGap * 0.44, fretGap * 0.42)));
                 if (capoAtZoomTop) {
-                    padStart = Math.max(56, Math.min(68, Math.round(29 + baseNoteRadius + 13)));
+                    padStart = Math.max(56, Math.min(isTablet ? 90 : 68, Math.round((isTablet ? 38 : 29) + baseNoteRadius + (isTablet ? 15 : 13))));
                     fretGap = Math.max(24, Math.min(maxFG, (availH - padStart - padEnd) / visibleFretCount));
                 }
+            } else if (isTablet) {
+                // Tablet liggende hals: schaalt vloeiend mee op breedte en hoogte (past in 1 blik op 10-11 inch)
+                const availW = Math.max(760, (fretScroll.clientWidth || 1024) - 20);
+                const availH = Math.max(280, (fretScroll.clientHeight || 420) - 12);
+                fretGap = Math.max(56, Math.min(76, (availW - 96) / NUM_FRETS));
+                const maxStrH = inst.isBass ? 78 : 60;
+                strGap = Math.max(inst.isBass ? 56 : 44, Math.min(maxStrH, (availH - 116) / Math.max(1, inst.count - 1)));
+                baseNoteRadius = Math.max(13.5, Math.min(19.5, Math.min(strGap * 0.42, fretGap * 0.37)));
+                woodPad = Math.max(18, Math.min(26, Math.round(baseNoteRadius + 6)));
+                padLeft = woodPad + 26;
+                padBottomHoriz = woodPad + 38;
+                padStart = Math.max(48, Math.round(baseNoteRadius * 2 + 28));
+                padEnd = 28;
             }
 
             lastRenderedFretGap = fretGap;
@@ -3242,8 +3261,8 @@
             const neckSpan = (inst.count - 1) * strGap;
             const fretSpan = visibleFretCount * fretGap;
 
-            const svgW = isHoriz ? (padStart + fretSpan + padEnd) : Math.round(padLeft + neckSpan + padRight);
-            const svgH = isHoriz ? (padLeft + neckSpan + padBottomHoriz) : Math.round(padStart + fretSpan + padEnd);
+            const svgW = isHoriz ? Math.round(padStart + fretSpan + padEnd) : Math.round(padLeft + neckSpan + padRight);
+            const svgH = isHoriz ? Math.round(padLeft + neckSpan + padBottomHoriz) : Math.round(padStart + fretSpan + padEnd);
 
             fretboardSvg.setAttribute('width', svgW);
             fretboardSvg.setAttribute('height', svgH);
@@ -3260,10 +3279,14 @@
                 if (capo > 0 && fret === capo) {
                     const pCapoLine = getFretLinePos(capo);
                     const dirToNut = isHoriz ? (isLH ? 1 : -1) : -1;
-                    fPos = pCapoLine + dirToNut * (isHoriz ? 9 : Math.min(9, fretGap * 0.28));
+                    const capoOff = isTablet ? Math.min(13, fretGap * 0.28) : (isHoriz ? 9 : Math.min(9, fretGap * 0.28));
+                    fPos = pCapoLine + dirToNut * capoOff;
                 } else if (fret === 0) {
-                    if (!isHoriz) fPos = padStart - Math.max(14, Math.round(baseNoteRadius + 4.5));
-                    else fPos = isLH ? (svgW - padStart + 18) : (padStart - 18);
+                    if (!isHoriz) fPos = padStart - Math.max(14, Math.round(baseNoteRadius + (isTablet ? 6 : 4.5)));
+                    else {
+                        const openOff = isTablet ? Math.round(baseNoteRadius + 6) : 18;
+                        fPos = isLH ? (svgW - padStart + openOff) : (padStart - openOff);
+                    }
                 } else {
                     const pPrev = getFretLinePos(fret - 1);
                     const pCurr = getFretLinePos(fret);
@@ -3361,7 +3384,7 @@
 
             const singleInlays = [3, 5, 7, 9, 15];
             const centerS = padLeft + neckSpan / 2;
-            const inlayR = isHoriz ? 5.5 : Math.max(3.6, Math.min(5.5, baseNoteRadius * 0.4));
+            const inlayR = isTablet ? Math.max(5.5, Math.min(8, baseNoteRadius * 0.38)) : (isHoriz ? 5.5 : Math.max(3.6, Math.min(5.5, baseNoteRadius * 0.4)));
             singleInlays.forEach(f => {
                 if (f <= viewStartLine || f > viewEndLine) return;
                 const mid = (getFretLinePos(f - 1) + getFretLinePos(f)) / 2;
@@ -3400,10 +3423,10 @@
                 if (showFretNum) {
                     const mid = (getFretLinePos(f - 1) + pos) / 2;
                     const txt = createSvgEl('text', {
-                        x: isHoriz ? mid : Math.max(12, woodX - 3),
-                        y: isHoriz ? (woodY + woodH + 13) : (mid + 3.5),
+                        x: isHoriz ? mid : Math.max(12, woodX - (isTablet ? 6 : 3)),
+                        y: isHoriz ? (woodY + woodH + (isTablet ? 15 : 13)) : (mid + (isTablet ? 4.2 : 3.5)),
                         fill: f === 12 ? '#e4e4e7' : (isZoomed ? '#a1a1aa' : '#71717a'),
-                        'font-size': isHoriz ? '11' : (baseNoteRadius < 11 ? '9.2' : '10'),
+                        'font-size': isTablet ? '12.5' : (isHoriz ? '11' : (baseNoteRadius < 11 ? '9.2' : '10')),
                         'font-family': 'JetBrains Mono, monospace',
                         'font-weight': f === 12 ? '700' : '500',
                         'text-anchor': isHoriz ? 'middle' : 'end'
@@ -3417,7 +3440,9 @@
                 const sPos = getStrPos(visIdx);
                 const startP = getFretLinePos(viewStartLine);
                 const endP = getFretLinePos(viewEndLine);
-                const widthScale = isHoriz ? 1 : Math.max(0.75, Math.min(1, strGap / 40));
+                const widthScale = isHoriz
+                    ? (isTablet ? 1.18 : 1)
+                    : Math.max(0.75, Math.min(isTablet ? 1.25 : 1, strGap / 40));
                 fretboardSvg.appendChild(createSvgEl('line', {
                     x1: isHoriz ? startP : sPos,
                     y1: isHoriz ? sPos : startP,
@@ -3428,10 +3453,10 @@
                 }));
 
                 const lbl = createSvgEl('text', {
-                    x: isHoriz ? (isLH ? svgW - 10 : 10) : sPos,
-                    y: isHoriz ? (sPos + 4) : (capoAtZoomTop ? 10 : 11),
+                    x: isHoriz ? (isLH ? svgW - (isTablet ? 12 : 10) : (isTablet ? 12 : 10)) : sPos,
+                    y: isHoriz ? (sPos + 4.5) : (capoAtZoomTop ? (isTablet ? 12 : 10) : (isTablet ? 13 : 11)),
                     fill: capo > 0 ? '#38bdf8' : '#a1a1aa',
-                    'font-size': isHoriz ? '11' : (baseNoteRadius < 11 ? '9.5' : '10.5'),
+                    'font-size': isTablet ? '13' : (isHoriz ? '11' : (baseNoteRadius < 11 ? '9.5' : '10.5')),
                     'font-family': 'JetBrains Mono, monospace',
                     'font-weight': '700',
                     'text-anchor': 'middle'
@@ -3470,20 +3495,22 @@
                         style: 'cursor: grab; touch-action: none;'
                     });
                     if (!isHoriz) {
-                        const hx = Math.min(svgW - 14, woodX + woodW + 1);
-                        const hy = by + bh / 2 - 14;
+                        const hw = isTablet ? 16 : 13;
+                        const hh = isTablet ? 34 : 28;
+                        const hx = Math.min(svgW - hw - 1, woodX + woodW + (isTablet ? 2 : 1));
+                        const hy = by + bh / 2 - hh / 2;
                         dragG.appendChild(createSvgEl('rect', {
-                            x: hx - 4, y: hy - 6, width: 22, height: 40, rx: 8,
+                            x: hx - 6, y: hy - 8, width: hw + 12, height: hh + 16, rx: 8,
                             fill: 'transparent'
                         }));
                         dragG.appendChild(createSvgEl('rect', {
-                            x: hx, y: hy, width: 13, height: 28, rx: 6.5,
-                            fill: '#09090b', stroke: frameCol.bright, 'stroke-width': 1.4
+                            x: hx, y: hy, width: hw, height: hh, rx: hw / 2,
+                            fill: '#09090b', stroke: frameCol.bright, 'stroke-width': 1.5
                         }));
                         const dt = createSvgEl('text', {
-                            x: hx + 6.5, y: hy + 17.5,
+                            x: hx + hw / 2, y: hy + hh * 0.63,
                             fill: frameCol.bright,
-                            'font-size': '10.5',
+                            'font-size': isTablet ? '12.5' : '10.5',
                             'font-family': 'JetBrains Mono, monospace',
                             'font-weight': '800',
                             'text-anchor': 'middle'
@@ -3491,20 +3518,22 @@
                         dt.textContent = '↕';
                         dragG.appendChild(dt);
                     } else {
-                        const hx = bx + bw / 2 - 14;
-                        const hy = Math.min(svgH - 15, woodY + woodH + 18);
+                        const hw = isTablet ? 34 : 28;
+                        const hh = isTablet ? 16 : 13;
+                        const hx = bx + bw / 2 - hw / 2;
+                        const hy = Math.min(svgH - hh - 2, woodY + woodH + (isTablet ? 20 : 18));
                         dragG.appendChild(createSvgEl('rect', {
-                            x: hx - 6, y: hy - 4, width: 40, height: 22, rx: 8,
+                            x: hx - 8, y: hy - 5, width: hw + 16, height: hh + 10, rx: 8,
                             fill: 'transparent'
                         }));
                         dragG.appendChild(createSvgEl('rect', {
-                            x: hx, y: hy, width: 28, height: 13, rx: 6.5,
-                            fill: '#09090b', stroke: frameCol.bright, 'stroke-width': 1.4
+                            x: hx, y: hy, width: hw, height: hh, rx: hh / 2,
+                            fill: '#09090b', stroke: frameCol.bright, 'stroke-width': 1.5
                         }));
                         const dt = createSvgEl('text', {
-                            x: hx + 14, y: hy + 10,
+                            x: hx + hw / 2, y: hy + hh * 0.76,
                             fill: frameCol.bright,
-                            'font-size': '10',
+                            'font-size': isTablet ? '12' : '10',
                             'font-family': 'JetBrains Mono, monospace',
                             'font-weight': '800',
                             'text-anchor': 'middle'
@@ -3554,22 +3583,23 @@
                 }));
 
                 // Compact CAPO X pill-label op een vrije plek zonder overlap met capo-open bolletjes of snaarnamen
-                const pillW = isHoriz ? 54 : 48;
-                const pillH = isHoriz ? 14 : 13.5;
+                const pillW = isTablet ? 60 : (isHoriz ? 54 : 48);
+                const pillH = isTablet ? 16 : (isHoriz ? 14 : 13.5);
                 const pillX = isHoriz
                     ? Math.max(4, Math.min(svgW - pillW - 4, pCapo - pillW / 2))
                     : Math.round(padLeft + neckSpan / 2 - pillW / 2);
                 let pillY;
                 if (isHoriz) {
-                    pillY = 1;
+                    pillY = isTablet ? 2 : 1;
                 } else if (capoAtZoomTop) {
-                    // In Focus-Zoom met Capo bovenaan: strak tussen snaarnamen (y=10) en capo-open bolletjes
-                    pillY = 14;
+                    // In Focus-Zoom met Capo bovenaan: strak tussen snaarnamen en capo-open bolletjes
+                    pillY = isTablet ? 16 : 14;
                 } else if (capo === 1) {
                     // Bij Capo 1 is het gebied boven de topkam 100% vrij van bolletjes
-                    pillY = Math.max(15, padStart - pillH - 5);
+                    pillY = Math.max(isTablet ? 18 : 15, padStart - pillH - 5);
                 } else {
-                    const capoDotTop = pCapo - Math.min(9, fretGap * 0.28) - (baseNoteRadius + 2.5);
+                    const capoOffY = isTablet ? Math.min(13, fretGap * 0.28) : Math.min(9, fretGap * 0.28);
+                    const capoDotTop = pCapo - capoOffY - (baseNoteRadius + 2.5);
                     const prevFretCenterY = getFretLinePos(capo - 1) - fretGap / 2 - pillH / 2;
                     pillY = Math.max(padStart + 2, Math.min(Math.round(prevFretCenterY), Math.floor(capoDotTop - pillH - 4)));
                 }
@@ -3581,7 +3611,7 @@
                 const capoTxt = createSvgEl('text', {
                     x: pillX + pillW / 2, y: pillY + pillH * 0.72,
                     fill: '#ffffff',
-                    'font-size': isHoriz ? '9' : '8.2',
+                    'font-size': isTablet ? '9.8' : (isHoriz ? '9' : '8.2'),
                     'font-family': 'JetBrains Mono, monospace',
                     'font-weight': '800',
                     'text-anchor': 'middle'
@@ -3598,10 +3628,10 @@
                 zoneRunsForLabels.forEach(z => {
                     if (!isHoriz) {
                         const t = createSvgEl('text', {
-                            x: woodX + woodW + 8,
-                            y: z.zy + z.zh / 2 + 3.2,
+                            x: woodX + woodW + (isTablet ? 10 : 8),
+                            y: z.zy + z.zh / 2 + (isTablet ? 4 : 3.2),
                             fill: z.zc.bright,
-                            'font-size': baseNoteRadius < 11 ? '8.5' : '9.5',
+                            'font-size': isTablet ? '11.5' : (baseNoteRadius < 11 ? '8.5' : '9.5'),
                             'font-family': 'JetBrains Mono, monospace',
                             'font-weight': '800',
                             'text-anchor': 'middle',
@@ -3611,12 +3641,12 @@
                         fretboardSvg.appendChild(t);
                     } else {
                         const lx = z.zx + z.zw / 2;
-                        if (capoPillCenterX !== null && Math.abs(lx - capoPillCenterX) < 34) return;
+                        if (capoPillCenterX !== null && Math.abs(lx - capoPillCenterX) < (isTablet ? 40 : 34)) return;
                         const t = createSvgEl('text', {
                             x: lx,
-                            y: Math.max(11, woodY - 6),
+                            y: Math.max(isTablet ? 13 : 11, woodY - (isTablet ? 7 : 6)),
                             fill: z.zc.bright,
-                            'font-size': '9.5',
+                            'font-size': isTablet ? '11.5' : '9.5',
                             'font-family': 'JetBrains Mono, monospace',
                             'font-weight': '800',
                             'text-anchor': 'middle',
@@ -3775,7 +3805,7 @@
                     }
 
                     const g = createSvgEl('g', { style: 'cursor: pointer;' });
-                    const hitR = isHoriz ? 19 : Math.max(13, Math.min(19, Math.min(strGap, fretGap) * 0.52));
+                    const hitR = Math.max(13, Math.min(isTablet ? 27 : 19, Math.min(strGap, fretGap) * 0.52));
                     g.appendChild(createSvgEl('circle', {
                         cx: pt.x, cy: pt.y, r: hitR,
                         fill: 'transparent'
@@ -3823,13 +3853,13 @@
                         }
 
                         if (labelText) {
-                            const fontSz = isHoriz
+                            const fontSz = (isHoriz && !isTablet)
                                 ? (labelText.length > 2 ? 9.5 : 11)
                                 : (labelText.length > 2
-                                    ? Math.max(7.2, Math.min(9.5, radius * 0.68))
+                                    ? Math.max(7.2, Math.min(isTablet ? 12.5 : 9.5, radius * 0.62))
                                     : (labelText.length === 2
-                                        ? Math.max(8.2, Math.min(10.5, radius * 0.78))
-                                        : Math.max(9, Math.min(11, radius * 0.84))));
+                                        ? Math.max(8.2, Math.min(isTablet ? 14.5 : 10.5, radius * 0.74))
+                                        : Math.max(9, Math.min(isTablet ? 16.5 : 11, radius * 0.82))));
                             const t = createSvgEl('text', {
                                 x: pt.x, y: pt.y + fontSz * 0.36,
                                 fill: textCol,
@@ -3969,7 +3999,7 @@
                     return;
                 }
             }
-            const fretGap = isHoriz ? 56 : (lastRenderedFretGap || 48);
+            const fretGap = lastRenderedFretGap || (isHoriz ? 56 : 48);
             const capo = state.capo || 0;
             if (state.root === null || state.cagedShape === 'ALL') {
                 if (capo === 0) {
@@ -10327,11 +10357,11 @@
 
         let fretResizeRaf = null;
         function scheduleFretboardFit() {
-            if (isFullScreenTab() || state.orientation === 'horizontal') return;
+            if (isFullScreenTab() || (state.orientation === 'horizontal' && !isTabletViewport())) return;
             if (fretResizeRaf) cancelAnimationFrame(fretResizeRaf);
             fretResizeRaf = requestAnimationFrame(() => {
                 fretResizeRaf = null;
-                if (!isFullScreenTab() && state.orientation !== 'horizontal') {
+                if (!isFullScreenTab() && (state.orientation !== 'horizontal' || isTabletViewport())) {
                     renderFretboard();
                 }
             });
